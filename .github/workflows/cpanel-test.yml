@@ -27,7 +27,13 @@ jobs:
           echo "::add-mask::$H"
           code=$(curl -sS -o /tmp/r.json -w '%{http_code}' --max-time 30 -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" "https://$H:2083/execute/DomainInfo/list_domains") || { echo "✗ server non raggiungibile sulla porta 2083 (CPANEL_HOST errato?)"; exit 1; }
           echo "Risposta HTTP: $code"
-          [ "$code" = "200" ] || { echo "✗ token o utente non accettati (HTTP $code)"; exit 1; }
+          if [ "$code" != "200" ]; then
+            echo "✗ richiesta rifiutata (HTTP $code). Inizio della risposta:"
+            head -c 600 /tmp/r.json | tr -s '[:space:]' ' ' | sed "s/$CPANEL_USER/<utente>/g"; echo
+            echo "Prova con l'utente al posto del token, senza credenziali:"
+            curl -sS -o /dev/null -w 'HTTP senza credenziali: %{http_code}\n' --max-time 30 "https://$H:2083/execute/DomainInfo/list_domains" || true
+            exit 1
+          fi
           [ "$(jq -r '.status' /tmp/r.json)" = "1" ] || { echo "✗ errore cPanel: $(jq -c '.errors' /tmp/r.json)"; exit 1; }
           echo "✓ token accettato"
           echo "Dominio principale: $(jq -r '.data.main_domain' /tmp/r.json)"
