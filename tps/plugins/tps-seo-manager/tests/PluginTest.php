@@ -345,6 +345,26 @@ sok(($out['tps-seo-manager:log'] ?? '') === 'ok' && ($out['tps-seo-manager:night
 $res = $r->run('tps-seo-manager', $r->opActions['p_seo_kw_remove']['handler'], ['id' => (string)$ranks['nduja']['id']], [], $user);
 sok($res['notice'] === 'Parola chiave tolta.' && count($rep->keywords()) === 1, 'rimozione');
 sok(is_array(($r->services['seo.summary'])()()['traffic']), 'servizio riepilogo');
+// Audit: anteprima, autorizzazione, destinatario, orario italiano e deduplica (SMTP simulato).
+$pdo->exec('CREATE TABLE IF NOT EXISTS twc_admin (id INTEGER PRIMARY KEY, email TEXT)');
+$pdo->exec("INSERT INTO twc_admin (id,email) VALUES (1,'at@example.test')");
+$audit = new TpsSeoAudit($m);
+sok(!$audit->enabled(), 'audit disabilitato finché non autorizzato');
+$sent = [];
+$send = function ($to,$sub,$body) use (&$sent) { $sent[] = compact('to','sub','body'); };
+$winter = new DateTimeImmutable('2026-12-17T00:00:00Z');
+$summer = new DateTimeImmutable('2026-07-17T23:00:00Z');
+sok(TpsSeoAudit::day($winter) === '2026-12-16' && TpsSeoAudit::day($summer) === '2026-07-17', 'giorno precedente in ora italiana inverno/estate');
+sok($audit->send($winter, $send, false) === 'audit non autorizzato o destinatario cambiato' && !$sent, 'nessun invio senza autorizzazione');
+$audit->configure(true, 'at@example.test');
+sok($audit->send(new DateTimeImmutable('2026-12-17T01:00:00Z'), $send, false) === 'fuori orario', 'non inviare alle 02 italiane');
+sok(str_contains($audit->send($winter, $send, false), 'audit inviato') && count($sent) === 1 && $sent[0]['to'] === 'at@example.test', 'invio a AT alle 01 italiane');
+sok(str_contains($sent[0]['body'], 'SALUTE DEL SITO') && str_contains($sent[0]['body'], 'ANALYTICS') && str_contains($sent[0]['body'], '2026-12-16') && strlen($sent[0]['body']) < 8000, 'report completo giorno precedente');
+sok(str_contains($audit->send($winter, $send, false), 'già tentato') && count($sent) === 1, 'nessun doppio invio');
+$pdo->exec("UPDATE twc_admin SET email='new@example.test' WHERE id=1");
+sok(!$audit->enabled() && str_contains($audit->send($summer, $send, false), 'non autorizzato'), 'variazione destinatario richiede nuova conferma');
+$audit->configure(false, '');
+sok(isset($r->services['seo.daily-audit']), 'servizio cron audit');
 // seconda esecuzione dell'entrypoint
 $r->update('tps-seo-manager'); sok($rt()->boot() === [], 'seconda esecuzione');
 

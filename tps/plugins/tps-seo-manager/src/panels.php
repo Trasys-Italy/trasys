@@ -675,6 +675,19 @@ function tpsSeoTechnical(TpsSeoManager $m): string
         . $set('health', $in('Cartella del sito', 'docroot', $s['docroot'], ' maxlength="400"') . $in('Lingue del sito (hreflang attesi)', 'langs', $s['langs'], ' maxlength="40"')),
         !$sm || $recent($last('health')), $last('health'));
 
+    $audit = new TpsSeoAudit($m);
+    $to = $audit->recipient();
+    $as = $m->readJson('audit-state.json');
+    $preview = $audit->report(TpsSeoAudit::day(new DateTimeImmutable('now')));
+    $h .= tpsSeoProvider('audit', 'Audit giornaliero via email', $audit->enabled() ? 'ok' : 'off', $audit->enabled() ? 'autorizzato' : 'da autorizzare',
+        '01:00 Europe/Rome · dati del giorno precedente',
+        '<p>Canale: SMTP del Core. Destinatario AT: ' . TpsSeoUi::e($to ?: 'non disponibile') . '. Nessun allegato. Ultimo esito: ' . TpsSeoUi::e(($as['day'] ?? 'mai') . ' ' . ($as['status'] ?? '')) . '.</p>'
+        . '<p>Anteprima completa con i dati oggi disponibili. Le cifre, i giorni e gli esiti si aggiornano a ogni invio; i dati SEO ritardati sono segnalati.</p><p><strong>Oggetto:</strong> ' . TpsSeoUi::e($preview['subject']) . '</p><pre>' . TpsSeoUi::e($preview['body']) . '</pre>'
+        . ($audit->enabled()
+            ? tpsSeoTechForm('seo_audit_config', '<input type="hidden" name="enable" value="0">', 'Disattiva invii ricorrenti', true)
+            : ($to !== '' ? tpsSeoTechForm('seo_audit_config', '<input type="hidden" name="enable" value="1"><input type="hidden" name="recipient" value="' . TpsSeoUi::e($to) . '"><p>Confermo gli invii automatici ricorrenti all’indirizzo indicato.</p>', 'Autorizza invii giornalieri', true) : '')),
+        !$audit->enabled(), null);
+
     $h .= '</div><details class="seo-prov seo-prov-off" open><summary><span class="seo-prov-name">Ultimi lavori</span></summary><div class="seo-prov-body">'
         . TpsSeoUi::table(['Quando (UTC)', 'Lavoro', 'Esito', 'Dettaglio'], array_map(fn($x) => [TpsSeoUi::e(substr((string)$x['started_at'], 0, 16)), TpsSeoUi::e($x['job']), (int)$x['ok'] ? '<span class="seo-ok">✓ OK</span>' : '<span class="seo-err">✕ Errore</span>', TpsSeoUi::e($x['message'])], $r->runs(20)), 'Nessun lavoro eseguito.')
         . '</div></details>';

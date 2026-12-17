@@ -8,7 +8,7 @@ declare(strict_types=1);
  *  Cron: log ogni ora; Search Console, indicizzazione e salute del sito una volta al giorno.
  */
 foreach (['TpsSeoDb' => 'Db.php', 'TpsSeoAccessLog' => 'AccessLog.php', 'TpsSeoGsc' => 'SearchConsole.php', 'TpsSeoHealth' => 'SiteHealth.php',
-    'TpsSeoBing' => 'Providers.php', 'TpsSeoManager' => 'Manager.php', 'TpsSeoReport' => 'Report.php', 'TpsSeoUi' => 'Ui.php'] as $class => $file) {
+    'TpsSeoBing' => 'Providers.php', 'TpsSeoManager' => 'Manager.php', 'TpsSeoReport' => 'Report.php', 'TpsSeoUi' => 'Ui.php', 'TpsSeoAudit' => 'Audit.php'] as $class => $file) {
     if (!class_exists($class, false)) require_once __DIR__ . '/' . $file;
 }
 if (!function_exists('tpsSeoAnalytics')) require_once __DIR__ . '/panels.php';
@@ -33,6 +33,16 @@ return static function (TwcPluginApi $tps): void {
     foreach (['seo_run' => false, 'seo_settings' => false, 'seo_gsc_key' => true, 'seo_gsc_remove' => true, 'seo_secret' => true, 'seo_secret_remove' => true] as $action => $reauth) {
         $tps->action($action, 'seo.configure', static fn(array $post): string => tpsSeoTechAction($manager(), $action, $post), reauth: $reauth);
     }
+
+    $tps->action('seo_audit_config', 'seo.configure', static function (array $post) use ($manager): string {
+        $audit = new TpsSeoAudit($manager());
+        try {
+            $enable = ($post['enable'] ?? '') === '1';
+            $audit->configure($enable, (string)($post['recipient'] ?? ''));
+            return $enable ? 'Audit giornaliero autorizzato.' : 'Audit giornaliero disattivato.';
+        } catch (Throwable $e) { return 'Non salvate: ' . $e->getMessage(); }
+    }, reauth: true);
+    $tps->service('seo.daily-audit', static fn() => static fn(): string => (new TpsSeoAudit($manager()))->send(new DateTimeImmutable('now'), static fn(string $to, string $subject, string $body) => $tps->mail($to, $subject, $body)));
 
     // ------------------------------------------------------------ lavori automatici
     $tps->cron('log', 'hourly', static fn() => $manager()->job('log'));

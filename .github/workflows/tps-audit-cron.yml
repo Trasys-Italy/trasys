@@ -1,0 +1,42 @@
+name: TPS audit - configura cron
+# Installazione dedicata per siti già installati: non modifica il cron orario, database o configurazione SMTP.
+on:
+  workflow_dispatch:
+    inputs:
+      conferma:
+        description: 'Scrivi AUDIT'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: tps-audit-cron
+  cancel-in-progress: false
+jobs:
+  audit-cron:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: cpanel-trasys
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configura solo il cron audit Trasys
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          CONFIRM: ${{ inputs.conferma }}
+        run: |
+          set -euo pipefail
+          [ "$CONFIRM" = AUDIT ] || exit 1
+          . scripts/cpanel-lib.sh
+          home=$(cp_home); echo "::add-mask::$home"
+          dr=$(uapi DomainInfo/domains_data | jq -r '[.data.main_domain, .data.addon_domains[]?, .data.sub_domains[]?] | map(select(type=="object" and .domain=="trasys.it")) | .[0].documentroot // empty')
+          [ "$dr" = "$home/trasys.it" ] || exit 1
+          file_exists "$home/trasys-private/production" config.php || exit 1
+          file_exists "$dr/backend/tools" cron.php || exit 1
+          cmd="/opt/cpanel/ea-php84/root/usr/bin/php $dr/backend/tools/cron.php --seo-audit"
+          if api2 Cron listcron | jq -e --arg p "$cmd" '.cpanelresult.data[]? | select((.command // "") | contains($p))' >/dev/null; then
+            echo "Cron audit già presente"
+          else
+            api2 Cron add_line "command=$cmd >> $home/trasys-private/production/audit-cron.log 2>&1" "minute=0" "hour=*" "day=*" "month=*" "weekday=*" >/dev/null
+            echo "Cron audit configurato: verifica Europe/Rome alle 01:00"
+          fi

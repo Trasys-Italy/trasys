@@ -90,8 +90,10 @@ jobs:
           php84=/opt/cpanel/ea-php84/root/usr/bin/php
           if api2 Cron listcron | jq -e --arg p "$DOCROOT_DIR/backend/tools/backup-run.php" '.cpanelresult.data[]? | select((.command // "") | contains($p))' >/dev/null; then echo "✓ cron del backup già presente"
           else api2 Cron add_line "command=$php84 $home/$DOCROOT_DIR/backend/tools/backup-run.php daily >> $envdir/backup.log 2>&1" "minute=23" "hour=3" "day=*" "month=*" "weekday=*" >/dev/null; echo "✓ cron del backup (03:23)"; fi
-          if api2 Cron listcron | jq -e --arg p "$DOCROOT_DIR/backend/tools/cron.php" '.cpanelresult.data[]? | select((.command // "") | contains($p))' >/dev/null; then echo "✓ cron dei plugin già presente"
+          if api2 Cron listcron | jq -e --arg p "$DOCROOT_DIR/backend/tools/cron.php" '.cpanelresult.data[]? | select((.command // "") | contains($p) and (contains("--seo-audit")|not))' >/dev/null; then echo "✓ cron dei plugin già presente"
           else api2 Cron add_line "command=$php84 $home/$DOCROOT_DIR/backend/tools/cron.php >> $envdir/plugin-cron.log 2>&1" "minute=13" "hour=*" "day=*" "month=*" "weekday=*" >/dev/null; echo "✓ cron dei plugin (ogni ora al minuto 13)"; fi
+          if api2 Cron listcron | jq -e --arg p "$DOCROOT_DIR/backend/tools/cron.php --seo-audit" '.cpanelresult.data[]? | select((.command // "") | contains($p))' >/dev/null; then echo "✓ cron audit già presente"
+          else api2 Cron add_line "command=$php84 $home/$DOCROOT_DIR/backend/tools/cron.php --seo-audit >> $envdir/audit-cron.log 2>&1" "minute=0" "hour=*" "day=*" "month=*" "weekday=*" >/dev/null; echo "✓ cron audit (01:00 Europe/Rome)"; fi
   pubblicazione:
     needs: installazione
     uses: ./.github/workflows/deploy.yml
