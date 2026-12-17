@@ -27,6 +27,8 @@ return static function (TwcPluginApi $tps): void {
     $tps->opAction('p_seo_kw_remove', ['seo.manage'], static fn(array $post, array $files, array $user): array => tpsSeoKwRemove($manager(), $post));
 
     // ------------------------------------------------------------ pannello tecnico
+    $tps->section('analytics', 'Analytics', 'seo.configure', static fn(): string => tpsSeoAnalytics($manager(), $_GET, 'p-tps-seo-manager-analytics'));
+    $tps->section('seo', 'SEO', 'seo.configure', static fn(): string => tpsSeoSeo($manager(), $_GET, ['can' => static fn(string $permission): bool => false], 'p-tps-seo-manager-seo'));
     $tps->section('seo-manager', 'SEO Manager', 'seo.configure', static fn(): string => tpsSeoTechnical($manager()));
     foreach (['seo_run' => false, 'seo_settings' => false, 'seo_gsc_key' => true, 'seo_gsc_remove' => true, 'seo_secret' => true, 'seo_secret_remove' => true] as $action => $reauth) {
         $tps->action($action, 'seo.configure', static fn(array $post): string => tpsSeoTechAction($manager(), $action, $post), reauth: $reauth);
@@ -48,6 +50,6 @@ return static function (TwcPluginApi $tps): void {
     $tps->service('seo.summary', static fn() => static function () use ($manager): array {
         $m = $manager(); $r = new TpsSeoReport($m->db);
         $p = TpsSeoReport::period($m->today(), 28);
-        return ['traffic' => $r->trafficTotals($p['from'], $p['to']), 'search' => $r->hasGsc() ? $r->gscTotals($p['from'], $p['to']) : null];
+        return ['traffic' => $r->trafficTotals($p['from'], $p['to']), 'http' => $r->httpTotals($p['from'], $p['to']), 'search' => $r->hasGsc() ? $r->gscTotals($p['from'], $p['to']) : null];
     });
 };
