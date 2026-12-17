@@ -40,3 +40,8 @@ jobs:
           echo "Sottodomini:        $(jq -r '.data.sub_domains | join(", ")' /tmp/r.json)"
           echo "Domini aggiuntivi:  $(jq -r '.data.addon_domains | join(", ")' /tmp/r.json)"
           echo "Variabili: STAGING_DOMAIN=${STAGING_DOMAIN:-(vuota)} STAGING_DIR=${STAGING_DIR:-(vuota)} PRODUCTION_DOMAIN=${PRODUCTION_DOMAIN:-(vuota)} PRODUCTION_DIR=${PRODUCTION_DIR:-(vuota)}"
+          # Cartelle dei domini Trasys (percorso relativo alla home) e se contengono già un sito.
+          home=$(curl -sS --max-time 30 -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" "https://$H:2083/execute/Variables/get_user_information" | jq -r '.data.home'); echo "::add-mask::$home"
+          curl -sS --max-time 30 -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" "https://$H:2083/execute/DomainInfo/domains_data?format=list" \
+            | jq -r --arg h "$home/" '.data[] | select(.domain|test("trasys")) | "\(.domain) → cartella \(.documentroot|ltrimstr($h))"'
+          for d in trasys.it www.trasys.it staging.trasys.it; do echo "https://$d/ → HTTP $(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "https://$d/" || echo errore)"; done
