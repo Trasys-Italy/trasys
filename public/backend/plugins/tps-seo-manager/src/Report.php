@@ -36,6 +36,19 @@ final class TpsSeoReport
         return ['views' => (int)$r['v'], 'visitors' => (int)$r['u'], 'days' => (int)$r['d'], 'search' => $search, 'entries' => $entries];
     }
 
+    /** Richieste HTTP aggregate: non sono visite o visitatori. Copertura del log disponibile. */
+    public function httpTotals(string $from, string $to): array
+    {
+        $r = $this->db->rows('SELECT COALESCE(SUM(requests),0) requests, COALESCE(SUM(bots),0) bots, COALESCE(SUM(backend),0) backend, COALESCE(SUM(errors),0) errors FROM ' . $this->t('http_daily') . ' WHERE day>=? AND day<=?', [$from, $to])[0];
+        $cursor = $this->db->rows('SELECT pending, scanned_at FROM ' . $this->t('http_cursor') . ' WHERE id=1')[0] ?? null;
+        return array_map('intval', $r) + ['first' => $this->db->one('SELECT MIN(day) FROM ' . $this->t('http_daily')) ?: null, 'scanned_at' => $cursor['scanned_at'] ?? null, 'pending' => (bool)($cursor['pending'] ?? false)];
+    }
+
+    public function httpDaily(string $from, string $to): array
+    {
+        return $this->db->rows('SELECT day, requests, bots, backend, errors FROM ' . $this->t('http_daily') . ' WHERE day>=? AND day<=? ORDER BY day DESC', [$from, $to]);
+    }
+
     /** @return array<string,array{views:int,visitors:int}> */
     public function trafficDaily(string $from, string $to): array
     {
