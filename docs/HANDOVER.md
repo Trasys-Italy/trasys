@@ -2,7 +2,7 @@
 
 ## Stato (17/12/2026)
 - Repository creato: `edomea/trasys` (privato), ramo `main`.
-- Scheletro copiato da `edomea/upakk` → `tps/themes/tps-starter/` al commit `1776d07073c5271ea8a439d9e30ad7f4a17e2cbb`, tema `@edomea/tps-theme` 0.6.1.
+- Scheletro copiato da `edomea/upakk` → `tps/themes/tps-starter/` al commit `1776d07073c5271ea8a439d9e30ad7f4a17e2cbb`, tema `@edomea/tps-theme` ^0.6.0.
 - Identità Trasys in `src/site.ts`; testi provvisori ("Sito in preparazione") in IT ed EN; contenuti di esempio del progetto di partenza rimossi.
 - Logo, favicon, immagine di condivisione e colori sono ancora i segnaposto del progetto di partenza.
 - Nessun TPS Core PHP, nessun deploy, nessun dominio configurato.

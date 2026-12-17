@@ -6,7 +6,7 @@ Costruito sulla piattaforma **TPS** (Trasys Platform/Web Core). Questo repositor
 
 | Parte | Tecnologia | Dove |
 |---|---|---|
-| Frontend, SEO, lingue (IT, EN) | Astro 5 statico + `@edomea/tps-theme` 0.6.1 | `src/` |
+| Frontend, SEO, lingue (IT, EN) | Astro 5 statico + `@edomea/tps-theme` ^0.6.0 | `src/` |
 | Stile (design token) | CSS | `src/styles/tokens.css`, `src/styles/theme.css` |
 | Identità, menu, piè di pagina | TS (solo dati) | `src/site.ts`, `src/tps.config.ts` |
 | Testi delle pagine | JSON per lingua | `src/i18n/locales/*.json` |
