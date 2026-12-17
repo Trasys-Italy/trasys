@@ -17,3 +17,6 @@
 - Email info@trasys.it e P.IVA IT07255860962 in `src/site.ts`.
 - Workflow `deploy.yml` (ZIP + API cPanel, ambiente `cpanel-trasys`) e guida `docs/github-secrets-cpanel.md`. Non ancora eseguito: mancano i secrets.
 - Build locale verificata e anteprima della home controllata in Chrome headless.
+
+## 17/12/2026 — Nuovo motto
+- "Advanced Digital Services · AI Assisted" al posto di "Always Ahead" nell'immagine di condivisione (`brand/og.svg` → `public/brand/og.png`), in `brand/README.md` e AGENTS.md.
