@@ -11,12 +11,23 @@ require_once __DIR__.'/../core-crypto.php';
 require_once __DIR__.'/../smtp-core.php';
 $env = 'production';
 foreach (array_slice($argv, 1) as $a) if (preg_match('/^--env=(staging|production)$/D', $a, $m)) $env = $m[1];
+$auditOnly = in_array('--seo-audit', $argv, true);
+// Cron orario al minuto 00, ma il fuso italiano (anche ora legale) decide quando partire.
+if ($auditOnly && (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('H') !== '01') exit(0);
 echo gmdate('c')." cron plugin ($env)\n";
 try {
  if (!webCoreSiteDefinition()['environments'][$env]['enabled']) throw new RuntimeException("ambiente $env non attivo");
  if (!defined('WEB_CORE_ENVIRONMENT')) define('WEB_CORE_ENVIRONMENT', $env);
  $dir = webCorePrivateDir($env);
  $pdo = webCorePdo(webCoreDatabaseConfig(require $dir.'/config.php', $env));
+ if ($auditOnly) {
+  $rt = new TwcRuntime($dir, dirname(__DIR__).'/plugins', $pdo, (string)webCoreSiteDefinition()['version']);
+  $rt->boot();
+  $audit = $rt->resolve('seo.daily-audit');
+  if (!is_callable($audit)) throw new RuntimeException('servizio audit SEO non disponibile');
+  echo $rt->run('tps-seo-manager', $audit)."\nESITO: OK\n";
+  exit(0);
+ }
  // Contenuti programmati (Core): un errore qui non ferma i lavori dei plugin.
  $core = [];
  try { require_once __DIR__.'/../content/content-core.php'; $core['core:contenuti'] = contentCron($pdo, $dir); }

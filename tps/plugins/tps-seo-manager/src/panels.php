@@ -25,15 +25,16 @@ function tpsSeoLastRun(TpsSeoReport $r, string $job): string
 
 // ====================================================================== ANALYTICS (traffico)
 
-function tpsSeoAnalytics(TpsSeoManager $m, array $q): string
+function tpsSeoAnalytics(TpsSeoManager $m, array $q, string $section = 'analytics'): string
 {
     $r = new TpsSeoReport($m->db);
     $days = tpsSeoDays($q);
     $p = TpsSeoReport::period($m->today(), $days);
     $base = $m->base();
     $u = 'TpsSeoUi';
-    $h = TpsSeoUi::css() . '<div class="seo">' . TpsSeoUi::header('Traffico del sito', 'Visite reali dai log del server: niente cookie, nessun dato personale. Aggiornato: ' . tpsSeoLastRun($r, 'log') . '.', TpsSeoUi::nav('analytics', [], 'traffico', $days, TPS_SEO_PERIODS));
+    $h = TpsSeoUi::css() . '<div class="seo">' . TpsSeoUi::header('Traffico del sito', 'Visite reali dai log del server: niente cookie, nessun dato personale. Aggiornato: ' . tpsSeoLastRun($r, 'log') . '.', TpsSeoUi::nav($section, [], 'traffico', $days, TPS_SEO_PERIODS));
     $now = $r->trafficTotals($p['from'], $p['to']); $prev = $r->trafficTotals($p['pfrom'], $p['pto']);
+    $h .= tpsSeoHttpPanel($r, $p);
     if ($now['views'] === 0 && $prev['views'] === 0) {
         return $h . '<section class="panel"><p class="empty">Nessuna visita registrata ancora. I dati arrivano con la lettura oraria del log del server (cron del Core): se resta vuoto, controlla il log nel pannello tecnico → SEO Manager.</p></section></div>';
     }
@@ -88,8 +89,8 @@ function tpsSeoAnalytics(TpsSeoManager $m, array $q): string
     $h .= tpsSeoAudience($r, $p);
 
     $h .= '<section class="panel"><h2>Andamento giornaliero</h2>' . TpsSeoUi::chart($daysList, [
-        ['label' => 'Visitatori', 'cls' => 's1', 'values' => array_map(fn($d) => (float)$d['visitors'], $daily)],
-        ['label' => 'Pagine viste', 'cls' => 's2', 'values' => array_map(fn($d) => (float)$d['views'], $daily)],
+        ['label' => 'Visitatori', 'cls' => 's1', 'values' => $series('visitors')],
+        ['label' => 'Pagine viste', 'cls' => 's2', 'values' => $series('views')],
     ]) . '</section>';
 
     // canali e fonti
@@ -129,6 +130,22 @@ function tpsSeoAnalytics(TpsSeoManager $m, array $q): string
     return $h . '</div>';
 }
 
+/** Totali grezzi HTTP: visibili anche in assenza di visite filtrate. */
+function tpsSeoHttpPanel(TpsSeoReport $r, array $p): string
+{
+    $t = $r->httpTotals($p['from'], $p['to']);
+    $h = '<section class="panel"><h2>Accessi totali al server (richieste HTTP)</h2><p>Fonte: log del sito web. Include pagine, file statici, bot, accessi al backend e risposte di errore. Non equivale al numero di visitatori.</p>';
+    if (!$t['scanned_at']) return $h . '<p class="empty">Totali non ancora importati: saranno disponibili dopo la prossima lettura del log.</p></section>';
+    $h .= '<div class="seo-cockpit">'
+        . TpsSeoUi::tile('Richieste HTTP totali', TpsSeoUi::n($t['requests']), '', [], 'nel periodo selezionato', true, false, 'blue', 'eye')
+        . TpsSeoUi::tile('Di cui bot', TpsSeoUi::n($t['bots']), '', [], 'riconosciuti dal log', false, false, 'violet', 'bot')
+        . TpsSeoUi::tile('Di cui backend', TpsSeoUi::n($t['backend']), '', [], '', false, false, 'aqua', 'layers')
+        . TpsSeoUi::tile('Di cui errori 4xx/5xx', TpsSeoUi::n($t['errors']), '', [], '', false, false, 'orange', 'alert') . '</div>';
+    $h .= '<p class="seo-note">Le sottocategorie possono sovrapporsi. Prima richiesta importata: ' . TpsSeoUi::e($t['first'] ?? 'nessuna') . '. Ultima lettura: ' . TpsSeoUi::e($t['scanned_at']) . '. Sono inclusi solo i log disponibili; gli archivi non accessibili non sono conteggiati.' . ($t['pending'] ? ' Importazione ancora in corso.' : '') . '</p>';
+    $rows = array_map(fn($d) => [TpsSeoUi::e($d['day']), TpsSeoUi::n((int)$d['requests']), TpsSeoUi::n((int)$d['bots']), TpsSeoUi::n((int)$d['backend']), TpsSeoUi::n((int)$d['errors'])], $r->httpDaily($p['from'], $p['to']));
+    return $h . TpsSeoUi::table(['Giorno', 'Totale richieste', 'Bot', 'Backend', 'Errori'], $rows, 'Nessuna richiesta importata nel periodo.') . '</section>';
+}
+
 /** Pubblico: iscritti alla newsletter (servizio del plugin Newsletter) e campagne UTM (newsletter e social). */
 function tpsSeoAudience(TpsSeoReport $r, array $p): string
 {
@@ -159,7 +176,7 @@ function tpsSeoAudience(TpsSeoReport $r, array $p): string
 
 // ====================================================================== SEO (posizionamento)
 
-function tpsSeoSeo(TpsSeoManager $m, array $q, array $user): string
+function tpsSeoSeo(TpsSeoManager $m, array $q, array $user, string $section = 'seo'): string
 {
     $r = new TpsSeoReport($m->db);
     $days = tpsSeoDays($q);
@@ -172,7 +189,7 @@ function tpsSeoSeo(TpsSeoManager $m, array $q, array $user): string
     $intro = $gsc ? 'Dati di Google Search Console fino al ' . TpsSeoUi::e(TpsSeoUi::date((string)$last)) . ' (Google li pubblica con 2–3 giorni di ritardo).'
         : ($m->gscKey() ? 'Search Console collegato: i dati arrivano con il primo aggiornamento notturno (o con "Aggiorna adesso" nel pannello tecnico).'
             : 'Search Console non ancora collegato: posizioni, ricerche e indicizzazione compaiono dopo il collegamento (pannello tecnico → SEO Manager). Salute del sito, parole chiave e registro funzionano già.');
-    $h .= TpsSeoUi::header('SEO e posizionamento su Google', $intro, TpsSeoUi::nav('seo', $tabs, $tab, $days, TPS_SEO_PERIODS));
+    $h .= TpsSeoUi::header('SEO e posizionamento su Google', $intro, TpsSeoUi::nav($section, $tabs, $tab, $days, TPS_SEO_PERIODS));
     $p = TpsSeoReport::period($last ?? $m->today(), $days);
     $base = $m->base();
     $fn = 'tpsSeoTab' . ucfirst($tab);
@@ -657,6 +674,19 @@ function tpsSeoTechnical(TpsSeoManager $m): string
         . $runs(['health' => 'Controlla salute del sito'])
         . $set('health', $in('Cartella del sito', 'docroot', $s['docroot'], ' maxlength="400"') . $in('Lingue del sito (hreflang attesi)', 'langs', $s['langs'], ' maxlength="40"')),
         !$sm || $recent($last('health')), $last('health'));
+
+    $audit = new TpsSeoAudit($m);
+    $to = $audit->recipient();
+    $as = $m->readJson('audit-state.json');
+    $preview = $audit->report(TpsSeoAudit::day(new DateTimeImmutable('now')));
+    $h .= tpsSeoProvider('audit', 'Audit giornaliero via email', $audit->enabled() ? 'ok' : 'off', $audit->enabled() ? 'autorizzato' : 'da autorizzare',
+        '01:00 Europe/Rome · dati del giorno precedente',
+        '<p>Canale: SMTP del Core. Destinatario AT: ' . TpsSeoUi::e($to ?: 'non disponibile') . '. Nessun allegato. Ultimo esito: ' . TpsSeoUi::e(($as['day'] ?? 'mai') . ' ' . ($as['status'] ?? '')) . '.</p>'
+        . '<p>Anteprima completa con i dati oggi disponibili. Le cifre, i giorni e gli esiti si aggiornano a ogni invio; i dati SEO ritardati sono segnalati.</p><p><strong>Oggetto:</strong> ' . TpsSeoUi::e($preview['subject']) . '</p><pre>' . TpsSeoUi::e($preview['body']) . '</pre>'
+        . ($audit->enabled()
+            ? tpsSeoTechForm('seo_audit_config', '<input type="hidden" name="enable" value="0">', 'Disattiva invii ricorrenti', true)
+            : ($to !== '' ? tpsSeoTechForm('seo_audit_config', '<input type="hidden" name="enable" value="1"><input type="hidden" name="recipient" value="' . TpsSeoUi::e($to) . '"><p>Confermo gli invii automatici ricorrenti all’indirizzo indicato.</p>', 'Autorizza invii giornalieri', true) : '')),
+        !$audit->enabled(), null);
 
     $h .= '</div><details class="seo-prov seo-prov-off" open><summary><span class="seo-prov-name">Ultimi lavori</span></summary><div class="seo-prov-body">'
         . TpsSeoUi::table(['Quando (UTC)', 'Lavoro', 'Esito', 'Dettaglio'], array_map(fn($x) => [TpsSeoUi::e(substr((string)$x['started_at'], 0, 16)), TpsSeoUi::e($x['job']), (int)$x['ok'] ? '<span class="seo-ok">✓ OK</span>' : '<span class="seo-err">✕ Errore</span>', TpsSeoUi::e($x['message'])], $r->runs(20)), 'Nessun lavoro eseguito.')
