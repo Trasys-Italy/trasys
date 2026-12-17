@@ -1,0 +1,36 @@
+name: Test collegamento cPanel
+# Solo lettura: controlla secrets e token, elenca i domini dell'account e le variabili di pubblicazione. Non scrive nulla.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: cpanel-trasys
+    steps:
+      - name: Collegamento
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          STAGING_DOMAIN: ${{ vars.STAGING_DOMAIN }}
+          STAGING_DIR: ${{ vars.STAGING_DIR }}
+          PRODUCTION_DOMAIN: ${{ vars.PRODUCTION_DOMAIN }}
+          PRODUCTION_DIR: ${{ vars.PRODUCTION_DIR }}
+        run: |
+          set -uo pipefail
+          for s in CPANEL_HOST CPANEL_USER CPANEL_TOKEN; do [ -n "${!s}" ] && echo "✓ secret $s presente" || echo "✗ secret $s MANCANTE"; done
+          [ -n "$CPANEL_HOST" ] && [ -n "$CPANEL_USER" ] && [ -n "$CPANEL_TOKEN" ] || exit 1
+          H=$(printf '%s' "$CPANEL_HOST" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#[/?].*$##; s#:[0-9]+$##')
+          echo "::add-mask::$H"
+          code=$(curl -sS -o /tmp/r.json -w '%{http_code}' --max-time 30 -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" "https://$H:2083/execute/DomainInfo/list_domains") || { echo "✗ server non raggiungibile sulla porta 2083 (CPANEL_HOST errato?)"; exit 1; }
+          echo "Risposta HTTP: $code"
+          [ "$code" = "200" ] || { echo "✗ token o utente non accettati (HTTP $code)"; exit 1; }
+          [ "$(jq -r '.status' /tmp/r.json)" = "1" ] || { echo "✗ errore cPanel: $(jq -c '.errors' /tmp/r.json)"; exit 1; }
+          echo "✓ token accettato"
+          echo "Dominio principale: $(jq -r '.data.main_domain' /tmp/r.json)"
+          echo "Sottodomini:        $(jq -r '.data.sub_domains | join(", ")' /tmp/r.json)"
+          echo "Domini aggiuntivi:  $(jq -r '.data.addon_domains | join(", ")' /tmp/r.json)"
+          echo "Variabili: STAGING_DOMAIN=${STAGING_DOMAIN:-(vuota)} STAGING_DIR=${STAGING_DIR:-(vuota)} PRODUCTION_DOMAIN=${PRODUCTION_DOMAIN:-(vuota)} PRODUCTION_DIR=${PRODUCTION_DIR:-(vuota)}"
