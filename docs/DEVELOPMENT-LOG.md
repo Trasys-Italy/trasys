@@ -30,3 +30,8 @@
 - Sito solo in italiano (traduzioni EN delle pagine conservate in `src/content/translations/pages/en/` per il futuro).
 - Pagine: Home (vista `src/views/Home.astro`), Chi siamo, Servizi, Progetti, Contatti (pagine libere in `src/content/pages/`), Guide (`/guide/`, ex blog), privacy reale.
 - Prime 3 guide e regole editoriali (`docs/guide-editoriali.md`). Newsletter non pubblicata finché manca il TPS Core.
+
+## 17/12/2026 — TPS Core (branch tps-core)
+- Copiato il TPS Core dal master upakk@1776d07 senza moduli e-commerce; plugin TPS Security e SEO Manager; schemi editor per guide e pagine.
+- Pacchetto `scripts/release-package.sh`, workflow `deploy.yml` (Git di cPanel, branch deploy-www) e `tps-install.yml` (database, cartella privata, attivazione con impronta del token scelto dal titolare, cron).
+- Test PHP senza database: OK in locale. Installazione non ancora eseguita: serve il repository pubblico.

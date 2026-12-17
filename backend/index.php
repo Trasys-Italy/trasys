@@ -203,7 +203,7 @@ try{
        if($act==='plugin_activate'&&($_POST['approve_capabilities']??'')!=='1')throw new RuntimeException('approva le capacità richieste dal plugin');
        // Backup del Core prima di attivare o aggiornare un plugin: se è configurato e non riesce, l'operazione si ferma.
        require_once __DIR__.'/backup/backup-core.php';
-       if(bkpConfigured(bkpSettings($dir)))bkpRun($pdo,$dir,'preupdate',($act==='plugin_activate'?'attivazione':'aggiornamento').' plugin '.$pid,(string)$admin['username'],'uPakk backup - '.webCoreHost(WEB_CORE_ENVIRONMENT),WEB_CORE_ENVIRONMENT==='production'?dirname($dir).'/www/newsletter.sqlite':null,'bkpHttp');
+       if(bkpConfigured(bkpSettings($dir)))bkpRun($pdo,$dir,'preupdate',($act==='plugin_activate'?'attivazione':'aggiornamento').' plugin '.$pid,(string)$admin['username'],webCoreSiteDefinition()['project'].' backup - '.webCoreHost(WEB_CORE_ENVIRONMENT),WEB_CORE_ENVIRONMENT==='production'?dirname($dir).'/www/newsletter.sqlite':null,'bkpHttp');
        $act==='plugin_activate'?$twcRuntime->activate($pid):$twcRuntime->update($pid);
        $notice=$act==='plugin_activate'?'Plugin attivato.':'Plugin aggiornato.';
       }elseif($act==='plugin_deactivate'){$twcRuntime->deactivate($pid);$notice='Plugin disattivato.';}
@@ -260,7 +260,7 @@ try{
        $notice='Apri il link "Apri Google e autorizza" e scegli l’account Google dove salvare i backup.';
       }else{
        $reason=trim((string)($_POST['reason']??''));if(mb_strlen($reason)<3||mb_strlen($reason)>200)throw new RuntimeException('motivo');
-       $r=bkpRun($pdo,$dir,'manual',$reason,(string)$admin['username'],'uPakk backup - '.webCoreHost(WEB_CORE_ENVIRONMENT),WEB_CORE_ENVIRONMENT==='production'?dirname($dir).'/www/newsletter.sqlite':null,'bkpHttp');
+       $r=bkpRun($pdo,$dir,'manual',$reason,(string)$admin['username'],webCoreSiteDefinition()['project'].' backup - '.webCoreHost(WEB_CORE_ENVIRONMENT),WEB_CORE_ENVIRONMENT==='production'?dirname($dir).'/www/newsletter.sqlite':null,'bkpHttp');
        $notice='Backup riuscito e verificato su Google Drive ('.number_format($r['bytes']/1024,0,',','.').' KB).';
       }
       $success=true;

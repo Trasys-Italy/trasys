@@ -1,32 +1,7 @@
 {
-  "types": [
-    "blog",
-    "calabria",
-    "dispensa",
-    "pages",
-    "ricette"
-  ],
-  "languages": {
-    "source": "it",
-    "targets": [
-      "en",
-      "pl"
-    ]
-  },
-  "labels": {
-    "blog": "Racconti",
-    "calabria": "Articoli Calabria",
-    "dispensa": "Dispensa",
-    "pages": "Pagine",
-    "ricette": "Ricette"
-  },
-  "translated_slugs": [
-    "calabria",
-    "dispensa"
-  ],
-  "build_redirects": [
-    "calabria",
-    "dispensa",
-    "ricette"
-  ]
+  "types": ["blog", "pages"],
+  "languages": { "source": "it", "targets": [] },
+  "labels": { "blog": "Guide", "pages": "Pagine" },
+  "translated_slugs": [],
+  "build_redirects": []
 }

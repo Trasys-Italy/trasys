@@ -45,8 +45,7 @@
           ]
         },
         "author": {
-          "type": "string",
-          "default": "Redazione uPakk"
+          "type": "string"
         },
         "draft": {
           "type": "boolean",
@@ -320,7 +319,8 @@
       "required": [
         "title",
         "description",
-        "published"
+        "published",
+        "author"
       ],
       "additionalProperties": false
     }

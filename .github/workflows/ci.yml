@@ -31,3 +31,13 @@ jobs:
       - name: Nessun segreto nel repository
         run: |
           ! git ls-files | grep -E '(^|/)(config\.php|app\.key|\.env)$|\.token$'
+  php:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: sodium, zip, curl, mbstring
+      - run: sh scripts/test-php.sh
