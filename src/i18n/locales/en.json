@@ -31,7 +31,9 @@
       "about": "About us",
       "services": "Services",
       "projects": "Projects",
-      "contact": "Contact"
+      "contact": "Contact",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp"
     },
     "cookie": {
       "title": "Cookies and privacy",
@@ -173,6 +175,9 @@
     "projectsMore": "See projects",
     "ctaTitle": "Have a project in mind?",
     "ctaText": "Tell us about it: we will reply with a clear proposal on time and cost.",
-    "ctaButton": "Write to us"
+    "ctaButton": "All contact details",
+    "contactOptions": "Direct contact",
+    "phoneAction": "Call",
+    "whatsappAction": "Message on WhatsApp"
   }
 }

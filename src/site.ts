@@ -14,3 +14,10 @@ export const site = {
     tiktok: import.meta.env.PUBLIC_TIKTOK_URL || ''
   }
 };
+
+// Recapito commerciale pubblico approvato dal titolare.
+export const contact = {
+  mobile: '+39 351 000 9000',
+  tel: 'tel:+393510009000',
+  whatsapp: 'https://wa.me/393510009000'
+};

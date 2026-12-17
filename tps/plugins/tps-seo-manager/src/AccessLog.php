@@ -101,6 +101,53 @@ final class TpsSeoAccessLog
         return $res + ['state' => ['path' => $file, 'inode' => $inode, 'offset' => $offset + $read], 'rotated' => $rotated];
     }
 
+    /**
+     * Rilettura indipendente del log disponibile: tutte le richieste HTTP valide, senza filtri
+     * per pagina, metodo, bot o squadra. Il cursore e i contatori avanzano nella stessa transazione.
+     * Il chiamante serializza le letture del log con il lock privato del plugin.
+     */
+    public function ingestHttpTotals(string $file, int $maxBytes = 60_000_000): int
+    {
+        $db = $this->db;
+        $cursor = $db->rows('SELECT * FROM ' . $db->t('http_cursor') . ' WHERE id=1')[0] ?? [];
+        $fh = @fopen($file, 'rb');
+        if (!$fh) throw new RuntimeException('log non apribile');
+        $daily = []; $count = 0; $read = 0;
+        try {
+            $st = fstat($fh);
+            $inode = (int)$st['ino'];
+            $pos = (int)($cursor['pos'] ?? 0);
+            if (($cursor['source'] ?? '') !== $file || (int)($cursor['inode'] ?? -1) !== $inode || $pos > (int)$st['size']) $pos = 0;
+            if (fseek($fh, $pos) !== 0) throw new RuntimeException('posizione del log non valida');
+            while ($read < $maxBytes && ($line = fgets($fh)) !== false) {
+                if (!str_ends_with($line, "\n")) break;
+                $read += strlen($line);
+                // Anche richieste con destinazione speciale (es. OPTIONS *) o URL non validi.
+                if (!preg_match(self::LINE, $line, $match)) continue;
+                $time = DateTimeImmutable::createFromFormat('d/M/Y:H:i:s O', $match[2]);
+                if (!$time) continue;
+                $day = $time->setTimezone(new DateTimeZone($this->timezone))->format('Y-m-d');
+                $row = &$daily[$day];
+                $row ??= ['requests' => 0, 'bots' => 0, 'backend' => 0, 'errors' => 0];
+                $row['requests']++; $count++;
+                if (self::bot(stripcslashes($match[7]) === '-' ? '' : stripcslashes($match[7])) !== null) $row['bots']++;
+                $path = $this->parse($line)['path'] ?? '';
+                if (preg_match('#^/backend(?:/|$)#i', $path)) $row['backend']++;
+                if ((int)$match[5] >= 400 && (int)$match[5] < 600) $row['errors']++;
+                unset($row);
+            }
+            $pos += $read;
+            $pending = $pos < (int)fstat($fh)['size'] ? 1 : 0;
+        } finally { fclose($fh); }
+        $db->pdo->beginTransaction();
+        try {
+            foreach ($daily as $day => $row) $db->add('http_daily', ['day' => $day], $row);
+            $db->put('http_cursor', ['id' => 1], ['source' => $file, 'inode' => $inode, 'pos' => $pos, 'pending' => $pending, 'scanned_at' => gmdate('c')]);
+            $db->pdo->commit();
+        } catch (Throwable $e) { $db->pdo->rollBack(); throw $e; }
+        return $count;
+    }
+
     /** @return ?array{ip:string,day:string,method:string,path:string,query:string,status:int,ref:string,ua:string} */
     public function parse(string $line): ?array
     {

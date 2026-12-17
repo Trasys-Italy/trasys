@@ -10,7 +10,11 @@ draft: false
 Via San Sisto 34, 24126 Bergamo (BG), Italia
 P. IVA IT07255860962
 
-Email: [info@trasys.it](mailto:info@trasys.it)
+## Parliamo del tuo progetto
+
+- **Cellulare:** [+39 351 000 9000](tel:+393510009000)
+- **WhatsApp:** [Scrivici al +39 351 000 9000](https://wa.me/393510009000)
+- **Email:** [info@trasys.it](mailto:info@trasys.it)
 
 Raccontaci il tuo progetto: ti rispondiamo con una proposta chiara su tempi e costi.
 

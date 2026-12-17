@@ -69,6 +69,15 @@ final class TpsSeoDb
         catch (Throwable) { $db->exec('ALTER TABLE ' . $table('psi') . " ADD COLUMN device VARCHAR(8) NOT NULL DEFAULT 'mobile'"); }
     }
 
+    /** Schema 3: totali HTTP indipendenti dalle visite filtrate. */
+    public static function ensure3(PDO $db, callable $table): void
+    {
+        $end = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin' : '';
+        $n = 'BIGINT NOT NULL DEFAULT 0';
+        $db->exec('CREATE TABLE IF NOT EXISTS ' . $table('http_daily') . " (day DATE NOT NULL PRIMARY KEY, requests $n, bots $n, backend $n, errors $n)$end");
+        $db->exec('CREATE TABLE IF NOT EXISTS ' . $table('http_cursor') . " (id INT NOT NULL PRIMARY KEY, source VARCHAR(1024) NOT NULL, inode $n, pos $n, pending INT NOT NULL DEFAULT 0, scanned_at VARCHAR(30) NOT NULL)$end");
+    }
+
     /**
      * Inserisce o somma: chiave → riga nuova, altrimenti colonne $add sommate.
      * @param array<string,scalar> $key @param array<string,int> $add

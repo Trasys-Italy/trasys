@@ -30,6 +30,10 @@ final class TpsSeoManager
             TpsSeoDb::ensure2($db->pdo, fn(string $n) => $db->t($n));
             @file_put_contents($dataDir . '/schema-2', gmdate('c'));
         }
+        if (!is_file($dataDir . '/schema-3')) {
+            TpsSeoDb::ensure3($db->pdo, fn(string $n) => $db->t($n));
+            @file_put_contents($dataDir . '/schema-3', gmdate('c'));
+        }
     }
 
     // ------------------------------------------------------------------ impostazioni
@@ -209,6 +213,16 @@ final class TpsSeoManager
     {
         $file = $this->logPath();
         if ($file === null) throw new RuntimeException('log del sito non trovato in ~/access-logs: impostare il percorso nel pannello tecnico');
+        $lock = fopen($this->dataDir . '/log-ingest.lock', 'c');
+        if (!$lock) throw new RuntimeException('lock del log non disponibile');
+        try {
+            if (!flock($lock, LOCK_EX | LOCK_NB)) throw new RuntimeException('lettura del log già in corso');
+            return $this->readLog($file);
+        } finally { fclose($lock); }
+    }
+
+    private function readLog(string $file): string
+    {
         $state = $this->readJson('log-state.json');
         $rebuilt = false;
         if (($state['v'] ?? 1) < self::TRAFFIC_VERSION) {
@@ -217,10 +231,12 @@ final class TpsSeoManager
             $state = []; $rebuilt = true;
         }
         $s = $this->settings();
-        $r = (new TpsSeoAccessLog($this->db, $this->ownHosts(), $s['timezone'], $this->dataDir . '/salts'))->ingest($file, $state);
+        $reader = new TpsSeoAccessLog($this->db, $this->ownHosts(), $s['timezone'], $this->dataDir . '/salts');
+        $raw = $reader->ingestHttpTotals($file);
+        $r = $reader->ingest($file, $state);
         $this->writeJson('log-state.json', $r['state'] + ['read_at' => $this->now(), 'v' => self::TRAFFIC_VERSION]);
         return sprintf('%s: %d righe lette, %d visualizzazioni di pagine, %d richieste di bot, %d visite della squadra escluse%s', basename($file), $r['lines'], $r['views'], $r['bots'], $r['staff'],
-            $rebuilt ? ' (conteggi ricalcolati da capo)' : ($r['rotated'] ? ' (file nuovo o ruotato: letto dall\'inizio)' : ''));
+            $rebuilt ? ' (conteggi ricalcolati da capo)' : ($r['rotated'] ? ' (file nuovo o ruotato: letto dall\'inizio)' : '')) . sprintf('; %d richieste HTTP totali importate', $raw);
     }
 
     private function jobGsc(): string

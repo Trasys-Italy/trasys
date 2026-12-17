@@ -162,6 +162,9 @@ $rep = new TpsSeoReport($m->db);
 $today = $m->today();
 $t = $rep->trafficTotals($today, $today);
 sok($t['views'] === 6 && $t['visitors'] === 4, 'viste e visitatori unici: ' . json_encode($t));
+$http = $rep->httpTotals($today, $today);
+sok($http['requests'] === 16 && $http['bots'] === 7 && $http['backend'] === 1 && $http['errors'] === 3, 'totali HTTP inclusivi: ' . json_encode($http));
+sok($http['first'] === $today && !$http['pending'], 'copertura log HTTP');
 sok($t['search'] === 1, 'un ingresso da Google');
 $ch = array_column($rep->channels($today, $today), 'views', 'channel');
 sok(($ch['Ricerca'] ?? 0) === 1 && ($ch['AI'] ?? 0) === 1 && ($ch['Social'] ?? 0) === 1 && ($ch['Email'] ?? 0) === 1 && ($ch['Diretto'] ?? 0) === 1, 'canali: ' . json_encode($ch));
@@ -185,13 +188,21 @@ sok(!str_contains($dump, '203.0.113') && !str_contains($dump, '198.51.100') && !
 // lettura incrementale: nessun doppio conteggio, poi righe nuove, poi rotazione
 $m->job('log');
 sok($rep->trafficTotals($today, $today)['views'] === 6, 'seconda lettura senza righe nuove: nessun doppio conteggio');
+sok($rep->httpTotals($today, $today)['requests'] === 16, 'totale HTTP idempotente');
+// Aggiornamento di una installazione esistente: il vecchio cursore visite è già a fine file.
+$m->db->exec('DELETE FROM ' . $m->db->t('http_daily'));
+$m->db->exec('DELETE FROM ' . $m->db->t('http_cursor'));
+$m->job('log');
+sok($rep->httpTotals($today, $today)['requests'] === 16 && $rep->trafficTotals($today, $today)['views'] === 6, 'backfill HTTP senza ricalcolare le visite esistenti');
 file_put_contents($log, $L('203.0.113.7', 'GET /en/', 200, 'https://www.example.test/', $chrome) . 'riga a metà senza a capo', FILE_APPEND);
 $m->job('log');
 $t2 = $rep->trafficTotals($today, $today);
 sok($t2['views'] === 7 && $t2['visitors'] === 4, 'riga nuova contata, stesso visitatore, riga incompleta rimandata');
+sok($rep->httpTotals($today, $today)['requests'] === 17, 'HTTP incrementale, riga parziale esclusa');
 file_put_contents($log, $L('192.0.2.99', 'GET /', 200, '-', $chrome)); // rotazione: file più corto
 sok(str_contains($m->job('log'), 'ruotato'), 'rotazione riconosciuta');
 sok($rep->trafficTotals($today, $today)['visitors'] === 5, 'nuovo visitatore dopo la rotazione');
+sok($rep->httpTotals($today, $today)['requests'] === 18, 'HTTP dopo rotazione conserva storico');
 sok(count(glob($priv . '/plugin-data/tps-seo-manager/salts/*.key')) >= 1, 'sale del giorno');
 
 // visite della squadra: chi apre il pannello quel giorno non conta come visitatore (nemmeno le pagine viste prima nello stesso blocco)
@@ -200,6 +211,7 @@ $msg = $m->job('log');
 sok(str_contains($msg, '2 visite della squadra escluse') && $rep->trafficTotals($today, $today)['views'] === 8 && $rep->trafficTotals($today, $today)['visitors'] === 5, 'squadra esclusa: ' . $msg);
 file_put_contents($log, $L('203.0.113.60', 'GET /dispensa/', 200, '-', $iphone), FILE_APPEND);
 sok(str_contains($m->job('log'), '1 visite della squadra') && $rep->trafficTotals($today, $today)['views'] === 8, 'squadra riconosciuta anche nelle letture successive (stesso indirizzo, altro dispositivo)');
+sok($rep->httpTotals($today, $today)['requests'] === 22, 'HTTP include anche richieste della squadra');
 
 // ---------------------------------------------------------------- salute del sito
 $msg = $m->job('health');
@@ -285,7 +297,15 @@ sok(array_column($rep->keywordSuggestions($p['from'], $p['to']), 'query') === ['
 $_SESSION = ['csrf' => 'c'];
 // il runtime crea un proprio manager con cURL: per le viste si usa lo stesso database, già popolato
 $html = $r->run('tps-seo-manager', $r->opSections['analytics']['render'], ['days' => '7'], $user);
-foreach (['Visitatori unici', 'seo-chart', 'Ricerca', 'ChatGPT', 'Googlebot', 'OpenAI', '/pagina-sparita/', 'plugin_asset=tps-seo-manager/seo.css'] as $s) sok(str_contains($html, $s), "analytics contiene $s");
+sok(isset($r->sections['p-tps-seo-manager-analytics'], $r->sections['p-tps-seo-manager-seo']), 'dashboard disponibili anche nel pannello tecnico');
+$_GET = ['days' => '7'];
+$techAnalytics = $r->run('tps-seo-manager', $r->sections['p-tps-seo-manager-analytics']['render']);
+sok(str_contains($techAnalytics, 'Accessi totali al server') && str_contains($techAnalytics, 'section=p-tps-seo-manager-analytics'), 'Analytics tecnico: dati e navigazione');
+$_GET = ['tab' => 'parole'];
+$techSeo = $r->run('tps-seo-manager', $r->sections['p-tps-seo-manager-seo']['render']);
+sok(str_contains($techSeo, 'section=p-tps-seo-manager-seo') && !str_contains($techSeo, 'p_seo_kw_add'), 'SEO tecnico in sola lettura');
+$_GET = [];
+foreach (['Accessi totali al server', 'Visitatori unici', 'seo-chart', 'Ricerca', 'ChatGPT', 'Googlebot', 'OpenAI', '/pagina-sparita/', 'plugin_asset=tps-seo-manager/seo.css'] as $s) sok(str_contains($html, $s), "analytics contiene $s");
 sok(!str_contains($html, 'style=') && !str_contains($html, '<script'), 'niente stili o script in linea (CSP)');
 foreach (['panoramica', 'ricerche', 'pagine', 'parole', 'opportunita', 'indicizzazione', 'bing', 'velocita', 'ai', 'salute', 'registro'] as $tab) {
     $html = $r->run('tps-seo-manager', $r->opSections['seo']['render'], ['tab' => $tab, 'days' => '28'], $user);
@@ -325,6 +345,26 @@ sok(($out['tps-seo-manager:log'] ?? '') === 'ok' && ($out['tps-seo-manager:night
 $res = $r->run('tps-seo-manager', $r->opActions['p_seo_kw_remove']['handler'], ['id' => (string)$ranks['nduja']['id']], [], $user);
 sok($res['notice'] === 'Parola chiave tolta.' && count($rep->keywords()) === 1, 'rimozione');
 sok(is_array(($r->services['seo.summary'])()()['traffic']), 'servizio riepilogo');
+// Audit: anteprima, autorizzazione, destinatario, orario italiano e deduplica (SMTP simulato).
+$pdo->exec('CREATE TABLE IF NOT EXISTS twc_admin (id INTEGER PRIMARY KEY, email TEXT)');
+$pdo->exec("INSERT INTO twc_admin (id,email) VALUES (1,'at@example.test')");
+$audit = new TpsSeoAudit($m);
+sok(!$audit->enabled(), 'audit disabilitato finché non autorizzato');
+$sent = [];
+$send = function ($to,$sub,$body) use (&$sent) { $sent[] = compact('to','sub','body'); };
+$winter = new DateTimeImmutable('2026-12-17T00:00:00Z');
+$summer = new DateTimeImmutable('2026-07-17T23:00:00Z');
+sok(TpsSeoAudit::day($winter) === '2026-12-16' && TpsSeoAudit::day($summer) === '2026-07-17', 'giorno precedente in ora italiana inverno/estate');
+sok($audit->send($winter, $send, false) === 'audit non autorizzato o destinatario cambiato' && !$sent, 'nessun invio senza autorizzazione');
+$audit->configure(true, 'at@example.test');
+sok($audit->send(new DateTimeImmutable('2026-12-17T01:00:00Z'), $send, false) === 'fuori orario', 'non inviare alle 02 italiane');
+sok(str_contains($audit->send($winter, $send, false), 'audit inviato') && count($sent) === 1 && $sent[0]['to'] === 'at@example.test', 'invio a AT alle 01 italiane');
+sok(str_contains($sent[0]['body'], 'SALUTE DEL SITO') && str_contains($sent[0]['body'], 'ANALYTICS') && str_contains($sent[0]['body'], '2026-12-16') && strlen($sent[0]['body']) < 8000, 'report completo giorno precedente');
+sok(str_contains($audit->send($winter, $send, false), 'già tentato') && count($sent) === 1, 'nessun doppio invio');
+$pdo->exec("UPDATE twc_admin SET email='new@example.test' WHERE id=1");
+sok(!$audit->enabled() && str_contains($audit->send($summer, $send, false), 'non autorizzato'), 'variazione destinatario richiede nuova conferma');
+$audit->configure(false, '');
+sok(isset($r->services['seo.daily-audit']), 'servizio cron audit');
 // seconda esecuzione dell'entrypoint
 $r->update('tps-seo-manager'); sok($rt()->boot() === [], 'seconda esecuzione');
 

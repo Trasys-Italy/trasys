@@ -31,7 +31,9 @@
       "about": "Chi siamo",
       "services": "Servizi",
       "projects": "Progetti",
-      "contact": "Contatti"
+      "contact": "Contatti",
+      "phone": "Telefono",
+      "whatsapp": "WhatsApp"
     },
     "machineNote": "",
     "cookie": {
@@ -218,6 +220,9 @@
     "projectsMore": "Vedi i progetti",
     "ctaTitle": "Hai un progetto in mente?",
     "ctaText": "Raccontacelo: ti rispondiamo con una proposta chiara su tempi e costi.",
-    "ctaButton": "Scrivici"
+    "ctaButton": "Tutti i contatti",
+    "contactOptions": "Contatti diretti",
+    "phoneAction": "Chiama",
+    "whatsappAction": "Scrivi su WhatsApp"
   }
 }
