@@ -2,7 +2,7 @@
 kind: "pages"
 lang: "en"
 source: "chi-siamo"
-source_hash: "41c64170fcbcdc53105b66d7d959dca1cfff2a90bed4f54466b5fd3868ea07b5"
+source_hash: "37bbf60efb36d46d259fbfc8f4437a077ed16c57f9fde1b8a7fc9f58c5b6a89e"
 machine: true
 reviewed: false
 title: "About us – Trasys, Italian IT company since 2011"
@@ -23,4 +23,4 @@ h1: "About us"
 
 We combine field experience with AI-assisted development tools. This lets us deliver tailor-made solutions quickly and at a cost that works for small and medium businesses, without compromising on security, performance and SEO.
 
-**Advanced Digital Services · AI Assisted.** The best is yet to come.
+**Advanced Digital Services · AI Assisted.** Tailored solutions for your digital future.

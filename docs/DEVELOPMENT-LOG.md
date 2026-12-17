@@ -36,3 +36,7 @@
 - Pacchetto `scripts/release-package.sh`, workflow `deploy.yml` (Git di cPanel, branch deploy-www) e `tps-install.yml` (database, cartella privata, attivazione con impronta del token scelto dal titolare, cron).
 - Test PHP senza database: OK in locale. Installazione non ancora eseguita: serve il repository pubblico.
 - Attivazione del pannello con `activation-key.txt` (16 caratteri, caricato dal titolare nella cartella del sito): il Core ne salva l'impronta e cancella il file; file negato dal web e escluso dal deploy; test `tests/activation-key.php`. Tolto il secret TPS_ACTIVATION_TOKEN.
+
+## 17/12/2026 — Homepage: identità e layout B2B (ChatGPT)
+- Personalizzazione locale: nuovo claim approvato dal titolare, posizionamento partner tecnologico per le PMI, hero responsive a due colonne, immagine illustrativa generata con AI (`public/brand/hero-digital-future.webp`, 900×1125, circa 71 KiB, non una foto del personale Trasys) e sei aree di servizio. Guide preservate e spostate dopo storia/progetti.
+- Coordinamento con gli altri provider tramite branch dedicato; nessuna modifica al tema TPS, al Core, ai plugin o al deploy. Verifica build e collaudo visivo da completare prima dell'approvazione del merge.
