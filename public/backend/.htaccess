@@ -1,0 +1,5 @@
+# cPanel EA-PHP 8.4 sotto /backend/.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php84 .php .php8 .phtml
+</IfModule>
+Options -Indexes

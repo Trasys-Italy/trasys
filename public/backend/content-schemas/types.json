@@ -1,0 +1,7 @@
+{
+  "types": ["blog", "pages"],
+  "languages": { "source": "it", "targets": [] },
+  "labels": { "blog": "Guide", "pages": "Pagine" },
+  "translated_slugs": [],
+  "build_redirects": []
+}
