@@ -35,3 +35,4 @@
 - Copiato il TPS Core dal master upakk@1776d07 senza moduli e-commerce; plugin TPS Security e SEO Manager; schemi editor per guide e pagine.
 - Pacchetto `scripts/release-package.sh`, workflow `deploy.yml` (Git di cPanel, branch deploy-www) e `tps-install.yml` (database, cartella privata, attivazione con impronta del token scelto dal titolare, cron).
 - Test PHP senza database: OK in locale. Installazione non ancora eseguita: serve il repository pubblico.
+- Attivazione del pannello con `activation-key.txt` (16 caratteri, caricato dal titolare nella cartella del sito): il Core ne salva l'impronta e cancella il file; file negato dal web e escluso dal deploy; test `tests/activation-key.php`. Tolto il secret TPS_ACTIVATION_TOKEN.

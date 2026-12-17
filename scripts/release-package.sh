@@ -33,7 +33,7 @@ cat > release/.cpanel.yml <<YML
 deployment:
   tasks:
     - export DEPLOYPATH=\$HOME/${DOCROOT_DIR}/
-    - /usr/bin/rsync -a --delete --exclude=.well-known --exclude=/.htaccess --exclude=error_log --exclude=/backend/plugins/ --exclude=/media/ --exclude=/cgi-bin/ public/ \$DEPLOYPATH
+    - /usr/bin/rsync -a --delete --exclude=.well-known --exclude=/.htaccess --exclude=error_log --exclude=/backend/plugins/ --exclude=/media/ --exclude=/cgi-bin/ --exclude=/activation-key.txt public/ \$DEPLOYPATH
     - /bin/mkdir -p \$DEPLOYPATH/backend/plugins
     - /usr/bin/rsync -a public/backend/plugins/.htaccess \$DEPLOYPATH/backend/plugins/.htaccess
     - $PHP \$DEPLOYPATH/backend/tools/content-run.php search >> \$HOME/${PRIVATE_ENV}/search.log 2>&1 || true

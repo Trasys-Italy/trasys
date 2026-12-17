@@ -1,9 +1,9 @@
 name: TPS install
 # Prima installazione del TPS Core su www.trasys.it (adattata da edomea/upakk .github/workflows/tps-install.yml; senza staging).
 #   cartella privata ~/trasys-private/production (0700), database e utente con privilegi minimi, config.php e app.key (0600),
-#   token di attivazione (sul server solo l'impronta SHA-256, 24 ore), .htaccess del sito, cron del backup e dei plugin,
-#   poi la pubblicazione con il workflow "Pubblica sito (cPanel)".
-# Il token di attivazione lo sceglie il titolare: secret TPS_ACTIVATION_TOKEN dell'ambiente cpanel-trasys (da 40 a 128 caratteri).
+#   .htaccess del sito, cron del backup e dei plugin, poi la pubblicazione con il workflow "Pubblica sito (cPanel)".
+# Attivazione dell'Amministratore Tecnico (procedura del titolare): file activation-key.txt con chiave di 16 caratteri caricato
+# dal titolare nella cartella principale del sito via FTP o File Manager. Nessuna chiave passa da GitHub.
 # Ripetibile: config.php, app.key e database esistenti non vengono mai sovrascritti.
 on:
   workflow_dispatch:
@@ -31,17 +31,15 @@ jobs:
             scripts
             public
             backend
-      - name: Cartella privata, database, chiavi, attivazione e cron
+      - name: Cartella privata, database, chiavi e cron
         env:
           CONFERMA: ${{ inputs.conferma }}
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
           CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
-          TOKEN: ${{ secrets.TPS_ACTIVATION_TOKEN }}
         run: |
           set -euo pipefail
           [ "$CONFERMA" = INSTALLA ] || { echo "::error::scrivi INSTALLA nel campo di conferma"; exit 1; }
-          [ ${#TOKEN} -ge 40 ] && [ ${#TOKEN} -le 128 ] || { echo "::error::secret TPS_ACTIVATION_TOKEN mancante o non lungo 40-128 caratteri"; exit 1; }
           . scripts/cpanel-lib.sh
           home=$(cp_home); echo "::add-mask::$home"
           suffix=$(php -r '$s=require "backend/site.php"; preg_match("~_([a-z0-9_]+)\\\$/D\$~", $s["environments"]["production"]["db_name_pattern"], $m); echo $m[1] ?? "";')
@@ -83,16 +81,11 @@ jobs:
           chmod_path "$envdir/config.php" 0600
           if ! file_exists "$envdir" app.key; then key=$(openssl rand -base64 32); echo "::add-mask::$key"; uapi Fileman/save_file_content "dir=$envdir" "file=app.key" "content=$key" >/dev/null; echo "✓ chiave d'istanza"; fi
           chmod_path "$envdir/app.key" 0600
-          # 3) attivazione dell'Amministratore Tecnico: sul server solo l'impronta del token scelto dal titolare (24 ore)
-          dig=$(printf '%s' "$TOKEN" | sha256sum | cut -c1-64)
-          uapi Fileman/save_file_content "dir=$envdir" "file=activation.token" "content=sha256:$dig" >/dev/null
-          chmod_path "$envdir/activation.token" 0600
-          echo "✓ token di attivazione (impronta, valido 24 ore)"
-          # 4) .htaccess del sito (il deploy non lo tocca): PHP 8.4, HTTPS, 404, cache
+          # 3) .htaccess del sito (il deploy non lo tocca): PHP 8.4, HTTPS, 404, cache
           uapi Fileman/save_file_content "dir=$dr" "file=.htaccess" "content=$(cat public/.htaccess)" >/dev/null
           chmod_path "$dr/.htaccess" 0644
           echo "✓ .htaccess del sito"
-          # 5) cron: backup quotidiano e cron orario dei plugin (SEO Manager), solo se mancano. Si cerca il percorso di Trasys:
+          # 4) cron: backup quotidiano e cron orario dei plugin (SEO Manager), solo se mancano. Si cerca il percorso di Trasys:
           #    l'account ospita anche altri siti TPS con le loro righe.
           php84=/opt/cpanel/ea-php84/root/usr/bin/php
           if api2 Cron listcron | jq -e --arg p "$DOCROOT_DIR/backend/tools/backup-run.php" '.cpanelresult.data[]? | select((.command // "") | contains($p))' >/dev/null; then echo "✓ cron del backup già presente"
