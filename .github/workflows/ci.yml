@@ -1,14 +1,12 @@
 name: CI
 # Build del sito in produzione e staging a ogni PR e push su main.
-# Il tema @edomea/tps-theme arriva da GitHub Packages (pubblicato da edomea/upakk): il pacchetto deve
-# dare accesso a questo repository (Package settings → Manage Actions access → edomea/trasys, ruolo Read).
+# Il tema @edomea/tps-theme è la release del master in vendor/tps/ (verificata con SHA-256).
 on:
   pull_request:
   push:
     branches: [main]
 permissions:
   contents: read
-  packages: read
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -18,11 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          registry-url: 'https://npm.pkg.github.com'
-          scope: '@edomea'
-      - run: npm install --no-audit --no-fund
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Release del tema TPS integra
+        run: echo "82218b306d9be4ade84f1e68b6162e0db98a97749c2242a2af19be84195b5cf2  vendor/tps/edomea-tps-theme-0.6.1.tgz" | sha256sum -c -
+      - run: npm ci --no-audit --no-fund
       - name: Build produzione e staging
         run: |
           set -eu

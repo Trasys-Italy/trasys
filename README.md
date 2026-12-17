@@ -6,7 +6,7 @@ Costruito sulla piattaforma **TPS** (Trasys Platform/Web Core). Questo repositor
 
 | Parte | Tecnologia | Dove |
 |---|---|---|
-| Frontend, SEO, lingue (IT, EN) | Astro 5 statico + `@edomea/tps-theme` ^0.6.0 | `src/` |
+| Frontend, SEO, lingue (IT, EN) | Astro 5 statico + `@edomea/tps-theme` 0.6.1 (release in `vendor/tps/`) | `src/` |
 | Stile (design token) | CSS | `src/styles/tokens.css`, `src/styles/theme.css` |
 | Identità, menu, piè di pagina | TS (solo dati) | `src/site.ts`, `src/tps.config.ts` |
 | Testi delle pagine | JSON per lingua | `src/i18n/locales/*.json` |
@@ -18,8 +18,6 @@ Il **TPS Core** PHP (pannello, editor, login MFA, backup, plugin) non è ancora 
 ## Sviluppo
 
 ```sh
-# una volta: token GitHub con read:packages per scaricare @edomea/tps-theme
-export NODE_AUTH_TOKEN=...   # oppure ~/.npmrc con //npm.pkg.github.com/:_authToken=...
 npm install
 npm run dev     # http://localhost:4321
 npm run build   # build statica in dist/

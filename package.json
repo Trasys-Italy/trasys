@@ -11,7 +11,7 @@
     "check": "astro build"
   },
   "dependencies": {
-    "@edomea/tps-theme": "^0.6.0",
+    "@edomea/tps-theme": "file:vendor/tps/edomea-tps-theme-0.6.1.tgz",
     "astro": "5.16.0"
   }
 }
