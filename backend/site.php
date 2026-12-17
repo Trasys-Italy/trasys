@@ -1,0 +1,27 @@
+<?php
+// Identità pubblica del progetto (nessun segreto). Percorsi privati, credenziali DB, chiavi e token stanno SOLO
+// nella cartella privata fuori dal webroot: <home>/<private_dir>/<ambiente>/config.php (vedi config.example.php).
+return [
+ 'project' => 'Trasys',
+ 'slug' => 'trasys',
+ 'owner' => 'Trasys S.r.l.',
+ 'domain' => 'trasys.it',
+ 'version' => '0.1.0',
+ 'session_prefix' => 'TRS',
+ 'private_dir' => 'trasys-private',
+ // Trasys non usa lo staging (decisione del titolare, 17/12/2026): il Core gira solo in produzione.
+ 'environments' => [
+  'staging' => [
+   'host' => 'staging.trasys.it',
+   'enabled' => false,
+   'db_name_pattern' => '/^[a-z0-9]+_trs_stage$/D',
+  ],
+  'production' => [
+   'host' => 'www.trasys.it',
+   'enabled' => true,
+   'db_name_pattern' => '/^[a-z0-9]+_trs_prod$/D',
+   // Sezioni di e-commerce del Core non usate da Trasys.
+   'sections_off' => ['commerce', 'logistics', 'products', 'stock'],
+  ],
+ ],
+];

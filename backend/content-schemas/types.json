@@ -1,0 +1,32 @@
+{
+  "types": [
+    "blog",
+    "calabria",
+    "dispensa",
+    "pages",
+    "ricette"
+  ],
+  "languages": {
+    "source": "it",
+    "targets": [
+      "en",
+      "pl"
+    ]
+  },
+  "labels": {
+    "blog": "Racconti",
+    "calabria": "Articoli Calabria",
+    "dispensa": "Dispensa",
+    "pages": "Pagine",
+    "ricette": "Ricette"
+  },
+  "translated_slugs": [
+    "calabria",
+    "dispensa"
+  ],
+  "build_redirects": [
+    "calabria",
+    "dispensa",
+    "ricette"
+  ]
+}
