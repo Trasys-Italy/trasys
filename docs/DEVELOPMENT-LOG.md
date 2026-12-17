@@ -24,3 +24,9 @@
 ## 17/12/2026 — Collegamento cPanel verificato
 - Test collegamento cPanel riuscito (token accettato). trasys.it è dominio aggiuntivo con cartella `~/trasys.it` (oggi vuota, HTTP 403); staging.trasys.it non esiste.
 - Guida corretta: `PRODUCTION_DIR=trasys.it`; il deploy non usa più `public_html` come valore predefinito.
+
+## 17/12/2026 — Sito completo e pubblicazione diretta su www
+- Decisione del titolare: niente staging, ogni push su `main` va su www.trasys.it (cartella `~/trasys.it`).
+- Sito solo in italiano (traduzioni EN delle pagine conservate in `src/content/translations/pages/en/` per il futuro).
+- Pagine: Home (vista `src/views/Home.astro`), Chi siamo, Servizi, Progetti, Contatti (pagine libere in `src/content/pages/`), Guide (`/guide/`, ex blog), privacy reale.
+- Prime 3 guide e regole editoriali (`docs/guide-editoriali.md`). Newsletter non pubblicata finché manca il TPS Core.

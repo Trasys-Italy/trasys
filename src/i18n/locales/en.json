@@ -12,19 +12,26 @@
     "navMain": "Main",
     "navInfo": "Information",
     "nav": {
-      "blog": "Stories",
-      "newsletter": "Newsletter"
+      "about": "About us",
+      "services": "Services",
+      "projects": "Projects",
+      "blog": "Guides",
+      "contact": "Contact"
     },
     "whatsappOrder": "Message us on WhatsApp",
     "language": "Language",
-    "footerAbout": "Trasys S.r.l. – Bergamo, Italy. Since 2011.",
+    "footerAbout": "Advanced Digital Services · AI Assisted.",
     "footer": {
-      "blog": "Stories",
+      "blog": "Guides",
       "newsletter": "Newsletter",
       "privacy": "Privacy and cookies",
       "credits": "Photo credits",
       "cookieReopen": "Reopen cookie notice",
-      "developedBy": "Website by"
+      "developedBy": "Website by",
+      "about": "About us",
+      "services": "Services",
+      "projects": "Projects",
+      "contact": "Contact"
     },
     "cookie": {
       "title": "Cookies and privacy",
@@ -35,8 +42,8 @@
     }
   },
   "landing": {
-    "title": "Trasys | Custom software built with AI",
-    "description": "Trasys S.r.l., an Italian company since 2011: custom software built with AI.",
+    "title": "Trasys | Custom software built with AI, websites and e-commerce",
+    "description": "Trasys S.r.l., Italian IT company since 2011: custom software built with AI, websites, e-commerce, digital signage and guides to fix everyday problems.",
     "h1": "Trasys",
     "lead": "Website under construction. The best is yet to come.",
     "latest": "Latest stories",
@@ -52,14 +59,14 @@
     ]
   },
   "blog": {
-    "title": "Stories | TPS project",
-    "description": "All stories.",
-    "h1": "Stories",
-    "lead": "News and stories.",
-    "empty": "The first stories are on their way.",
-    "all": "All stories",
+    "title": "IT guides: how to fix everyday problems | Trasys",
+    "description": "Simple, practical guides to fix the most common problems with PCs, smartphones, internet, email and apps (in Italian).",
+    "h1": "Guides",
+    "lead": "Step-by-step fixes for everyday IT problems. Guides are written in Italian.",
+    "empty": "The first guides are coming soon.",
+    "all": "All guides",
     "draft": "Draft",
-    "author": "Editorial team"
+    "author": "Trasys editorial team"
   },
   "newsletter": {
     "title": "Newsletter | TPS project",
@@ -105,5 +112,67 @@
   },
   "notFound": {
     "cta": "Back to the home page"
+  },
+  "home": {
+    "title": "Trasys | Custom software built with AI, websites and e-commerce",
+    "description": "Trasys S.r.l., Italian IT company since 2011: custom software built with AI, websites, e-commerce, digital signage and guides to fix everyday problems.",
+    "eyebrow": "Advanced Digital Services · AI Assisted",
+    "h1": "Custom software built with artificial intelligence",
+    "lead": "Since 2011 we have helped businesses and professionals with technology. Today we design tailor-made software, websites and e-commerce, faster and more affordable thanks to AI.",
+    "cta": [
+      {
+        "label": "Our services",
+        "page": "servizi"
+      },
+      {
+        "label": "Contact us",
+        "page": "contatti"
+      }
+    ],
+    "servicesTitle": "What we do",
+    "services": [
+      [
+        "Custom software",
+        "Management tools, automations and integrations built around your processes."
+      ],
+      [
+        "Websites and e-commerce",
+        "Fast, multilingual, search-ready sites with an editor and SEO monitoring."
+      ],
+      [
+        "Marketplaces",
+        "Selling on Amazon and eBay: store, listings, pricing and logistics."
+      ],
+      [
+        "Digital signage",
+        "LED walls and screens for shops and outdoor spaces, with AI-assisted graphics."
+      ],
+      [
+        "VoIP telephony",
+        "IP PBXs and phones for offices and shops, snom experience since 2012."
+      ],
+      [
+        "IT support",
+        "Help with PCs, smartphones, networks and email."
+      ]
+    ],
+    "servicesMore": "All services",
+    "guidesTitle": "Latest guides",
+    "guidesLead": "New fixes for common IT problems every day (in Italian).",
+    "guidesMore": "All guides",
+    "storyTitle": "Over 15 years in technology",
+    "story": "Founded in 2011, Trasys has worked in technology retail, technical support, telephony and B2B. That field experience now powers our software projects.",
+    "storyMore": "Our story",
+    "projectsTitle": "Selected projects",
+    "projects": [
+      "Edomea",
+      "IperNatura",
+      "Fotovoltaico Pro",
+      "uPakk"
+    ],
+    "projectsMore": "See projects",
+    "ctaTitle": "Have a project in mind?",
+    "ctaText": "Tell us about it: we will reply with a clear proposal on time and cost.",
+    "ctaButton": "Write to us"
   }
 }

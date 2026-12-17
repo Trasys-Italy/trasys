@@ -12,19 +12,26 @@
     "navMain": "Principale",
     "navInfo": "Informazioni",
     "nav": {
-      "blog": "Racconti",
-      "newsletter": "Newsletter"
+      "about": "Chi siamo",
+      "services": "Servizi",
+      "projects": "Progetti",
+      "blog": "Guide",
+      "contact": "Contatti"
     },
     "whatsappOrder": "Scrivici su WhatsApp",
     "language": "Lingua",
-    "footerAbout": "Trasys S.r.l. – Bergamo. Dal 2011.",
+    "footerAbout": "Advanced Digital Services · AI Assisted.",
     "footer": {
-      "blog": "Racconti",
+      "blog": "Guide",
       "newsletter": "Newsletter",
       "privacy": "Privacy e cookie",
       "credits": "Crediti foto",
       "cookieReopen": "Riapri informativa cookie",
-      "developedBy": "Sito sviluppato da"
+      "developedBy": "Sito sviluppato da",
+      "about": "Chi siamo",
+      "services": "Servizi",
+      "projects": "Progetti",
+      "contact": "Contatti"
     },
     "machineNote": "",
     "cookie": {
@@ -36,8 +43,8 @@
     }
   },
   "landing": {
-    "title": "Trasys | Software personalizzati sviluppati con AI",
-    "description": "Trasys S.r.l., azienda italiana dal 2011: software personalizzati sviluppati con AI.",
+    "title": "Trasys | Software personalizzati sviluppati con AI, siti ed e-commerce",
+    "description": "Trasys S.r.l., azienda informatica italiana dal 2011: software su misura sviluppati con AI, siti, e-commerce, digital signage e guide per risolvere i problemi di tutti i giorni.",
     "h1": "Trasys",
     "lead": "Sito in preparazione. The best is yet to come.",
     "latest": "Ultimi racconti",
@@ -53,14 +60,14 @@
     ]
   },
   "blog": {
-    "title": "Racconti | Trasys",
-    "description": "Tutti i racconti del sito.",
-    "h1": "Racconti",
-    "lead": "Notizie e storie.",
-    "empty": "I primi racconti sono in preparazione.",
-    "all": "Tutti i racconti",
+    "title": "Guide informatiche: come risolvere i problemi di tutti i giorni | Trasys",
+    "description": "Guide semplici e pratiche per risolvere i problemi più comuni di PC, smartphone, internet, email e app.",
+    "h1": "Guide",
+    "lead": "Soluzioni passo passo ai piccoli problemi informatici di tutti i giorni.",
+    "empty": "Le prime guide sono in arrivo.",
+    "all": "Tutte le guide",
     "draft": "Bozza",
-    "author": "Redazione"
+    "author": "Redazione Trasys"
   },
   "newsletter": {
     "title": "Newsletter | Trasys",
@@ -98,20 +105,50 @@
   },
   "privacy": {
     "title": "Privacy e cookie | Trasys",
-    "description": "Informativa privacy e cookie di {owner}.",
+    "description": "Informativa privacy e cookie di {owner}: quali dati trattiamo, perché e quali sono i tuoi diritti.",
     "h1": "Privacy e cookie",
-    "draft": "Testo di esempio: da sostituire con l'informativa del titolare.",
+    "draft": "",
     "sections": [
       {
-        "h": "Titolare",
+        "h": "Titolare del trattamento",
         "p": [
-          "{owner}, {address}. Contatto: {email}."
+          "{owner}, {address}. P. IVA IT07255860962. Contatto: {email}."
+        ]
+      },
+      {
+        "h": "Dati trattati durante la navigazione",
+        "p": [
+          "Il server che ospita il sito registra in automatico, per sicurezza e per statistiche aggregate, dati tecnici come indirizzo IP, pagina richiesta, data e ora, browser e sistema operativo. Questi registri sono conservati per il tempo strettamente necessario e non vengono usati per identificare i visitatori."
+        ]
+      },
+      {
+        "h": "Dati che ci invii",
+        "p": [
+          "Se ci scrivi via email usiamo i tuoi dati solo per risponderti e, se lo chiedi, per preparare un preventivo. La base giuridica è la tua richiesta (art. 6, par. 1, lett. b, GDPR). Conserviamo la corrispondenza per il tempo necessario a gestire la richiesta e per gli obblighi di legge."
         ]
       },
       {
         "h": "Cookie",
         "p": [
-          "Il sito usa solo strumenti tecnici necessari."
+          "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo. Non usiamo cookie pubblicitari, di profilazione o di analisi di terze parti."
+        ]
+      },
+      {
+        "h": "Destinatari",
+        "p": [
+          "I dati possono essere trattati dal fornitore di hosting e di posta elettronica, che agiscono come responsabili del trattamento. Non vendiamo né cediamo i tuoi dati a terzi."
+        ]
+      },
+      {
+        "h": "I tuoi diritti",
+        "p": [
+          "Puoi chiedere accesso, rettifica, cancellazione, limitazione od opposizione al trattamento e la portabilità dei dati scrivendo a {email}. Puoi anche proporre reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it)."
+        ]
+      },
+      {
+        "h": "Aggiornamenti",
+        "p": [
+          "Ultimo aggiornamento: 17 dicembre 2026."
         ]
       }
     ]
@@ -120,5 +157,67 @@
     "h1": "Pagina non trovata",
     "lead": "La pagina che cerchi non esiste o è stata spostata.",
     "cta": "Torna alla pagina iniziale"
+  },
+  "home": {
+    "title": "Trasys | Software personalizzati sviluppati con AI, siti ed e-commerce",
+    "description": "Trasys S.r.l., azienda informatica italiana dal 2011: software su misura sviluppati con AI, siti, e-commerce, digital signage e guide per risolvere i problemi di tutti i giorni.",
+    "eyebrow": "Advanced Digital Services · AI Assisted",
+    "h1": "Software personalizzati sviluppati con l'intelligenza artificiale",
+    "lead": "Dal 2011 aiutiamo aziende e professionisti con la tecnologia. Oggi progettiamo software, siti ed e-commerce su misura, più veloci e sostenibili grazie all'AI.",
+    "cta": [
+      {
+        "label": "Scopri i servizi",
+        "page": "servizi"
+      },
+      {
+        "label": "Contattaci",
+        "page": "contatti"
+      }
+    ],
+    "servicesTitle": "Cosa facciamo",
+    "services": [
+      [
+        "Software su misura",
+        "Gestionali, automazioni e integrazioni costruiti attorno ai tuoi processi."
+      ],
+      [
+        "Siti ed e-commerce",
+        "Siti veloci, multilingua e pronti per Google, con editor e monitoraggio SEO."
+      ],
+      [
+        "Marketplace",
+        "Vendita su Amazon ed eBay: negozio, schede prodotto, prezzi e logistica."
+      ],
+      [
+        "Digital signage",
+        "Ledwall e schermi per negozi e spazi esterni, con grafica assistita dall'AI."
+      ],
+      [
+        "Telefonia VoIP",
+        "Centralini IP e telefoni per uffici e negozi, esperienza snom dal 2012."
+      ],
+      [
+        "Assistenza IT",
+        "Supporto per PC, smartphone, reti e posta elettronica."
+      ]
+    ],
+    "servicesMore": "Tutti i servizi",
+    "guidesTitle": "Ultime guide",
+    "guidesLead": "Ogni giorno nuove soluzioni ai problemi informatici più comuni.",
+    "guidesMore": "Tutte le guide",
+    "storyTitle": "Oltre 15 anni di tecnologia",
+    "story": "Fondata nel 2011, Trasys ha lavorato nel retail tecnologico, nell'assistenza tecnica, nella telefonia e nel B2B. Questa esperienza sul campo oggi è al servizio dei nostri progetti software.",
+    "storyMore": "La nostra storia",
+    "projectsTitle": "Alcuni progetti",
+    "projects": [
+      "Edomea",
+      "IperNatura",
+      "Fotovoltaico Pro",
+      "uPakk"
+    ],
+    "projectsMore": "Vedi i progetti",
+    "ctaTitle": "Hai un progetto in mente?",
+    "ctaText": "Raccontacelo: ti rispondiamo con una proposta chiara su tempi e costi.",
+    "ctaButton": "Scrivici"
   }
 }

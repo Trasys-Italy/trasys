@@ -4,14 +4,14 @@ name: Pubblica sito (cPanel)
 # Guida: docs/github-secrets-cpanel.md
 on:
   push:
-    branches: [main]            # staging automatico, solo se la variabile STAGING_DOMAIN è impostata
+    branches: [main]            # produzione automatica: Trasys non usa lo staging (decisione del titolare, 17/12/2026)
   workflow_dispatch:
     inputs:
       ambiente:
         description: 'Dove pubblicare'
         type: choice
-        options: [staging, produzione]
-        default: staging
+        options: [produzione, staging]
+        default: produzione
       conferma:
         description: 'Per la produzione scrivi PUBBLICA'
         type: string
@@ -30,7 +30,8 @@ jobs:
       - name: Ambiente e dominio
         id: target
         env:
-          AMBIENTE: ${{ github.event_name == 'push' && 'staging' || inputs.ambiente }}
+          AMBIENTE: ${{ github.event_name == 'push' && 'produzione' || inputs.ambiente }}
+          EVENTO: ${{ github.event_name }}
           CONFERMA: ${{ inputs.conferma }}
           STAGING_DOMAIN: ${{ vars.STAGING_DOMAIN }}
           STAGING_DIR: ${{ vars.STAGING_DIR }}
@@ -39,13 +40,14 @@ jobs:
         run: |
           set -eu
           if [ "$AMBIENTE" = "produzione" ]; then
-            [ "$CONFERMA" = "PUBBLICA" ] || { echo "::error::Per la produzione scrivi PUBBLICA nel campo di conferma."; exit 1; }
-            dom="$PRODUCTION_DOMAIN"; dir="${PRODUCTION_DIR:?PRODUCTION_DIR non impostata}"; env=production
+            # Avvio manuale: conferma esplicita. Push su main: pubblicazione automatica (il merge è la conferma).
+            [ "$EVENTO" = "push" ] || [ "$CONFERMA" = "PUBBLICA" ] || { echo "::error::Per la produzione scrivi PUBBLICA nel campo di conferma."; exit 1; }
+            # Valori pubblici, non segreti: le variabili dell'ambiente possono sostituirli.
+            dom="${PRODUCTION_DOMAIN:-www.trasys.it}"; dir="${PRODUCTION_DIR:-trasys.it}"; env=production
           else
             dom="$STAGING_DOMAIN"; dir="${STAGING_DIR:-$STAGING_DOMAIN}"; env=staging
           fi
           if [ -z "$dom" ]; then
-            if [ "${{ github.event_name }}" = "push" ]; then echo "::notice::STAGING_DOMAIN non impostato: nessuna pubblicazione."; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "::error::Dominio non impostato nelle variabili dell'ambiente cpanel-trasys."; exit 1
           fi
           case "$dir" in /*|*..*) echo "::error::La cartella deve essere relativa alla home di cPanel, senza '..'"; exit 1;; esac

@@ -22,10 +22,9 @@ Facoltativo: in *Deployment branches* scegli *Selected branches* → `main`.
 ## 4. Variabili dell'ambiente (*Environment variables → Add variable*)
 | Nome | Valore | Note |
 |---|---|---|
-| `STAGING_DOMAIN` | `staging.trasys.it` | se impostata, ogni push su `main` pubblica lo staging (con `noindex`) |
-| `STAGING_DIR` | cartella del sottodominio nella home | di solito uguale al dominio: `staging.trasys.it` |
-| `PRODUCTION_DOMAIN` | `www.trasys.it` | |
-| `PRODUCTION_DIR` | `trasys.it` | trasys.it è un dominio aggiuntivo dell'account: la sua cartella è `~/trasys.it`, **non** `public_html` (verificato il 17/12/2026) |
+| `STAGING_DOMAIN` | — | **non usato**: Trasys pubblica direttamente su www (decisione del 17/12/2026) |
+| `PRODUCTION_DOMAIN` | `www.trasys.it` | facoltativa: è già il valore predefinito |
+| `PRODUCTION_DIR` | `trasys.it` (predefinito) | trasys.it è un dominio aggiuntivo dell'account: la sua cartella è `~/trasys.it`, **non** `public_html` (verificato il 17/12/2026) |
 | `PUBLIC_INSTAGRAM_URL`, `PUBLIC_FACEBOOK_URL`, `PUBLIC_TIKTOK_URL` | link ai profili | facoltative |
 
 Il sottodominio `staging.trasys.it` va creato prima in cPanel (*Domini → Crea un nuovo dominio*, cartella `staging.trasys.it`), con certificato SSL (AutoSSL). Al 17/12/2026 non esiste ancora.
@@ -33,8 +32,7 @@ Il sottodominio `staging.trasys.it` va creato prima in cPanel (*Domini → Crea 
 Per controllare il collegamento senza scrivere nulla: Actions → **Test collegamento cPanel** → *Run workflow*.
 
 ## 5. Come si pubblica
-- **Staging**: automatico a ogni push su `main` (o da Actions → *Pubblica sito (cPanel)* → *Run workflow* → `staging`).
-- **Produzione**: Actions → *Pubblica sito (cPanel)* → *Run workflow* → `produzione`, campo conferma `PUBBLICA`.
+- **Produzione (www.trasys.it)**: automatica a ogni push o merge su `main`. Avvio manuale: Actions → *Pubblica sito (cPanel)* → *Run workflow*, conferma `PUBBLICA`.
 - Il workflow scrive `version.txt` con il commit e controlla che il sito risponda con quella versione.
 
 ## Note

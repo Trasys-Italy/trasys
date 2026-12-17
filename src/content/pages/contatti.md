@@ -1,0 +1,17 @@
+---
+title: "Contatti – Trasys S.r.l., Bergamo"
+description: "Scrivi a Trasys S.r.l. per un preventivo su software, siti, e-commerce o digital signage. Via San Sisto 34, Bergamo."
+h1: "Contatti"
+published: 2026-12-17
+draft: false
+---
+
+**Trasys S.r.l.**
+Via San Sisto 34, 24126 Bergamo (BG), Italia
+P. IVA IT07255860962
+
+Email: [info@trasys.it](mailto:info@trasys.it)
+
+Raccontaci il tuo progetto: ti rispondiamo con una proposta chiara su tempi e costi.
+
+Per i piccoli problemi informatici di tutti i giorni consulta le nostre [guide](/guide/).

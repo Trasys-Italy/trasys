@@ -7,7 +7,7 @@ import { postsFor, pagesFor } from '@edomea/tps-theme/lib/content';
 // dalla ricerca nelle lingue in cui esistono.
 export const GET: APIRoute = async ({ site }) => {
   const posts = (await postsFor('it')).filter((p) => !p.draft);
-  const pages: MultiPage[] = [['home'], ['newsletter'], ['privacy'], ...(posts.length ? [['blog'] as MultiPage] : []), ...posts.map((p) => ['post', p.id] as MultiPage)];
+  const pages: MultiPage[] = [['home'], ['privacy'], ...(posts.length ? [['blog'] as MultiPage] : []), ...posts.map((p) => ['post', p.id] as MultiPage)];
   const free: LocalizedPage[] = (await pagesFor('it')).filter((p) => !p.draft && !p.noindex).map((p) => ['page', p.id, p.langs]);
   return sitemapXml(site, pages, free);
 };

@@ -1,6 +1,6 @@
 ---
 // Pagine del sito per ogni lingua. Per un nuovo tipo di pagina: chiave in src/i18n/config.ts + riga qui.
-import Landing from '@edomea/tps-theme/views/Landing.astro';
+import Home from '../views/Home.astro';
 import Blog from '@edomea/tps-theme/views/Blog.astro';
 import Post from '@edomea/tps-theme/views/Post.astro';
 import Newsletter from '@edomea/tps-theme/views/Newsletter.astro';
@@ -19,7 +19,8 @@ export async function getStaticPaths() {
   const add = (lang: Lang, view: RouteKey, param?: string, extra: Record<string, unknown> = {}) =>
     out.push({ params: { path: routePath(lang, view, param) }, props: { lang, view, ...extra } });
   for (const lang of LANGS) {
-    for (const v of ['home', 'blog', 'newsletter', 'privacy', 'credits', 'search'] as RouteKey[]) add(lang, v);
+    // Newsletter non pubblicata finché non c'è il servizio newsletter del TPS Core.
+    for (const v of ['home', 'blog', 'privacy', 'credits', 'search'] as RouteKey[]) add(lang, v);
     for (const post of await postsFor(lang)) add(lang, 'post', post.id, { post });
     // Pagine libere del Content Editor, solo nelle lingue in cui esistono. Un indirizzo già usato ferma la build.
     for (const page of (await pagesFor(lang)).filter((p) => p.langs.includes(lang))) {
@@ -36,7 +37,7 @@ const { lang, view, post, page } = Astro.props as any;
 const vars = { owner: site.owner, address: site.ownerAddress, email: site.email };
 ---
 {view === 'tps-model' && <Model {...Astro.props} />}
-{view === 'home' && <Landing lang={lang} />}
+{view === 'home' && <Home lang={lang} />}
 {view === 'blog' && <Blog lang={lang} />}
 {view === 'post' && <Post lang={lang} post={post} />}
 {view === 'page' && <PageView lang={lang} page={page} />}
