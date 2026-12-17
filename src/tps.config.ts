@@ -1,6 +1,6 @@
 // Configurazione del tema TPS per Trasys: marchio, menu e piè di pagina. Solo dati: la grafica è nel tema.
 import { defineTheme } from '@edomea/tps-theme/config';
-import { site, env } from './site';
+import { site, env, contact } from './site';
 import { type Lang, dict, href } from './i18n/config';
 
 const page = (lang: Lang, id: string) => href(lang, 'page', id);
@@ -22,7 +22,8 @@ export default defineTheme<Lang>({
     return [
       [{ href: page(lang, 'chi-siamo'), label: t.about }, { href: page(lang, 'servizi'), label: t.services },
         { href: page(lang, 'progetti'), label: t.projects }, { href: href(lang, 'blog'), label: t.blog }, { href: page(lang, 'contatti'), label: t.contact }],
-      [{ href: href(lang, 'privacy'), label: t.privacy }, { href: href(lang, 'credits'), label: t.credits }]
+      [{ href: href(lang, 'privacy'), label: t.privacy }, { href: href(lang, 'credits'), label: t.credits },
+        { href: contact.tel, label: `${t.phone}: ${contact.mobile}` }, { href: contact.whatsapp, label: `${t.whatsapp}: ${contact.mobile}` }]
     ];
   },
   cookieScript: '/tps-avviso.js'

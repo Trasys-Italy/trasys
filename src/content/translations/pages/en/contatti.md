@@ -2,7 +2,7 @@
 kind: "pages"
 lang: "en"
 source: "contatti"
-source_hash: "e45947201b339097b78b854708126a3ded1f6d12dd0d88a636da96a800657c68"
+source_hash: "2b4c89c726780dc8d2e7632bb37688a5a387402b8df9bb9f02829d8a28c82a9b"
 machine: true
 reviewed: false
 title: "Contact – Trasys S.r.l., Bergamo, Italy"
@@ -14,7 +14,11 @@ h1: "Contact"
 Via San Sisto 34, 24126 Bergamo (BG), Italy
 VAT IT07255860962
 
-Email: [info@trasys.it](mailto:info@trasys.it)
+## Let's talk about your project
+
+- **Mobile:** [+39 351 000 9000](tel:+393510009000)
+- **WhatsApp:** [Message +39 351 000 9000](https://wa.me/393510009000)
+- **Email:** [info@trasys.it](mailto:info@trasys.it)
 
 Tell us about your project: we will reply with a clear proposal on time and cost.
 

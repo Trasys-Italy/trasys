@@ -31,7 +31,9 @@
       "about": "Chi siamo",
       "services": "Servizi",
       "projects": "Progetti",
-      "contact": "Contatti"
+      "contact": "Contatti",
+      "phone": "Telefono",
+      "whatsapp": "WhatsApp"
     },
     "machineNote": "",
     "cookie": {
@@ -43,10 +45,10 @@
     }
   },
   "landing": {
-    "title": "Trasys | Software personalizzati sviluppati con AI, siti ed e-commerce",
-    "description": "Trasys S.r.l., azienda informatica italiana dal 2011: software su misura sviluppati con AI, siti, e-commerce, digital signage e guide per risolvere i problemi di tutti i giorni.",
+    "title": "Trasys | Partner tecnologico per le PMI",
+    "description": "Soluzioni personalizzate per il tuo futuro digitale: software, web, e-commerce, AI, cloud, telecomunicazioni e consulenza per le PMI.",
     "h1": "Trasys",
-    "lead": "Sito in preparazione. The best is yet to come.",
+    "lead": "Soluzioni personalizzate per il tuo futuro digitale.",
     "latest": "Ultimi racconti",
     "cta": [
       {
@@ -159,51 +161,51 @@
     "cta": "Torna alla pagina iniziale"
   },
   "home": {
-    "title": "Trasys | Software personalizzati sviluppati con AI, siti ed e-commerce",
-    "description": "Trasys S.r.l., azienda informatica italiana dal 2011: software su misura sviluppati con AI, siti, e-commerce, digital signage e guide per risolvere i problemi di tutti i giorni.",
+    "title": "Trasys | Partner tecnologico per le PMI",
+    "description": "Soluzioni personalizzate per il tuo futuro digitale: software, web, e-commerce, AI, cloud, telecomunicazioni e consulenza per le PMI.",
     "eyebrow": "Advanced Digital Services · AI Assisted",
-    "h1": "Software personalizzati sviluppati con l'intelligenza artificiale",
-    "lead": "Dal 2011 aiutiamo aziende e professionisti con la tecnologia. Oggi progettiamo software, siti ed e-commerce su misura, più veloci e sostenibili grazie all'AI.",
+    "h1": "Soluzioni personalizzate per il tuo futuro digitale.",
+    "lead": "Il partner tecnologico per la tua impresa. Progettiamo e integriamo soluzioni digitali per migliorare i processi, la produttività e la competitività aziendale.",
     "cta": [
       {
-        "label": "Scopri i servizi",
+        "label": "Scopri le soluzioni",
         "page": "servizi"
       },
       {
-        "label": "Contattaci",
+        "label": "Parliamo del tuo progetto",
         "page": "contatti"
       }
     ],
-    "servicesTitle": "Cosa facciamo",
+    "servicesTitle": "Soluzioni per la tua impresa",
     "services": [
       [
-        "Software su misura",
-        "Gestionali, automazioni e integrazioni costruiti attorno ai tuoi processi."
+        "Software & App",
+        "Gestionali, CRM, configuratori e applicazioni personalizzate per i tuoi processi."
       ],
       [
-        "Siti ed e-commerce",
-        "Siti veloci, multilingua e pronti per Google, con editor e monitoraggio SEO."
+        "Web & E-commerce",
+        "Siti, portali aziendali, marketplace e commercio elettronico."
       ],
       [
-        "Marketplace",
-        "Vendita su Amazon ed eBay: negozio, schede prodotto, prezzi e logistica."
+        "AI & Automazione",
+        "Intelligenza artificiale e automazione applicate alle attività aziendali."
       ],
       [
-        "Digital signage",
-        "Ledwall e schermi per negozi e spazi esterni, con grafica assistita dall'AI."
+        "Cloud, IoT & TLC",
+        "Servizi cloud, dispositivi connessi, telefonia VoIP e integrazioni."
       ],
       [
-        "Telefonia VoIP",
-        "Centralini IP e telefoni per uffici e negozi, esperienza snom dal 2012."
+        "Digital Signage",
+        "LED wall, comunicazione digitale e gestione remota dei contenuti."
       ],
       [
-        "Assistenza IT",
-        "Supporto per PC, smartphone, reti e posta elettronica."
+        "Consulenza & Assistenza IT",
+        "Analisi, progettazione, supporto e servizi continuativi."
       ]
     ],
     "servicesMore": "Tutti i servizi",
     "guidesTitle": "Ultime guide",
-    "guidesLead": "Ogni giorno nuove soluzioni ai problemi informatici più comuni.",
+    "guidesLead": "Guide pratiche per risolvere i problemi informatici più comuni.",
     "guidesMore": "Tutte le guide",
     "storyTitle": "Oltre 15 anni di tecnologia",
     "story": "Fondata nel 2011, Trasys ha lavorato nel retail tecnologico, nell'assistenza tecnica, nella telefonia e nel B2B. Questa esperienza sul campo oggi è al servizio dei nostri progetti software.",
@@ -218,6 +220,9 @@
     "projectsMore": "Vedi i progetti",
     "ctaTitle": "Hai un progetto in mente?",
     "ctaText": "Raccontacelo: ti rispondiamo con una proposta chiara su tempi e costi.",
-    "ctaButton": "Scrivici"
+    "ctaButton": "Tutti i contatti",
+    "contactOptions": "Contatti diretti",
+    "phoneAction": "Chiama",
+    "whatsappAction": "Scrivi su WhatsApp"
   }
 }

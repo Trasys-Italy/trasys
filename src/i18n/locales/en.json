@@ -31,7 +31,9 @@
       "about": "About us",
       "services": "Services",
       "projects": "Projects",
-      "contact": "Contact"
+      "contact": "Contact",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp"
     },
     "cookie": {
       "title": "Cookies and privacy",
@@ -42,10 +44,10 @@
     }
   },
   "landing": {
-    "title": "Trasys | Custom software built with AI, websites and e-commerce",
-    "description": "Trasys S.r.l., Italian IT company since 2011: custom software built with AI, websites, e-commerce, digital signage and guides to fix everyday problems.",
+    "title": "Trasys | Technology partner for SMEs",
+    "description": "Tailored solutions for your digital future: custom software, web, e-commerce, AI, cloud, telecommunications and consulting for SMEs.",
     "h1": "Trasys",
-    "lead": "Website under construction. The best is yet to come.",
+    "lead": "Tailored solutions for your digital future.",
     "latest": "Latest stories",
     "cta": [
       {
@@ -114,51 +116,51 @@
     "cta": "Back to the home page"
   },
   "home": {
-    "title": "Trasys | Custom software built with AI, websites and e-commerce",
-    "description": "Trasys S.r.l., Italian IT company since 2011: custom software built with AI, websites, e-commerce, digital signage and guides to fix everyday problems.",
+    "title": "Trasys | Technology partner for SMEs",
+    "description": "Tailored solutions for your digital future: custom software, web, e-commerce, AI, cloud, telecommunications and consulting for SMEs.",
     "eyebrow": "Advanced Digital Services · AI Assisted",
-    "h1": "Custom software built with artificial intelligence",
-    "lead": "Since 2011 we have helped businesses and professionals with technology. Today we design tailor-made software, websites and e-commerce, faster and more affordable thanks to AI.",
+    "h1": "Tailored solutions for your digital future.",
+    "lead": "Your business technology partner. We design and integrate digital solutions to improve processes, productivity and competitiveness.",
     "cta": [
       {
-        "label": "Our services",
+        "label": "Explore our solutions",
         "page": "servizi"
       },
       {
-        "label": "Contact us",
+        "label": "Discuss your project",
         "page": "contatti"
       }
     ],
-    "servicesTitle": "What we do",
+    "servicesTitle": "Solutions for your business",
     "services": [
       [
-        "Custom software",
-        "Management tools, automations and integrations built around your processes."
+        "Software & Apps",
+        "Management tools, CRM, configurators and applications tailored to your processes."
       ],
       [
-        "Websites and e-commerce",
-        "Fast, multilingual, search-ready sites with an editor and SEO monitoring."
+        "Web & E-commerce",
+        "Websites, business portals, marketplaces and online commerce."
       ],
       [
-        "Marketplaces",
-        "Selling on Amazon and eBay: store, listings, pricing and logistics."
+        "AI & Automation",
+        "Artificial intelligence and automation for everyday business activities."
       ],
       [
-        "Digital signage",
-        "LED walls and screens for shops and outdoor spaces, with AI-assisted graphics."
+        "Cloud, IoT & Telecoms",
+        "Cloud services, connected devices, VoIP and system integration."
       ],
       [
-        "VoIP telephony",
-        "IP PBXs and phones for offices and shops, snom experience since 2012."
+        "Digital Signage",
+        "LED walls, digital communication and remote content management."
       ],
       [
-        "IT support",
-        "Help with PCs, smartphones, networks and email."
+        "IT Consulting & Support",
+        "Assessment, design, support and ongoing services."
       ]
     ],
     "servicesMore": "All services",
     "guidesTitle": "Latest guides",
-    "guidesLead": "New fixes for common IT problems every day (in Italian).",
+    "guidesLead": "Practical guides to common IT problems (in Italian).",
     "guidesMore": "All guides",
     "storyTitle": "Over 15 years in technology",
     "story": "Founded in 2011, Trasys has worked in technology retail, technical support, telephony and B2B. That field experience now powers our software projects.",
@@ -173,6 +175,9 @@
     "projectsMore": "See projects",
     "ctaTitle": "Have a project in mind?",
     "ctaText": "Tell us about it: we will reply with a clear proposal on time and cost.",
-    "ctaButton": "Write to us"
+    "ctaButton": "All contact details",
+    "contactOptions": "Direct contact",
+    "phoneAction": "Call",
+    "whatsappAction": "Message on WhatsApp"
   }
 }

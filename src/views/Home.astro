@@ -2,6 +2,7 @@
 // Pagina iniziale di Trasys: presentazione, servizi, ultime guide, storia, progetti, contatto. Testi in locales/<lingua>.json → "home".
 import Base from '@edomea/tps-theme/layouts/Base.astro';
 import { postsFor } from '@edomea/tps-theme/lib/content';
+import { contact } from '../site';
 import { type Lang, dict, href, alternates, dateIn } from '../i18n/config';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,18 +14,38 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Trasys
 <Base lang={lang} title={t.title} description={t.description} alternates={alternates('home')} jsonLd={ld}>
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="up-eyebrow eyebrow">{t.eyebrow}</p>
-      <h1>{t.h1}</h1>
-      <p class="lead">{t.lead}</p>
-      <p class="cta">{t.cta.map((c, i) => <a class:list={['up-btn', { 'up-btn-primary': i === 0 }]} href={page(c.page)}>{c.label}</a>)}</p>
+      <div class="hero-copy">
+        <p class="up-eyebrow eyebrow">{t.eyebrow}</p>
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.lead}</p>
+        <p class="cta">{t.cta.map((c, i) => <a class:list={['up-btn', { 'up-btn-primary': i === 0 }]} href={page(c.page)}>{c.label}</a>)}</p>
+        <div class="hero-contact" role="group" aria-label={t.contactOptions}>
+          <a href={contact.tel}><span>{t.phoneAction}</span> <strong>{contact.mobile}</strong></a>
+          <a href={contact.whatsapp} class="whatsapp-link">{t.whatsappAction}</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="/brand/hero-digital-future.webp" alt="" width="900" height="1125" loading="eager" fetchpriority="high" decoding="async" />
+      </div>
     </div>
   </section>
 
   <section class="section wrap">
     <div class="up-section-head"><h2>{t.servicesTitle}</h2><a href={page('servizi')}>{t.servicesMore}</a></div>
-    <ul class="grid">
-      {t.services.map(([h, p]) => <li class="up-panel card"><h3>{h}</h3><p>{p}</p></li>)}
+    <ul class="grid services-grid">
+      {t.services.map(([h, p]) => <li class="up-panel card service-card"><h3>{h}</h3><p>{p}</p></li>)}
     </ul>
+  </section>
+
+  <section class="section wrap split">
+    <div class="up-panel">
+      <h2>{t.storyTitle}</h2><p>{t.story}</p><p><a href={page('chi-siamo')}>{t.storyMore}</a></p>
+    </div>
+    <div class="up-panel">
+      <h2>{t.projectsTitle}</h2>
+      <ul class="tags">{t.projects.map((n) => <li class="up-badge up-badge-brand">{n}</li>)}</ul>
+      <p><a href={page('progetti')}>{t.projectsMore}</a></p>
+    </div>
   </section>
 
   {posts.length > 0 && (
@@ -39,32 +60,59 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Trasys
     </section>
   )}
 
-  <section class="section wrap split">
-    <div class="up-panel">
-      <h2>{t.storyTitle}</h2><p>{t.story}</p><p><a href={page('chi-siamo')}>{t.storyMore}</a></p>
-    </div>
-    <div class="up-panel">
-      <h2>{t.projectsTitle}</h2>
-      <ul class="tags">{t.projects.map((n) => <li class="up-badge up-badge-brand">{n}</li>)}</ul>
-      <p><a href={page('progetti')}>{t.projectsMore}</a></p>
-    </div>
-  </section>
-
   <section class="section wrap">
     <div class="final">
       <h2>{t.ctaTitle}</h2><p>{t.ctaText}</p>
-      <p><a class="up-btn up-btn-primary" href={page('contatti')}>{t.ctaButton}</a></p>
+      <div class="final-actions" role="group" aria-label={t.contactOptions}>
+        <a class="up-btn up-btn-primary" href={contact.tel}>{t.phoneAction} {contact.mobile}</a>
+        <a class="up-btn wa-button" href={contact.whatsapp}>{t.whatsappAction}</a>
+        <a class="contact-details" href={page('contatti')}>{t.ctaButton}</a>
+      </div>
     </div>
   </section>
 </Base>
 <style>
   .hero { background: var(--ink); color: #fff; padding: var(--space-16) 0; border-bottom: 4px solid var(--kraft); }
-  .hero h1 { color: #fff; max-width: 18ch; margin: 0 0 var(--space-4); }
+  .hero-in { display: grid; align-items: center; gap: var(--space-8); }
+  .hero-copy { min-width: 0; }
+  .hero h1 { color: #fff; font-size: clamp(2.25rem, 3.8vw, 3.5rem); line-height: 1.12; max-width: 18ch; margin: 0 0 var(--space-4); text-wrap: balance; }
+  .hero-visual { overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 3; background: #242424; }
+  .hero-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  @media (min-width: 900px) {
+    .hero-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-12); }
+    .hero-visual { aspect-ratio: 4 / 5; max-height: 520px; }
+  }
+  @media (max-width: 599px) {
+    .hero { padding: var(--space-8) 0; }
+    .hero .cta { flex-direction: column; align-items: stretch; }
+    .hero .cta a { text-align: center; }
+  }
+  .hero-contact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); margin-top: var(--space-3); font-size: var(--text-sm); }
+  .hero-contact a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem; min-height: 44px; color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+  .hero-contact a strong { white-space: nowrap; }
+  .hero-contact .whatsapp-link { color: #a7e4bf; }
+  .hero-contact a:focus-visible { outline: 3px solid #f0907c; outline-offset: 3px; border-radius: 4px; }
+  .final-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
+  .final-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; }
+  .final-actions .wa-button { background: #186638; border-color: #186638; color: #fff; }
+  .final-actions .wa-button:hover { background: #124e2b; border-color: #124e2b; color: #fff; }
+  .final-actions a:focus-visible { outline: 3px solid var(--mare); outline-offset: 3px; }
+  .final-actions .contact-details { flex-basis: 100%; text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 599px) {
+    .hero-contact { flex-direction: column; align-items: flex-start; }
+    .final-actions { flex-direction: column; align-items: stretch; }
+    .final-actions .contact-details { flex-basis: auto; }
+  }
   .hero .lead { color: #e6e6e3; max-width: 60ch; }
   .eyebrow { color: #f0907c; }
   .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
   .hero .up-btn:not(.up-btn-primary) { color: #fff; border-color: #fff; background: transparent; }
   .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .services-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .service-card { border-top: 3px solid var(--kraft); min-width: 0; overflow-wrap: anywhere; }
+  .hero .cta a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .hero .cta a:focus-visible { outline: 3px solid #f0907c; outline-offset: 3px; }
   .card h3 { font-size: var(--h4); margin: 0 0 var(--space-2); }
   .card p { margin: 0; color: var(--ink-muted); }
   .card .meta { font-size: var(--text-sm); margin-top: var(--space-3); }

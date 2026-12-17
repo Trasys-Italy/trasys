@@ -13,12 +13,14 @@
 - Pagine particolari: `src/views/` usando layout e componenti del tema.
 
 ## 2. Contenuti e tono (decisioni del titolare)
-- Nome: **Trasys** ("la nuova Trasys"), nessun nickname. Azienda italiana fondata nel 2011, oltre 15 anni di esperienza. Claim: *the best is yet to come*. Motto del marchio: *Advanced Digital Services · AI Assisted* (senza "dal 2011").
+- Nome: **Trasys** ("la nuova Trasys"), nessun nickname. Azienda italiana fondata nel 2011, oltre 15 anni di esperienza. Claim: *Soluzioni personalizzate per il tuo futuro digitale*. Posizionamento: partner tecnologico per le PMI. Motto del marchio: *Advanced Digital Services · AI Assisted* (senza "dal 2011").
+- Recapito commerciale pubblico: **+39 351 000 9000**, telefono e WhatsApp.
 - Titolare del sito: **Trasys S.r.l.**, Via San Sisto 34, 24126 Bergamo.
 - Non citare l'automotive. Follow My Audit solo come "sviluppo di una piattaforma per quality audit e mystery shopping".
 - I lavori di digital signage arriveranno più avanti su una pagina dedicata.
 
 ## 3. Lavoro
+- Cooperazione multi-provider AI coordinata dal titolare: interventi su branch dedicati, verifica dello stato del repository prima di modificare, nessun merge o deploy senza via libera del titolare.
 - Codice sempre nel repository (branch + PR), mai consegnato come file in chat. `main` è il ramo principale.
 - Test non eseguito = non verificato. Non inventare risultati, commit o deploy.
 - Nessun segreto, credenziale, nome utente cPanel o percorso dell'hosting nel codice.

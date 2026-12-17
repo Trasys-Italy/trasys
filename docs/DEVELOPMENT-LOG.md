@@ -45,3 +45,11 @@
 ## 17/12/2026 — Audit SEO/Analytics/Salute via SMTP
 - SEO Manager 0.5.5 candidato: anteprima completa nel pannello tecnico, conferma con password/TOTP e destinatario AT registrato, revoca e nuova conferma al cambio indirizzo. Disattivato di default; nessuna email di test reale.
 - Cron dedicato al minuto 00, guardia Europe/Rome ora 01, singolo tentativo per giorno, aggiornamento log/salute e fonti motori prima del report; dati mancanti/ritardati e timestamp misure dichiarati. Stato SMTP registrato. Workflow manuale TPS audit - configura cron per siti già installati; non tocca altri siti.
+
+## 17/12/2026 — Homepage: identità e layout B2B (ChatGPT)
+- Personalizzazione locale: nuovo claim approvato dal titolare, posizionamento partner tecnologico per le PMI, hero responsive a due colonne, immagine illustrativa generata con AI (`public/brand/hero-digital-future.webp`, 900×1125, circa 71 KiB, non una foto del personale Trasys) e sei aree di servizio. Guide preservate e spostate dopo storia/progetti.
+- Coordinamento con gli altri provider tramite branch dedicato; nessuna modifica al tema TPS, al Core, ai plugin o al deploy. Verifica build e collaudo visivo da completare prima dell'approvazione del merge.
+
+## 17/12/2026 — UI/UX e contatti diretti (ChatGPT)
+- Numero commerciale +39 351 000 9000 approvato dal titolare, collegamenti tel e WhatsApp in homepage, footer, Contatti e Servizi. Allineate le sei aree di servizio e i testi IT/EN; nessuna variazione al tema TPS o al Core.
+- Branch PR #1 riallineato alla PR #2 SEO/Analytics su main: preservate tutte le modifiche e note tecniche dell'altro provider. Controlli CI e verifica visiva da completare prima del merge.
