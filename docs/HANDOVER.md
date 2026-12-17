@@ -9,9 +9,9 @@
 
 ## Da decidere con il titolare
 1. Pagine e menu (es. Home, Chi siamo / storia, Servizi, Progetti, Contatti; più avanti Digital signage).
-2. Marchio e palette (logo Trasys, colori in `src/styles/tokens.css`).
-3. Email di contatto e partita IVA.
-4. Dominio e hosting (staging / produzione) e se serve il TPS Core (pannello, editor, newsletter).
+2. Marchio e palette: FATTO (17/12/2026), vedi `brand/` e `src/styles/tokens.css`.
+3. Email (info@trasys.it) e P.IVA (IT07255860962): FATTO.
+4. Hosting cPanel: secrets e variabili da inserire (guida in `docs/github-secrets-cpanel.md`); decidere se serve il TPS Core (pannello, editor, newsletter).
 
 ## Prossimo punto di ripartenza
 Concordare struttura pagine e marchio, poi sviluppare le pagine in un branch dedicato con PR.

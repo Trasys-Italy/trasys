@@ -1,53 +1,53 @@
 /*
- * Design token del progetto (vedi TOKENS.md del tema). Cambiare i VALORI, non i nomi: il tema e i plugin usano questi nomi.
- * I sei colori di marca: paper (sfondo), ink (testo), peperoncino (colore principale/azioni), kraft (secondario caldo),
- * olive (conferme), mare (informazioni e focus).
+ * Palette Trasys (dal logo: rosso #DD553B, nero, bianco). I nomi sono quelli del tema TPS, i valori sono di Trasys:
+ * peperoncino = rosso Trasys per azioni (scurito per il contrasto AA del testo bianco), kraft = rosso del marchio per
+ * decorazioni (linee, sottolineature, mai testo piccolo), olive = conferme, mare = informazioni e focus.
  */
 :root, [data-theme="light"] {
   /* Sei colori di marca */
-  --paper: #f7f7f4;
-  --ink: #1d232b;
-  --peperoncino: #1f5fbf;
-  --kraft: #c9a36b;
-  --olive: #4f6b2a;
-  --mare: #1f5f7a;
+  --paper: #ffffff;
+  --ink: #141414;
+  --peperoncino: #c2452d;   /* pulsanti e link: bianco sopra 5.0:1 */
+  --kraft: #dd553b;         /* rosso del logo, solo decorativo */
+  --olive: #2e7d4f;
+  --mare: #2b5f8a;
 
   /* Token semantici complementari */
   --surface: #ffffff;
-  --surface-sunken: #f3ece1;
-  --line: #e4d9c8;
-  --line-strong: #8f7f70;
-  --ink-muted: #6b5d52;
+  --surface-sunken: #f3f3f1;
+  --line: #e4e4e1;
+  --line-strong: #8a8a86;
+  --ink-muted: #5c5c5c;
   --on-peperoncino: #ffffff;
-  --peperoncino-ink: #1f5fbf;
-  --peperoncino-soft: #dce8f8;
-  --kraft-soft: #efe2cc;
-  --olive-soft: #e3ead4;
-  --mare-soft: #dbe9ef;
+  --peperoncino-ink: #b83f27; /* testo rosso su bianco: 5.6:1 */
+  --peperoncino-soft: #fbe6e1;
+  --kraft-soft: #f6f3f2;
+  --olive-soft: #e2f0e7;
+  --mare-soft: #e1ebf4;
   --ambra: #8a5a00;
   --ambra-soft: #f8e8c4;
   --errore: #a3121c;
   --errore-soft: #fbe1e1;
 
-  --shadow-card: 0 1px 2px rgba(36, 26, 20, 0.06), 0 4px 12px rgba(36, 26, 20, 0.06);
-  --shadow-pop: 0 12px 32px rgba(36, 26, 20, 0.16);
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.06), 0 4px 12px rgba(20, 20, 20, 0.06);
+  --shadow-pop: 0 12px 32px rgba(20, 20, 20, 0.18);
 }
 
 /* Tema scuro: solo backend, opzionale. Tonalità semantiche, non nuova palette di marca. */
 [data-theme="dark"] {
-  --paper: #17120e;
-  --surface: #221b16;
-  --surface-sunken: #100c09;
-  --line: #3a2f27;
-  --line-strong: #7d6d60;
-  --ink: #f4ece1;
-  --ink-muted: #b9a998;
-  --peperoncino: #c93a26;
+  --paper: #141414;
+  --surface: #1e1e1e;
+  --surface-sunken: #0d0d0d;
+  --line: #333333;
+  --line-strong: #777777;
+  --ink: #f5f5f3;
+  --ink-muted: #b3b3b0;
+  --peperoncino: #c2452d;
   --on-peperoncino: #ffffff;
-  --peperoncino-ink: #f08a78;
-  --peperoncino-soft: #3d1a14;
-  --kraft: #a8854f;
-  --kraft-soft: #3a2e20;
+  --peperoncino-ink: #f0907c;
+  --peperoncino-soft: #3a1a13;
+  --kraft: #dd553b;
+  --kraft-soft: #3a1d16;
   --olive: #9cbf6b;
   --olive-soft: #263019;
   --ambra: #e6b04a;
@@ -82,9 +82,9 @@
   --gutter: 16px;
 
   /* Tipografia: caratteri di sistema; per caratteri propri importarli in theme.css e indicarli qui. */
-  --font-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Ubuntu Sans Variable", "Ubuntu Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Ubuntu Sans Variable", "Ubuntu Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --text-body: 1rem;        /* 16px */
   --leading-body: 1.5;      /* 24px */

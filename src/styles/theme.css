@@ -1,2 +1,5 @@
-/* Stile del progetto: caratteri (facoltativi) e design token. È l'unico CSS da cambiare per un nuovo sito. */
+/* Trasys — stile del progetto per il tema TPS: caratteri e design token. Il tema importa questo file per primo.
+ * Titoli: Ubuntu Sans (stessa famiglia di forme del logotipo "TraSys"). Testo: Inter. Entrambi ospitati sul sito (nessun servizio esterno). */
+@import '@fontsource-variable/ubuntu-sans/index.css';
+@import '@fontsource-variable/inter/wght.css';
 @import './tokens.css';

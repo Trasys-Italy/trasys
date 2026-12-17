@@ -1,0 +1,111 @@
+name: Pubblica sito (cPanel)
+# Build statica di Astro → pacchetto ZIP → caricamento con l'API di cPanel → estrazione nella cartella del dominio.
+# Non usa Git su cPanel (il repository è privato) né FTP: bastano i 3 secrets dell'ambiente "cpanel-trasys".
+# Guida: docs/github-secrets-cpanel.md
+on:
+  push:
+    branches: [main]            # staging automatico, solo se la variabile STAGING_DOMAIN è impostata
+  workflow_dispatch:
+    inputs:
+      ambiente:
+        description: 'Dove pubblicare'
+        type: choice
+        options: [staging, produzione]
+        default: staging
+      conferma:
+        description: 'Per la produzione scrivi PUBBLICA'
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: cpanel-trasys
+    steps:
+      - name: Ambiente e dominio
+        id: target
+        env:
+          AMBIENTE: ${{ github.event_name == 'push' && 'staging' || inputs.ambiente }}
+          CONFERMA: ${{ inputs.conferma }}
+          STAGING_DOMAIN: ${{ vars.STAGING_DOMAIN }}
+          STAGING_DIR: ${{ vars.STAGING_DIR }}
+          PRODUCTION_DOMAIN: ${{ vars.PRODUCTION_DOMAIN }}
+          PRODUCTION_DIR: ${{ vars.PRODUCTION_DIR }}
+        run: |
+          set -eu
+          if [ "$AMBIENTE" = "produzione" ]; then
+            [ "$CONFERMA" = "PUBBLICA" ] || { echo "::error::Per la produzione scrivi PUBBLICA nel campo di conferma."; exit 1; }
+            dom="$PRODUCTION_DOMAIN"; dir="${PRODUCTION_DIR:-public_html}"; env=production
+          else
+            dom="$STAGING_DOMAIN"; dir="${STAGING_DIR:-$STAGING_DOMAIN}"; env=staging
+          fi
+          if [ -z "$dom" ]; then
+            if [ "${{ github.event_name }}" = "push" ]; then echo "::notice::STAGING_DOMAIN non impostato: nessuna pubblicazione."; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "::error::Dominio non impostato nelle variabili dell'ambiente cpanel-trasys."; exit 1
+          fi
+          case "$dir" in /*|*..*) echo "::error::La cartella deve essere relativa alla home di cPanel, senza '..'"; exit 1;; esac
+          { echo "skip=false"; echo "domain=$dom"; echo "dir=$dir"; echo "env=$env"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.target.outputs.skip != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.target.outputs.skip != 'true'
+        with:
+          node-version: '22'
+      - name: Build
+        if: steps.target.outputs.skip != 'true'
+        env:
+          PUBLIC_DEPLOY_ENV: ${{ steps.target.outputs.env }}
+          PUBLIC_SITE_URL: https://${{ steps.target.outputs.domain }}
+          PUBLIC_INSTAGRAM_URL: ${{ vars.PUBLIC_INSTAGRAM_URL }}
+          PUBLIC_FACEBOOK_URL: ${{ vars.PUBLIC_FACEBOOK_URL }}
+          PUBLIC_TIKTOK_URL: ${{ vars.PUBLIC_TIKTOK_URL }}
+        run: |
+          set -eu
+          echo "82218b306d9be4ade84f1e68b6162e0db98a97749c2242a2af19be84195b5cf2  vendor/tps/edomea-tps-theme-0.6.1.tgz" | sha256sum -c -
+          npm ci --no-audit --no-fund
+          npx astro build
+          echo "${GITHUB_SHA}" > dist/version.txt
+          (cd dist && zip -qr "../trasys-${GITHUB_SHA::7}.zip" .)
+      - name: Caricamento ed estrazione su cPanel
+        if: steps.target.outputs.skip != 'true'
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          DIR: ${{ steps.target.outputs.dir }}
+        run: |
+          set -euo pipefail
+          [ -n "$CPANEL_HOST" ] && [ -n "$CPANEL_USER" ] && [ -n "$CPANEL_TOKEN" ] || { echo "::error::Mancano i secrets CPANEL_HOST, CPANEL_USER o CPANEL_TOKEN nell'ambiente cpanel-trasys."; exit 1; }
+          CPANEL_HOST=$(printf '%s' "$CPANEL_HOST" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#[/?].*$##; s#:[0-9]+$##')
+          echo "::add-mask::$CPANEL_HOST"; echo "::add-mask::$CPANEL_USER"
+          BASE="https://$CPANEL_HOST:2083"; AUTH="Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN"
+          uapi() { local fn="$1"; shift; local a=(); for x in "$@"; do a+=(--data-urlencode "$x"); done
+            local o; o=$(curl -sS --max-time 180 -H "$AUTH" "$BASE/execute/$fn" "${a[@]}") || { echo "::error::$fn: errore di rete"; return 1; }
+            [ "$(jq -r '.status' <<<"$o")" = "1" ] || { echo "::error::$fn: $(jq -c '.errors' <<<"$o")"; return 1; }; printf '%s' "$o"; }
+          api2() { local m="$1" f="$2"; shift 2; local a=(--data-urlencode "cpanel_jsonapi_user=$CPANEL_USER" --data-urlencode cpanel_jsonapi_apiversion=2 --data-urlencode "cpanel_jsonapi_module=$m" --data-urlencode "cpanel_jsonapi_func=$f")
+            for x in "$@"; do a+=(--data-urlencode "$x"); done
+            local o; o=$(curl -sS --max-time 180 -H "$AUTH" "$BASE/json-api/cpanel" "${a[@]}") || { echo "::error::$m::$f: errore di rete"; return 1; }
+            local e; e=$(jq -r '.cpanelresult.error // empty' <<<"$o"); [ -z "$e" ] || { echo "::error::$m::$f: $e"; return 1; }; printf '%s' "$o"; }
+          home=$(uapi Variables/get_user_information | jq -r '.data.home'); echo "::add-mask::$home"
+          tmp="tps-deploy"; zipf=$(ls trasys-*.zip)
+          api2 Fileman mkdir "path=$home" "name=$tmp" >/dev/null 2>&1 || true
+          api2 Fileman mkdir "path=$home" "name=$DIR" >/dev/null 2>&1 || true
+          up=$(curl -sS --max-time 300 -H "$AUTH" "$BASE/execute/Fileman/upload_files" -F "dir=$home/$tmp" -F "overwrite=1" -F "file-1=@$zipf")
+          [ "$(jq -r '.status' <<<"$up")" = "1" ] || { echo "::error::Caricamento non riuscito: $(jq -c '.errors' <<<"$up")"; exit 1; }
+          echo "✓ pacchetto caricato"
+          api2 Fileman fileop "op=extract" "sourcefiles=$home/$tmp/$zipf" "destfiles=$home/$DIR" "doubledecode=0" >/dev/null
+          echo "✓ pacchetto estratto nella cartella del dominio"
+          api2 Fileman fileop "op=unlink" "sourcefiles=$home/$tmp/$zipf" "doubledecode=0" >/dev/null || true
+      - name: Verifica
+        if: steps.target.outputs.skip != 'true'
+        run: |
+          sleep 3
+          v=$(curl -fsS --max-time 20 "https://${{ steps.target.outputs.domain }}/version.txt" || true)
+          echo "Versione online: ${v:-non disponibile}"
+          [ "$v" = "$GITHUB_SHA" ] || { echo "::error::La versione online non è questo commit (dominio, cartella o certificato da controllare)."; exit 1; }
+          curl -fsS --max-time 20 "https://${{ steps.target.outputs.domain }}/" | grep -q 'Trasys' && echo "✓ sito online"

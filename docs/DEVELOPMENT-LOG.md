@@ -9,3 +9,11 @@
 - `@edomea/tps-theme@0.6.1` (e ^0.6.0) non è su GitHub Packages: la CI falliva con ETARGET.
 - Il tema ora arriva da `vendor/tps/edomea-tps-theme-0.6.1.tgz` (`npm pack` di upakk@1776d07, SHA-256 verificato in CI). Tolto `.npmrc`.
 - Build locale verificata: produzione (13 pagine, IT+EN, sitemap, nessun riferimento a uPakk) e staging (noindex).
+
+## 17/12/2026 — Marchio, palette, caratteri, dati e deploy cPanel
+- Logo del titolare in `brand/trasys-logo-master.svg`; derivati: `public/brand/logo.svg` (chiaro), `logo-negativo.svg` (scuro), favicon "T" con linea rossa, `og.png` 1200×630.
+- Palette dal logo: nero #141414, bianco, rosso #DD553B (decorativo), #C2452D per pulsanti (AA con testo bianco), #B83F27 per testo rosso.
+- Caratteri: Ubuntu Sans (titoli, forme simili al logotipo) e Inter (testo), ospitati sul sito via @fontsource.
+- Email info@trasys.it e P.IVA IT07255860962 in `src/site.ts`.
+- Workflow `deploy.yml` (ZIP + API cPanel, ambiente `cpanel-trasys`) e guida `docs/github-secrets-cpanel.md`. Non ancora eseguito: mancano i secrets.
+- Build locale verificata e anteprima della home controllata in Chrome headless.

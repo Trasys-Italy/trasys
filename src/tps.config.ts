@@ -7,8 +7,8 @@ export default defineTheme<Lang>({
   env,
   site,
   brand: {
-    logo: '/brand/logo.svg', logoHeader: { width: 150, height: 50 }, logoFooter: { width: 168, height: 56 },
-    ogImage: '/brand/og.png', themeColor: '#F7F7F4', photoFallback: '/brand/segnaposto.svg'
+    logo: '/brand/logo.svg', logoHeader: { width: 140, height: 51 }, logoFooter: { width: 168, height: 61 },
+    ogImage: '/brand/og.png', themeColor: '#FFFFFF', photoFallback: '/brand/segnaposto.svg'
   },
   nav: (lang) => [[href(lang, 'blog'), dict(lang).chrome.nav.blog], [href(lang, 'newsletter'), dict(lang).chrome.nav.newsletter]],
   footerLinks(lang) {
