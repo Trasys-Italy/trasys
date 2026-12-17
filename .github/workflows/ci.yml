@@ -23,7 +23,7 @@ jobs:
         run: |
           set -eu
           PUBLIC_DEPLOY_ENV=production PUBLIC_SITE_URL=https://www.trasys.it npx astro build
-          test -f dist/index.html -a -f dist/en/index.html -a -f dist/404.html -a -f dist/sitemap.xml
+          test -f dist/index.html -a -f dist/guide/index.html -a -f dist/404.html -a -f dist/sitemap.xml
           grep -q 'index,follow' dist/index.html
           ! grep -rnIi 'upakk' dist
           PUBLIC_DEPLOY_ENV=staging PUBLIC_SITE_URL=https://staging.trasys.it npx astro build
