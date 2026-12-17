@@ -1,0 +1,37 @@
+name: CI
+# Build del sito in produzione e staging a ogni PR e push su main.
+# Il tema @edomea/tps-theme arriva da GitHub Packages (pubblicato da edomea/upakk): il pacchetto deve
+# dare accesso a questo repository (Package settings → Manage Actions access → edomea/trasys, ruolo Read).
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  packages: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@edomea'
+      - run: npm install --no-audit --no-fund
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build produzione e staging
+        run: |
+          set -eu
+          PUBLIC_DEPLOY_ENV=production PUBLIC_SITE_URL=https://www.trasys.it npx astro build
+          test -f dist/index.html -a -f dist/en/index.html -a -f dist/404.html -a -f dist/sitemap.xml
+          grep -q 'index,follow' dist/index.html
+          ! grep -rnIi 'upakk' dist
+          PUBLIC_DEPLOY_ENV=staging PUBLIC_SITE_URL=https://staging.trasys.it npx astro build
+          grep -q 'noindex,nofollow' dist/index.html
+      - name: Nessun segreto nel repository
+        run: |
+          ! git ls-files | grep -E '(^|/)(config\.php|app\.key|\.env)$|\.token$'

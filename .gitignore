@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+# Configurazione privata: mai nel repository
+config.php
+app.key
+*.token

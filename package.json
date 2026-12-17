@@ -1,0 +1,17 @@
+{
+  "name": "trasys",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sito web di Trasys S.r.l. sulla piattaforma TPS (progetto derivato da tps-starter, master edomea/upakk).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro build"
+  },
+  "dependencies": {
+    "@edomea/tps-theme": "0.6.1",
+    "astro": "5.16.0"
+  }
+}
