@@ -20,3 +20,7 @@
 
 ## 17/12/2026 — Nuovo motto
 - "Advanced Digital Services · AI Assisted" al posto di "Always Ahead" nell'immagine di condivisione (`brand/og.svg` → `public/brand/og.png`), in `brand/README.md` e AGENTS.md.
+
+## 17/12/2026 — Collegamento cPanel verificato
+- Test collegamento cPanel riuscito (token accettato). trasys.it è dominio aggiuntivo con cartella `~/trasys.it` (oggi vuota, HTTP 403); staging.trasys.it non esiste.
+- Guida corretta: `PRODUCTION_DIR=trasys.it`; il deploy non usa più `public_html` come valore predefinito.

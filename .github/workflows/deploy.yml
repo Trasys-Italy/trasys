@@ -40,7 +40,7 @@ jobs:
           set -eu
           if [ "$AMBIENTE" = "produzione" ]; then
             [ "$CONFERMA" = "PUBBLICA" ] || { echo "::error::Per la produzione scrivi PUBBLICA nel campo di conferma."; exit 1; }
-            dom="$PRODUCTION_DOMAIN"; dir="${PRODUCTION_DIR:-public_html}"; env=production
+            dom="$PRODUCTION_DOMAIN"; dir="${PRODUCTION_DIR:?PRODUCTION_DIR non impostata}"; env=production
           else
             dom="$STAGING_DOMAIN"; dir="${STAGING_DIR:-$STAGING_DOMAIN}"; env=staging
           fi
