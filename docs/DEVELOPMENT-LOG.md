@@ -45,3 +45,8 @@
 ## 17/12/2026 — Audit SEO/Analytics/Salute via SMTP
 - SEO Manager 0.5.5 candidato: anteprima completa nel pannello tecnico, conferma con password/TOTP e destinatario AT registrato, revoca e nuova conferma al cambio indirizzo. Disattivato di default; nessuna email di test reale.
 - Cron dedicato al minuto 00, guardia Europe/Rome ora 01, singolo tentativo per giorno, aggiornamento log/salute e fonti motori prima del report; dati mancanti/ritardati e timestamp misure dichiarati. Stato SMTP registrato. Workflow manuale TPS audit - configura cron per siti già installati; non tocca altri siti.
+
+## 18/12/2026 — Search Console OAuth 2.0 (candidato Trasys)
+- Google accetta la chiave del service account, ma Search Console rifiuta l'aggiunta dell'utente con «indirizzo email non trovato». Probabile anomalia del provisioning Google, non confermata da Google.
+- TPS SEO Manager 0.5.6: alternativa OAuth Web Server con scope webmasters.readonly, accesso offline, PKCE, state temporaneo, controllo della proprietà e refresh token cifrato. Il service account resta compatibile. Relay di ritorno separato per mantenere il cookie Strict del backend; il completamento richiede sessione AT.
+- CI e collaudo con consenso Google reali da verificare. Nessuna credenziale nel repository; nessuna modifica a uPakk.
