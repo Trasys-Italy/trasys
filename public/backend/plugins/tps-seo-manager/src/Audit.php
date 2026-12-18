@@ -103,7 +103,13 @@ final class TpsSeoAudit
             $to = $this->recipient();
             if (!$this->enabled() || $to === '') return 'audit non autorizzato o destinatario cambiato';
             // Registrazione prima dell'invio: se SMTP ha accettato ma la risposta è persa, niente duplicati.
-            $state = ['day' => $day, 'status' => 'tentativo', 'at' => gmdate('c')];
+            // Only boolean outcomes and dates for the private monitoring job; no credentials or report content.
+            $checks = [];
+            foreach ($status as $job => $outcome) $checks[$job] = $outcome === 'aggiornato alle 01';
+            try { $connected = $this->m->gsc() !== null; } catch (Throwable) { $connected = false; }
+            try { $lastGsc = (new TpsSeoReport($this->m->db))->gscLastDay(); } catch (Throwable) { $lastGsc = null; }
+            $state = ['day' => $day, 'status' => 'tentativo', 'at' => gmdate('c'),
+                'checks' => $checks, 'gsc_connected' => $connected, 'gsc_last_day' => $lastGsc];
             $this->m->writeJson('audit-state.json', $state);
             if (($this->m->readJson('audit-state.json')['day'] ?? '') !== $day) throw new RuntimeException('stato audit non salvato');
             try { $mail($to, $report['subject'], $report['body']); }
