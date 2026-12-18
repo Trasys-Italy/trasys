@@ -21,3 +21,6 @@ Branch dedicato `feature/trasys-seo-analytics-roles-http` (base 63bfffc0). AT e 
 
 ### Audit giornaliero
 Candidato 0.5.5: dopo merge e deploy configurare il cron con workflow TPS audit - configura cron (AUDIT), verificare SMTP nel pannello tecnico e confermare destinatario e report nella sezione Audit giornaliero via email del SEO Manager. Il cron parte alle 01:00 Europe/Rome, invia dati del giorno precedente; nessun invio prima dell'autorizzazione. Controllare registro e ricezione il giorno successivo.
+
+### Search Console — candidato OAuth 0.5.6 (18/12/2026)
+Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API, URI di redirect https://www.trasys.it/backend/seo-oauth-return.php. Configurare il consenso in modalità durevole (Testing può limitare i refresh token a sette giorni). AT → SEO Manager → Google Search Console → OAuth: incollare il JSON del client Web, riautenticare, riaprire SEO Manager, autorizzare con account già abilitato alla proprietà e completare dal relay. Scope in sola lettura (a livello account Google), il plugin usa solo la proprietà configurata; non memorizzare segreti in chat/repo. Verificare scaricamento, indicizzazione e cron notturno. Coordinare il candidato con il master uPakk, mantenendo compatibilità service account.
