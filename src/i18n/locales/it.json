@@ -134,6 +134,12 @@
         ]
       },
       {
+        "h": "Google Search Console",
+        "p": [
+          "Il pannello riservato acquisisce in sola lettura dati di ricerca e indicizzazione della proprietà autorizzata, per statistiche SEO, controlli tecnici e audit. Le credenziali OAuth sono cifrate e conservate sul server; il titolare può revocare il consenso dall'account Google. I dati sono destinati agli amministratori autorizzati."
+        ]
+      },
+      {
         "h": "Destinatari",
         "p": [
           "I dati possono essere trattati dal fornitore di hosting e di posta elettronica, che agiscono come responsabili del trattamento. Non vendiamo né cediamo i tuoi dati a terzi."
@@ -148,7 +154,7 @@
       {
         "h": "Aggiornamenti",
         "p": [
-          "Ultimo aggiornamento: 17 dicembre 2026."
+          "Ultimo aggiornamento: 18 dicembre 2026."
         ]
       }
     ]
