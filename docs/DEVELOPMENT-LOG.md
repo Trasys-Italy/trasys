@@ -50,3 +50,6 @@
 - Google accetta la chiave del service account, ma Search Console rifiuta l'aggiunta dell'utente con «indirizzo email non trovato». Probabile anomalia del provisioning Google, non confermata da Google.
 - TPS SEO Manager 0.5.6: alternativa OAuth Web Server con scope webmasters.readonly, accesso offline, PKCE, state temporaneo, controllo della proprietà e refresh token cifrato. Il service account resta compatibile. Relay di ritorno separato per mantenere il cookie Strict del backend; il completamento richiede sessione AT.
 - CI e collaudo con consenso Google reali da verificare. Nessuna credenziale nel repository; nessuna modifica a uPakk.
+
+## 18/12/2026 — Informativa Google Search Console
+- Su approvazione del titolare, integrazione tecnica dell'informativa pubblica per descrivere accesso OAuth, finalità, cifratura, revoca e destinatari. Nessuna modifica ad altre sezioni o siti.
