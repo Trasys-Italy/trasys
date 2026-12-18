@@ -1,0 +1,52 @@
+name: TPS SEO - Monitor audit
+# Read-only cPanel diagnostic, no public endpoint or mail transmission.
+on:
+  schedule:
+    - cron: '25 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tps-seo-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: cpanel-trasys
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controlla stato privato audit e GSC
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          . scripts/cpanel-lib.sh
+          home=$(cp_home); echo "::add-mask::$home"
+          dr=$(uapi DomainInfo/domains_data | jq -r '[.data.main_domain, .data.addon_domains[]?, .data.sub_domains[]?] | map(select(type=="object" and .domain=="trasys.it")) | .[0].documentroot // empty')
+          [ "$dr" = "$home/trasys.it" ] || { echo "::error::Document root Trasys non verificato"; exit 1; }
+          private="$home/trasys-private/production/plugin-data/tps-seo-manager"
+          raw=$(uapi Fileman/get_file_content "dir=$private" "file=audit-state.json")
+          state=$(jq -er '.data.content | fromjson' <<<"$raw")
+          yesterday=$(TZ=Europe/Rome date -d yesterday +%F)
+          today=$(TZ=Europe/Rome date +%F)
+          day=$(jq -r '.day // ""' <<<"$state")
+          [ "$day" = "$yesterday" ] || { echo "::error::Audit del giorno precedente assente o non aggiornato"; exit 1; }
+          jq -e '.status == "inviato"' <<<"$state" >/dev/null || { echo "::error::Audit non accettato da SMTP o invio non confermato"; exit 1; }
+          echo "Audit del $yesterday: accettato da SMTP (ricezione non verificabile)"
+          jq -e '.gsc_connected == true and .checks.gsc == true' <<<"$state" >/dev/null || { echo "::error::Google Search Console non collegato, sincronizzazione fallita oppure esito non disponibile"; exit 1; }
+          echo "Google Search Console: sincronizzazione riuscita"
+          failed=$(jq -r '.checks | to_entries[] | select(.value != true) | .key | select(. == "log" or . == "health" or . == "bing")' <<<"$state")
+          if [ -n "$failed" ]; then echo "::error::Aggiornamento di almeno una fonte audit non riuscito (log/salute/Bing)"; exit 1; fi
+          last=$(jq -r '.gsc_last_day // ""' <<<"$state")
+          threshold=$(TZ=Europe/Rome date -d '5 days ago' +%F)
+          if [[ -z "$last" || "$last" < "$threshold" ]]; then
+            echo "Google Search Console: nessun dato recente (non equivale a errore API)"
+            if [[ "$today" > "2026-12-21" ]]; then echo "::warning::Verificare disponibilità dati organici direttamente su Search Console"; exit 1; fi
+          elif [[ "$last" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "Ultimo giorno GSC disponibile: $last"
+          else
+            echo "::error::Data GSC non valida"; exit 1
+          fi
