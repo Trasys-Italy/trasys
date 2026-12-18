@@ -380,6 +380,8 @@ sok($audit->send(new DateTimeImmutable('2026-12-17T01:00:00Z'), $send, false) ==
 sok(str_contains($audit->send($winter, $send, false), 'audit inviato') && count($sent) === 1 && $sent[0]['to'] === 'at@example.test', 'invio a AT alle 01 italiane');
 sok(str_contains($sent[0]['body'], 'SALUTE DEL SITO') && str_contains($sent[0]['body'], 'ANALYTICS') && str_contains($sent[0]['body'], '2026-12-16') && strlen($sent[0]['body']) < 8000, 'report completo giorno precedente');
 sok(str_contains($audit->send($winter, $send, false), 'già tentato') && count($sent) === 1, 'nessun doppio invio');
+$as = $m->readJson('audit-state.json');
+sok($as['status'] === 'inviato' && is_bool($as['gsc_connected']) && array_key_exists('gsc_last_day', $as) && $as['checks'] === [], 'stato privato monitor senza esito inventato per refresh disattivato');
 $pdo->exec("UPDATE twc_admin SET email='new@example.test' WHERE id=1");
 sok(!$audit->enabled() && str_contains($audit->send($summer, $send, false), 'non autorizzato'), 'variazione destinatario richiede nuova conferma');
 $audit->configure(false, '');

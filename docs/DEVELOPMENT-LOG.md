@@ -53,3 +53,6 @@
 
 ## 18/12/2026 — Informativa Google Search Console
 - Su approvazione del titolare, integrazione tecnica dell'informativa pubblica per descrivere accesso OAuth, finalità, cifratura, revoca e destinatari. Nessuna modifica ad altre sezioni o siti.
+
+## 18/12/2026 — Monitor privato SEO Trasys (0.5.7 candidato)
+- Audit conserva esiti booleani delle fonti, presenza collegamento GSC e ultimo giorno disponibile; nessuna chiave e nessun contenuto report. Workflow giornaliero cPanel in sola lettura verifica l'audit del giorno precedente, esito di sincronizzazione e disponibilità dati; la ricezione della email non è attestata dall'accettazione SMTP. Distingue ritardo dati da errore API.
