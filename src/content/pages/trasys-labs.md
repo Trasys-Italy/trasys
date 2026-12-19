@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-Trasys Labs è lo spazio dedicato alla ricerca, alla sperimentazione e allo sviluppo di nuovi prodotti digitali. L'obiettivo è trasformare idee in soluzioni verificabili, semplici da usare e documentate.
+![Ambiente tecnologico dedicato alla ricerca sull'intelligenza artificiale](/corporate/ai.webp) Trasys Labs è lo spazio dedicato alla ricerca, alla sperimentazione e allo sviluppo di nuovi prodotti digitali. L'obiettivo è trasformare idee in soluzioni verificabili, semplici da usare e documentate.
 
 ## Aree di ricerca
 
@@ -17,9 +17,13 @@ Trasys Labs è lo spazio dedicato alla ricerca, alla sperimentazione e allo svil
 
 ## Progetti in sviluppo
 
-**TAAH – Trasys AI Agent Hub** è un progetto di ricerca per coordinare agenti AI in ambienti separati con supervisione umana, allo scopo di supportare attività di sviluppo e gestione digitale.
+- **TAAH – Trasys AI Agent Hub**
 
-**WeRadyus** è un progetto applicativo per la fruizione di radio e podcast, oggetto di sviluppo e collaudo multipiattaforma.
+  Progetto di ricerca per coordinare agenti AI in ambienti separati con supervisione umana, allo scopo di supportare attività di sviluppo e gestione digitale.
+
+- **WeRadyus**
+
+  Progetto applicativo per la fruizione di radio e podcast, oggetto di sviluppo e collaudo multipiattaforma.
 
 Le funzionalità e le date di disponibilità saranno comunicate quando validate. I progetti in sviluppo non sono presentati come prodotti già disponibili in produzione.
 
