@@ -44,3 +44,9 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 - PR #8 pubblicata e collaudata desktop; branch `fix/inner-page-layout-width` completa larghezze e padding Magazine ereditati dal tema. Dopo deploy controllare griglia e viewport mobile; PageSpeed rimane da misurare.
 
 - PR #9 pubblicata: padding Magazine 22px verificato; limite max-width del componente scoped prevaleva ancora. Branch `fix/magazine-maxwidth`: override esplicito, da verificare dopo deploy.
+
+## Candidato bilingue del 19 dicembre 2026
+
+Ripartire da [edomea/trasys, ramo editorial/trasys-it-en](https://github.com/edomea/trasys/tree/editorial/trasys-it-en). Consultare [regole e registro delle fonti](guide-editoriali.md), src/i18n/config.ts e src/content/translations/. Il precedente stato monolingue riguarda la versione di partenza. Italiano senza prefisso, inglese sotto /en/, magazine sotto /guide/ e /en/guides/. Gli identificativi di pagina restano condivisi. Le traduzioni automatiche attendono revisione umana.
+
+Riprodurre con npm ci, PUBLIC_DEPLOY_ENV=production TPS_MODELS=1 npm run build e node tests/check-bilingual.mjs. Prima del rilascio confrontare con eventuali modifiche del Content Editor in produzione, confermare i testi e la traduzione dell’informativa. Verificare su hosting ricerca, selettore lingua e cache. L’unione in main avvia il deploy. Nessuna pubblicazione effettuata da questo ramo.

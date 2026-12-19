@@ -1,3 +1,4 @@
+import localiseFooter from './scripts/localise-footer.mjs';
 import { defineConfig } from 'astro/config';
 import tpsTheme from '@edomea/tps-theme/integration';
 
@@ -6,5 +7,5 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always', format: 'directory' },
-  integrations: [tpsTheme()]
+  integrations: [tpsTheme(), localiseFooter]
 });

@@ -1,50 +1,28 @@
 ---
-title: "Memoria piena sullo smartphone: come liberare spazio"
-description: "Avviso di spazio esaurito su iPhone o Android? Ecco dove controllare cosa occupa memoria e come recuperare gigabyte senza perdere foto e chat."
-published: 2026-12-17T08:10:00+01:00
-author: Redazione Trasys
+title: "Spazio esaurito sul telefono, come proteggere le foto"
+description: "Su iPhone e Android, verifica dove sono gli originali prima di recuperare spazio. Scopri cosa resta disponibile senza internet."
+published: "2026-12-17T08:10:00+01:00"
+author: "Redazione Trasys"
+social: "Su iPhone e Android, verifica dove sono gli originali prima di recuperare spazio. Scopri cosa resta disponibile senza internet."
 draft: false
-social: "Memoria piena su iPhone o Android? Come recuperare spazio senza perdere foto e chat."
 ---
 
-Il telefono avvisa che lo spazio è quasi esaurito, le foto non si salvano e gli aggiornamenti non partono. Prima di cancellare a caso, conviene capire **cosa** occupa la memoria.
+Se il telefono non salva più una foto, **controlla prima lo spazio sul dispositivo**. Lo spazio disponibile nel cloud è una misura diversa. Su iPhone apri Impostazioni, Generali, Spazio iPhone. Su Android cerca «Archiviazione» nelle impostazioni. Se pesano soprattutto i download, inizia dai film o dai file che puoi scaricare di nuovo.
 
-## 1. Vedere cosa occupa spazio
+## iPhone con Foto di iCloud
 
-- **iPhone**: *Impostazioni → Generali → Spazio iPhone*. Trovi l'elenco delle app ordinate per spazio occupato e alcuni suggerimenti automatici.
-- **Android**: *Impostazioni → Memoria archiviazione* (il nome può cambiare tra un produttore e l'altro). Su molti telefoni c'è anche l'app **Files di Google**, con la sezione *Pulisci*.
+La sincronizzazione propaga anche le eliminazioni. Se cancelli una foto dalla libreria, puoi perderla sugli altri dispositivi collegati. Prima di eliminare un originale importante, salva una copia indipendente e verifica di poterla aprire.
 
-Di solito in cima ci sono foto e video, le app di messaggistica e i social.
+Per ridurre lo spazio locale, apri Impostazioni, tocca il tuo nome, poi iCloud e Foto. Verifica che la sincronizzazione sia completa e che iCloud abbia spazio sufficiente. Con **Ottimizza spazio iPhone** il telefono può conservare versioni più leggere e lasciare gli originali su iCloud. Il recupero di spazio può essere graduale.
 
-## 2. Mettere al sicuro foto e video, poi liberarli
+## Android con Google Foto
 
-Foto e video sono quasi sempre la voce più pesante.
+Controlla l’account selezionato e lo stato del backup. Apri da un altro dispositivo alcune foto recenti e un video. Verifica anche le cartelle delle app di messaggistica, che potrebbero essere escluse.
 
-1. Attiva un **backup** (Foto di iCloud su iPhone, Google Foto su Android) e verifica che sia completato.
-2. Usa l'opzione per liberare spazio sul dispositivo: su iPhone **Ottimizza spazio iPhone** in *Impostazioni → [il tuo nome] → iCloud → Foto*; su Google Foto **Libera spazio** dal menu del profilo.
-3. Svuota l'album **Eliminati di recente**: le foto cancellate restano lì per circa 30 giorni e occupano ancora spazio.
+Nel menu del profilo di Google Foto scegli l’opzione per **liberare spazio sul dispositivo**. Leggi il riepilogo prima di confermare. Le immagini rimosse dal telefono restano consultabili in Google Foto con l’account corretto, ma potrebbero mancare nella galleria locale o senza connessione.
 
-## 3. Ridurre lo spazio di WhatsApp
+## Prima di partire
 
-WhatsApp salva foto, video e messaggi vocali di tutte le chat, compresi i gruppi.
+Prova ad aprire senza rete i documenti e le immagini che ti serviranno in viaggio. Se mancano, scaricane una copia locale. Controlla di nuovo lo spazio disponibile.
 
-- Apri *Impostazioni → Spazio e dati → Gestisci spazio*: vedrai i file più grandi e le chat che pesano di più, e potrai eliminarli in blocco.
-- In *Spazio e dati*, disattiva il **download automatico** dei video.
-
-## 4. Svuotare la cache delle app pesanti
-
-Su **Android**, da *Impostazioni → App*, apri le app che occupano più spazio (browser, social, streaming) e tocca **Svuota cache**. Non toccare "Cancella dati" se non sai cosa fa: cancella anche accessi e impostazioni.
-
-Su **iPhone** la cache non si svuota a mano: per le app molto pesanti puoi usare **Rimuovi app**, che elimina l'app ma conserva documenti e dati, e reinstallarla in seguito.
-
-## 5. Eliminare le app che non usi
-
-Scorri l'elenco delle app e togli quelle che non apri da mesi. Su iPhone puoi attivare **Rimuovi app che non usi** in *Impostazioni → App Store*.
-
-## 6. Controllare download e file offline
-
-Musica scaricata, serie TV salvate per il viaggio, mappe offline e PDF nella cartella *Download* occupano spesso diversi gigabyte dimenticati.
-
-## Un consiglio
-
-Tieni sempre libero almeno il 10% della memoria: il sistema ne ha bisogno per aggiornamenti e file temporanei, e un telefono troppo pieno diventa lento.
+Consulta le istruzioni di [Apple per ottimizzare lo spazio](https://support.apple.com/en-us/105061), [Apple sulla cancellazione sincronizzata](https://support.apple.com/en-us/104967) e [Google Foto per Android](https://support.google.com/photos/answer/6128843?hl=en).

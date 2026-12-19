@@ -1,28 +1,26 @@
 ---
-title: "Automazione con AI: perché serve il controllo umano"
-description: "Come scegliere attività da automatizzare e definire verifiche, supervisione e responsabilità delle persone."
-published: 2026-12-19
-author: Redazione Trasys
+title: "Automazione con AI, quando chiedere conferma a una persona"
+description: "Un esempio di gestione dei resi per decidere quali attività affidare all’AI, come verificare le bozze e quando fermare il processo."
+published: "2026-12-19"
+author: "Redazione Trasys"
+social: "Un esempio di gestione dei resi per decidere quali attività affidare all’AI, come verificare le bozze e quando fermare il processo."
 draft: false
-social: "Come scegliere attività da automatizzare e definire verifiche, supervisione e responsabilità delle persone."
 ---
 
-L'automazione con l'intelligenza artificiale può semplificare attività ripetitive, ma l'output di un modello non è automaticamente corretto.
+Un cliente scrive «Vorrei restituire il secondo articolo, ma il primo è arrivato rotto». Se il sistema assegna al messaggio la sola etichetta «reso», la segnalazione del danno rischia di sparire. **Verifica che ogni richiesta sia riconoscibile prima di usare la bozza.**
 
-## 1. Separare le attività
+## Separa lettura e decisione
 
-Distingui i compiti ripetitivi dalle decisioni significative. Riordinare informazioni e preparare una bozza non equivale a confermare un ordine, concedere un accesso o inviare una comunicazione.
+In una prima prova, consenti all’assistente di leggere solo il testo necessario e di proporre le categorie. Lascia disabilitate le funzioni di invio e rimborso. Una persona confronta il riepilogo con il messaggio originale e verifica l’ordine nel gestionale.
 
-## 2. Limitare accessi e dati
+## Prepara tre prove con dati fittizi
 
-Utilizza soltanto le informazioni necessarie al compito. Distingui gli ambienti di prova da quelli operativi e assegna autorizzazioni proporzionate al ruolo.
+- **Reso semplice.** Il riepilogo indica l’articolo corretto e non promette un rimborso.
+- **Articolo mancante.** La bozza chiede quale prodotto riguarda la richiesta.
+- **Danno e reso insieme.** Il sistema mostra entrambi i problemi e passa la pratica a chi può decidere.
 
-## 3. Verificare i risultati
+## Stabilisci quando fermarti
 
-Definisci cosa si considera corretto prima di avviare l'automazione. Prevedi controlli su esempi reali e casi anomali. Rendi visibili gli errori invece di ignorarli.
+Annota per ogni prova informazioni perse, aggiunte e correzioni. Se una bozza attribuisce un rimborso a un ordine diverso, sospendi quel passaggio, correggi la regola e ripeti tutti e tre i casi. Una buona media può nascondere un errore costoso.
 
-## 4. Mantenere un punto di approvazione
-
-Per le azioni che hanno conseguenze sulla sicurezza, sui clienti o sui dati, stabilisci quando il sistema deve fermarsi per chiedere l'intervento umano.
-
-Questo è uno dei criteri che guida anche le attività di [Trasys Labs](/trasys-labs/).
+Questo esempio applica alla gestione delle richieste un principio di valutazione continua del rischio. Per approfondire consulta il [quadro di gestione dei rischi AI del NIST](https://www.nist.gov/itl/ai-risk-management-framework) e il nostro [approccio all’automazione](/ai-automazione/).

@@ -1,28 +1,26 @@
 ---
-title: "Come progettare un sito istituzionale aziendale"
-description: "Le scelte essenziali per un sito corporate: contenuti, navigazione, accessibilità, velocità e aggiornamenti."
-published: 2026-12-19
-author: Redazione Trasys
+title: "Come progettare un sito aziendale che aiuti a scegliere"
+description: "Prova il percorso di un potenziale cliente dal telefono. Verifica servizi, progetti, accessibilità e contatti prima di pubblicare."
+published: "2026-12-19"
+author: "Redazione Trasys"
+social: "Prova il percorso di un potenziale cliente dal telefono. Verifica servizi, progetti, accessibilità e contatti prima di pubblicare."
 draft: false
-social: "Le scelte essenziali per un sito corporate: contenuti, navigazione, accessibilità, velocità e aggiornamenti."
 ---
 
-Un sito istituzionale è il punto di riferimento ufficiale di un'azienda. Deve chiarire chi è, cosa fa, per chi lavora e come contattarla.
+Consegna il telefono a una persona che conosce poco la tua azienda. Chiedile di trovare un servizio adatto alla sua impresa, un esempio di lavoro e un contatto. **Osserva dove si ferma senza suggerirle cosa toccare.**
 
-## 1. Partire dall'identità
+## Scrivi per chi entra da una pagina interna
 
-Definisci il posizionamento e il pubblico. Costruisci pagine dedicate all'azienda, alle soluzioni, ai progetti e ai contatti. Evita descrizioni generiche: spiega come il servizio risponde a un problema.
+Chi arriva da un motore di ricerca può saltare la homepage. Apri direttamente la scheda di un servizio. Nelle prime righe dovrebbe essere chiaro a chi serve e cosa permette di fare. Per esempio, «Colleghiamo gli ordini del negozio al magazzino» spiega più di «Soluzioni innovative».
 
-## 2. Progettare la navigazione
+## Dai un nome preciso ai collegamenti
 
-Le informazioni principali devono essere raggiungibili anche da smartphone. Usa titoli espliciti, pulsanti leggibili e collegamenti riconoscibili. Verifica che il visitatore possa completare le azioni senza dipendere da effetti al passaggio del mouse.
+Una pagina sui negozi online può rimandare a «Guarda i progetti e-commerce». Leggi i link fuori contesto. Se trovi tre «Scopri di più» indistinguibili, aggiungi l’argomento. Organizza il testo con titoli che descrivano la sezione, come suggerisce la [guida alla scrittura accessibile del W3C](https://www.w3.org/WAI/tips/writing/).
 
-## 3. Curare prestazioni e contenuti
+## Prova il percorso prima della pubblicazione
 
-Scegli fotografie pertinenti, ottimizza le dimensioni, riserva lo spazio delle immagini nella pagina e limita il codice superfluo. Pubblica approfondimenti utili, non pagine ripetitive create solo per intercettare ricerche.
+1. Dal telefono verifica che il testo sia leggibile e il numero si possa selezionare.
+2. Dal computer usa il tasto Tab per raggiungere menu e contatti. Controlla che si veda quale elemento è selezionato.
+3. Cambia lingua dalla scheda del servizio. Dovresti ritrovare lo stesso argomento e le stesse possibilità di contatto.
 
-## 4. Definire chi aggiorna il sito
-
-Individua un responsabile dei contenuti e un processo di revisione. Pianifica controlli tecnici e aggiornamenti periodici.
-
-Scopri come Trasys affronta la [progettazione web](/siti-web-e-commerce/).
+Assegna a una persona il controllo di recapiti e progetti quando cambia l’offerta. [Scopri come progettiamo i siti aziendali](/siti-web-e-commerce/).

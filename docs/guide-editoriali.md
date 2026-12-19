@@ -3,7 +3,7 @@
 Sezione **Guide** (`/guide/`): soluzioni pratiche ai problemi informatici di tutti i giorni. Obiettivo: farci conoscere e portare traffico organico.
 
 ## Frequenza
-3 guide al giorno, pubblicate in automatico (attività pianificata di Claude), in italiano. Una guida per file in `src/content/blog/<slug>.md`.
+3 guide al giorno, pubblicate in automatico (attività pianificata di Claude), in italiano con versione inglese abbinata. Una guida per file in `src/content/blog/<slug>.md`.
 
 ## Regole
 - **Contenuti originali.** Niente copie o parafrasi di altri siti (Aranzulla, Salvatore Aranzulla, forum, blog). Si scrive da conoscenza verificata, con passaggi reali dei menu.
@@ -18,3 +18,16 @@ Sezione **Guide** (`/guide/`): soluzioni pratiche ai problemi informatici di tut
 
 ## Pubblicazione
 Branch `guide/AAAA-MM-GG` → PR → build verde → merge su `main` → pubblicazione automatica su www.trasys.it.
+
+## Edizione bilingue del 19 dicembre 2026
+
+Affiancare a ogni originale una versione in src/content/translations/blog/en/ con lo stesso nome, collegamenti inglesi e dati di origine coerenti. I contenuti generati restano contrassegnati come da revisionare. Non contrassegnare come approvato un testo senza revisione. Il calendario automatico esterno non è stato modificato. Verificare le coppie prima della pubblicazione con node tests/check-bilingual.mjs dopo la build di produzione.
+
+| Guida | Evidenza e criterio di revisione |
+| --- | --- |
+| Processi PMI | Esempio ipotetico. 4/20 e 3/10 mostrano la differenza tra numero e proporzione. Nessun dato di clienti. |
+| Automazione | [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) per la valutazione dei rischi. Il reso è un esercizio originale. |
+| Sito aziendale | [W3C WAI](https://www.w3.org/WAI/tips/writing/) per titoli e link comprensibili. |
+| Spazio sul telefono | [Apple](https://support.apple.com/en-us/105061), [eliminazione sincronizzata](https://support.apple.com/en-us/104967) e [Google Foto](https://support.google.com/photos/answer/6128843?hl=en) per distinguere ottimizzazione, backup e disponibilità offline. |
+| Windows | [Microsoft](https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96) per memoria, avvio e aggiornamenti. Eliminata la soglia percentuale universale. |
+| Wi-Fi | [Microsoft](https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c) per confronto fra dispositivi e interruzione durante il riavvio. Nessuna disattivazione delle protezioni. |

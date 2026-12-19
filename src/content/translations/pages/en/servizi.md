@@ -2,30 +2,58 @@
 kind: "pages"
 lang: "en"
 source: "servizi"
-source_hash: "f93eba7db245c97a0a157803b40e4844e287863d99e1721271f84206ac6a3e17"
+source_hash: "2ab76821375383fbdf0fd94e4b02b94036a07f776790799af8a7de04d32bd91c"
 machine: true
 reviewed: false
-title: "Services – software, websites, e-commerce and digital signage"
-description: "Custom software built with AI, websites and e-commerce, marketplaces, digital signage, VoIP telephony and IT support."
-h1: "Services"
+title: "Digital services for SMEs"
+description: "Explore websites, software, automation, connectivity and IT support for small and medium-sized businesses."
+h1: "Digital services for SMEs"
 ---
 
-## Custom software built with AI
-Web applications, management tools, automations and integrations designed around your business processes. AI-assisted development cuts time and cost; quality control stays human.
+![Web design workstation](/corporate/web.webp) An online order can involve your website, warehouse and accounts team. We follow the data with the people who use it to identify where a change would help.
 
-## Websites and e-commerce
-Fast, multilingual, search-ready company websites and online shops on our own platform, with a content editor, protected access, backups and SEO monitoring.
+- ![](/corporate/web.webp)
 
-## Selling on marketplaces
-Hands-on experience selling on Amazon and eBay: store setup and management, product listings, pricing and logistics.
+  ## Websites and online shops
 
-## Digital signage
-LED walls and information screens for shops and outdoor spaces: system configuration, content management and AI-assisted graphics.
+  We design the steps customers take from browsing a catalogue to requesting a quote.
 
-## IP telephony and VoIP
-IP PBXs and phones for offices and shops, with experience on snom technology since 2012.
+  [Websites and online shops](/en/siti-web-e-commerce/).
 
-## IT support and consulting
-Help with everyday problems on PCs, smartphones, networks and email. Many answers are already in our [guides](/en/guides/).
+- ![](/corporate/software.webp)
 
-Want to talk? [Contact us](/en/contatti/).
+  ## Software and apps
+
+  We connect orders, customers and tasks in tools built around your team.
+
+  [Software and apps](/en/sviluppo-software/).
+
+- ![](/corporate/ai.webp)
+
+  ## AI and automation
+
+  We help teams sort incoming requests and prepare drafts for approval.
+
+  [AI and automation](/en/ai-automazione/).
+
+- ![](/corporate/cloud.webp)
+
+  ## Cloud, IoT and telecoms
+
+  We connect offices, IP phones and devices to business services. We assess connectivity and continuity needs before changing the network.
+
+- ![](/corporate/signage.webp)
+
+  ## Digital signage
+
+  We set up displays and LED walls and plan what appears on screen. We adapt graphics to screen size and viewing distance.
+
+- ![](/corporate/consulting.webp)
+
+  ## IT consulting and support
+
+  We troubleshoot computers, networks and email. We agree which issues to address first and what can wait.
+
+## Need help in several areas?
+
+[Tell us where work gets held up](/en/contatti/).

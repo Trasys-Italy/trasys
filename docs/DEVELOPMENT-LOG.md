@@ -73,3 +73,9 @@
 - PR #8 integrata (185922e), CI e deploy 50537591652 verdi. Tutte le sei pagine verificate a 1440px, immagini Markdown caricate, nessun overflow, footer nero. Contatti verificata a 375px. Fix locale post-deploy per larghezza hero e Magazine e padding delle card; verifica finale da eseguire.
 
 - PR #9 pubblicata: padding Magazine 22px verificato; limite max-width del componente scoped prevaleva ancora. Branch `fix/magazine-maxwidth`: override esplicito, da verificare dopo deploy.
+
+## 19 dicembre 2026 — Revisione bilingue del sito istituzionale
+
+Ramo editorial/trasys-it-en. Rivisti homepage, otto pagine e sei guide. Attivati inglese britannico, dizionari, ricerca, metadati e modelli TPS. URL italiani invariati. Il tema 0.6.1 contiene una dicitura fiscale fissa, adattata nell’output inglese da scripts/localise-footer.mjs. Nessuna modifica al Core.
+
+Verifiche locali con Node 24.24.0 e Astro 5.16.0. Build produzione con TPS_MODELS=1, build di prova, 19 coppie di pagine e 816 link interni. Avviso Vite sugli import inutilizzati interni ad Astro. Nessun test del backend remoto o invio di moduli.

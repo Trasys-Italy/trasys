@@ -46,16 +46,12 @@
     "title": "Trasys | Partner tecnologico per le PMI",
     "description": "Trasys S.r.l. sviluppa software, app, siti web, e-commerce e soluzioni digitali personalizzate per le piccole e medie imprese.",
     "h1": "Soluzioni personalizzate per il tuo futuro digitale.",
-    "lead": "Affianchiamo aziende e professionisti nella trasformazione digitale. Progettiamo siti, software e applicazioni su misura, integrando tecnologia ed esperienza sul campo.",
-    "latest": "Ultimi racconti",
+    "lead": "Progettiamo siti, negozi online e software per le PMI. Colleghiamo gli strumenti che usi già e aiutiamo il tuo team a gestire richieste, ordini e dati.",
+    "latest": "Magazine e guide",
     "cta": [
       {
-        "label": "Leggi i racconti",
+        "label": "Tutte le guide",
         "route": "blog"
-      },
-      {
-        "label": "Newsletter",
-        "route": "newsletter"
       }
     ]
   },
@@ -63,7 +59,7 @@
     "title": "Magazine e guide informatiche | Trasys",
     "description": "Approfondimenti su innovazione digitale, software, web, automazione e guide informatiche pratiche.",
     "h1": "Magazine e guide",
-    "lead": "Tecnologia, innovazione e soluzioni pratiche per aziende e professionisti.",
+    "lead": "Scegli un progetto per la tua impresa o segui le istruzioni per risolvere un problema informatico.",
     "empty": "Le prime guide sono in arrivo.",
     "all": "Tutti gli articoli",
     "draft": "Bozza",
@@ -169,7 +165,7 @@
     "description": "Trasys S.r.l. sviluppa software, app, siti web, e-commerce e soluzioni digitali personalizzate per le piccole e medie imprese.",
     "eyebrow": "Il partner tecnologico per le PMI",
     "h1": "Soluzioni personalizzate per il tuo futuro digitale.",
-    "lead": "Affianchiamo aziende e professionisti nella trasformazione digitale. Progettiamo siti, software e applicazioni su misura, integrando tecnologia ed esperienza sul campo.",
+    "lead": "Progettiamo siti, negozi online e software per le PMI. Colleghiamo gli strumenti che usi già e aiutiamo il tuo team a gestire richieste, ordini e dati.",
     "cta": [
       {
         "label": "Parliamo del tuo progetto",
@@ -183,35 +179,35 @@
     "servicesTitle": "Soluzioni per la tua impresa",
     "services": [
       [
-        "Web & E-commerce",
-        "Siti professionali, portali aziendali e negozi online progettati per velocità, accessibilità e risultati."
+        "Siti web ed e-commerce",
+        "Dal catalogo alla richiesta di preventivo, progettiamo il percorso dei tuoi clienti."
       ],
       [
-        "Software & App",
-        "Gestionali, CRM, configuratori e applicazioni web, desktop e mobile su misura."
+        "Software e app",
+        "Colleghiamo ordini, clienti e attività in strumenti su misura per il tuo team."
       ],
       [
-        "AI & Automazione",
-        "Intelligenza artificiale applicata ai processi, con controllo umano e integrazioni mirate."
+        "AI e automazione",
+        "Organizziamo richieste e prepariamo bozze da sottoporre a chi decide."
       ],
       [
-        "Cloud, IoT & TLC",
-        "Connettività, telefonia IP, infrastrutture e sistemi integrati."
+        "Cloud, IoT e telecomunicazioni",
+        "Colleghiamo sedi, telefoni IP e dispositivi ai servizi aziendali."
       ],
       [
-        "Digital Signage",
-        "LED wall, schermi digitali e gestione dei contenuti."
+        "Digital signage",
+        "Configuriamo schermi e LED wall e organizziamo i contenuti da mostrare."
       ],
       [
-        "Consulenza & Assistenza IT",
-        "Analisi, progettazione e supporto nelle scelte tecnologiche della tua impresa."
+        "Consulenza e assistenza IT",
+        "Individuiamo le cause dei problemi su computer, reti e posta elettronica."
       ]
     ],
     "servicesMore": "Tutti i servizi",
     "guidesTitle": "Magazine e guide",
-    "guidesLead": "Approfondimenti, idee e soluzioni pratiche per vivere e lavorare meglio con la tecnologia.",
+    "guidesLead": "Guide per organizzare il lavoro in azienda e risolvere i problemi informatici quotidiani.",
     "guidesMore": "Tutte le guide",
-    "storyTitle": "Esperienza sul campo, visione digitale",
+    "storyTitle": "Dall’assistenza tecnica allo sviluppo software",
     "story": "Dal 2011 Trasys opera nel mondo della tecnologia. Oggi mettiamo l'esperienza maturata nell'assistenza tecnica, nelle telecomunicazioni e nel B2B al servizio dello sviluppo software.",
     "storyMore": "La nostra storia",
     "projectsTitle": "Alcuni progetti",
@@ -222,8 +218,43 @@
       "uPakk"
     ],
     "projectsMore": "Vedi i progetti",
-    "ctaTitle": "Costruiamo il tuo prossimo passo.",
-    "ctaText": "Raccontaci le tue esigenze: analizziamo insieme il progetto, gli obiettivi e le soluzioni possibili.",
-    "ctaButton": "Contattaci"
+    "ctaTitle": "Quale attività vuoi semplificare?",
+    "ctaText": "Descrivici come la svolgi oggi e dove incontri difficoltà.",
+    "ctaButton": "Contattaci",
+    "intro": "Soluzioni personalizzate per il tuo",
+    "accent": "futuro digitale.",
+    "alt": "Due persone discutono un progetto in ufficio",
+    "principles": [
+      "Progettazione su misura",
+      "Facilità d’uso",
+      "Assistenza nel tempo"
+    ],
+    "servicesLead": "Da dove vuoi iniziare?",
+    "learn": "Scopri di più",
+    "question": "Inserisci lo stesso ordine due volte?",
+    "example": "Esaminiamo come passano i dati dal negozio online al gestionale e quali passaggi possiamo automatizzare.",
+    "meet": "Richiedi un incontro",
+    "labs": "Scopri come sperimentiamo il coordinamento di agenti AI e come testiamo un’app per radio e podcast.",
+    "explore": "Esplora il laboratorio",
+    "method": [
+      [
+        "Analisi",
+        "Ricostruiamo un caso di lavoro con chi lo segue."
+      ],
+      [
+        "Sviluppo",
+        "Realizziamo un prototipo e lo proviamo con il tuo team."
+      ],
+      [
+        "Assistenza",
+        "Pianifichiamo aggiornamenti e verifiche periodiche."
+      ]
+    ],
+    "projectDescriptions": [
+      "Negozio online del marchio Trasys",
+      "Vendita online a marchio IperNatura",
+      "Sito per la consulenza sul fotovoltaico",
+      "Negozio multilingue di specialità calabresi"
+    ]
   }
 }

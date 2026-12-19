@@ -1,21 +1,19 @@
 ---
 title: "Intelligenza artificiale e automazione"
-description: "Automazione dei processi e strumenti di intelligenza artificiale con supervisione umana per le PMI."
-h1: "AI & Automazione"
-published: 2026-12-19
+description: "Come scegliere le attività da automatizzare, limitare l’accesso ai dati e mantenere il controllo sulle risposte ai clienti."
+h1: "Intelligenza artificiale e automazione"
+published: "2026-12-19"
 draft: false
 ---
 
-L'intelligenza artificiale può aiutare un'impresa a ridurre attività ripetitive e organizzare informazioni. Non sostituisce la responsabilità delle persone né elimina la necessità di verificare i risultati.
+Una casella condivisa raccoglie richieste commerciali, assistenza e resi. Un assistente può suggerire a chi assegnare un messaggio e preparare una bozza. Chi segue il cliente verifica il contenuto e decide se inviarla.
 
-## Applicazioni pratiche
+## Quando basta una regola
 
-Supporto alla redazione di contenuti, classificazione delle informazioni, integrazione tra sistemi, strumenti interni e automazioni di attività ricorrenti.
+Se il cliente ha già selezionato «Resi», il sistema può inoltrare la pratica secondo una regola. Per un testo libero possiamo valutare un modello di AI e misurare quante classificazioni richiedono correzioni.
 
-## Un percorso responsabile
+## Cosa succede in caso di dubbio
 
-Prima di automatizzare, identifichiamo i passaggi ripetitivi e quelli che richiedono decisioni umane. Valutiamo riservatezza, autorizzazioni, costi e criteri di verifica. Progettiamo procedure per gestire errori e rivedere le azioni significative.
+Definiamo i dati necessari e limitiamo gli accessi. Proviamo richieste incomplete e contraddittorie. Le eccezioni devono arrivare a una persona con le informazioni utili per decidere.
 
-Nel nostro [Trasys Labs](/trasys-labs/) sperimentiamo strumenti di collaborazione tra persone e agenti AI.
-
-[Parliamone](/contatti/).
+[Scopri la ricerca di Trasys Labs](/trasys-labs/) o [proponi un caso da valutare](/contatti/).

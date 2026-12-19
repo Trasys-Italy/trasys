@@ -1,8 +1,8 @@
 {
   "_meta": {
     "lang": "en",
-    "machine": false,
-    "reviewed": true
+    "machine": true,
+    "reviewed": false
   },
   "chrome": {
     "skip": "Skip to content",
@@ -15,14 +15,14 @@
       "about": "About us",
       "services": "Services",
       "projects": "Projects",
-      "blog": "Guides",
+      "blog": "Magazine",
       "contact": "Contact"
     },
     "whatsappOrder": "Message us on WhatsApp",
     "language": "Language",
     "footerAbout": "Advanced Digital Services · AI Assisted.",
     "footer": {
-      "blog": "Guides",
+      "blog": "Magazine",
       "newsletter": "Newsletter",
       "privacy": "Privacy and cookies",
       "credits": "Photo credits",
@@ -38,38 +38,34 @@
       "close": "Close cookie notice",
       "text": "We only use strictly necessary technical tools, including remembering that you closed this notice. No advertising or analytics cookies are active.",
       "link": "Read the privacy and cookie policy",
-      "ack": "Continue with necessary only"
+      "ack": "Continue with essential cookies only"
     }
   },
   "landing": {
-    "title": "Trasys | Custom software built with AI, websites and e-commerce",
-    "description": "Trasys S.r.l., Italian IT company since 2011: custom software built with AI, websites, e-commerce, digital signage and guides to fix everyday problems.",
-    "h1": "Trasys",
-    "lead": "Website under construction. The best is yet to come.",
-    "latest": "Latest stories",
+    "title": "Trasys | Technology partner for SMEs",
+    "description": "Custom software, websites, online shops and IT support for small and medium-sized businesses. Based in Bergamo, Italy, Trasys has worked in technology since 2011.",
+    "h1": "Tailored solutions for your digital future.",
+    "lead": "We build websites, online shops and software for small and medium-sized businesses. We connect the tools your team already uses to manage enquiries, orders and customer data.",
+    "latest": "Magazine and guides",
     "cta": [
       {
-        "label": "Read the stories",
+        "label": "All articles",
         "route": "blog"
-      },
-      {
-        "label": "Newsletter",
-        "route": "newsletter"
       }
     ]
   },
   "blog": {
-    "title": "IT guides: how to fix everyday problems | Trasys",
-    "description": "Simple, practical guides to fix the most common problems with PCs, smartphones, internet, email and apps (in Italian).",
-    "h1": "Guides",
-    "lead": "Step-by-step fixes for everyday IT problems. Guides are written in Italian.",
+    "title": "Business technology and IT guides | Trasys",
+    "description": "Practical guides to business processes, websites, AI and everyday IT problems.",
+    "h1": "Magazine and guides",
+    "lead": "Choose a business project or troubleshoot a device step by step.",
     "empty": "The first guides are coming soon.",
     "all": "All guides",
     "draft": "Draft",
     "author": "Trasys editorial team"
   },
   "newsletter": {
-    "title": "Newsletter | TPS project",
+    "title": "Newsletter | Trasys",
     "description": "Subscribe to the newsletter.",
     "h1": "Newsletter",
     "lead": "An email when we publish something new. Unsubscribe with one click.",
@@ -79,33 +75,81 @@
     "submit": "Subscribe",
     "consent": "I agree to receive the newsletter. I have read the privacy policy.",
     "privacy": "privacy policy",
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "states": {
+      "inviata": "Check your inbox and confirm your subscription.",
+      "confermata": "Subscription confirmed. Thank you!",
+      "cancellata": "You have unsubscribed.",
+      "scaduto": "This link has expired. Please subscribe again.",
+      "errore": "Something went wrong. Try again in a few minutes.",
+      "email": "Check your email address.",
+      "consenso": "Please give consent to subscribe.",
+      "troppe": "Too many attempts. Try again later.",
+      "antispam": "Complete the spam check and try again."
+    }
   },
   "credits": {
-    "title": "Photo credits | TPS project",
+    "title": "Photo credits | Trasys",
     "description": "Authors and licences of the photos.",
     "h1": "Photo credits",
     "lead": "Authors and licences of third-party photos used on this site.",
     "author": "Author",
     "license": "Licence",
-    "source": "Original"
+    "source": "Original",
+    "empty": "No third-party photos are in use."
   },
   "privacy": {
-    "title": "Privacy and cookies | TPS project",
+    "title": "Privacy and cookies | Trasys",
     "description": "Privacy and cookie policy of {owner}.",
     "h1": "Privacy and cookies",
-    "draft": "Example text: replace with the owner's policy.",
+    "draft": "",
     "sections": [
       {
-        "h": "Controller",
+        "h": "Data controller",
         "p": [
-          "{owner}, {address}. Contact: {email}."
+          "{owner}, {address}. VAT number IT07255860962. Contact {email}."
+        ]
+      },
+      {
+        "h": "Browsing data",
+        "p": [
+          "For security and aggregate statistics, our hosting server automatically logs IP addresses, requested pages, dates and times, browsers and operating systems. We keep logs only as long as necessary and do not use them to identify visitors."
+        ]
+      },
+      {
+        "h": "Information you send us",
+        "p": [
+          "We use information you email us only to reply and, if requested, prepare a quotation. We process your request under Article 6(1)(b) GDPR. We retain correspondence as needed to handle your enquiry and meet legal obligations."
         ]
       },
       {
         "h": "Cookies",
         "p": [
-          "This site only uses strictly necessary technical tools."
+          "We use only essential technical tools, including local browser storage to remember when you dismiss the notice. We do not use advertising, profiling or third-party analytics cookies."
+        ]
+      },
+      {
+        "h": "Google Search Console",
+        "p": [
+          "The private dashboard reads search and indexing data for the authorised property for SEO statistics, technical checks and audits. OAuth credentials are encrypted and stored on the server. The owner can revoke access in the Google account. Only authorised administrators may access the data."
+        ]
+      },
+      {
+        "h": "Recipients",
+        "p": [
+          "Our hosting and email providers may process data on our behalf. We do not sell or transfer your data to third parties."
+        ]
+      },
+      {
+        "h": "Your rights",
+        "p": [
+          "Email {email} to request access, correction, erasure, restriction or portability of your data, or to object to processing. You may lodge a complaint with the Italian Data Protection Authority (www.garanteprivacy.it)."
+        ]
+      },
+      {
+        "h": "Updates",
+        "p": [
+          "Last updated on 18 December 2026."
         ]
       }
     ]
@@ -114,54 +158,54 @@
     "cta": "Back to the home page"
   },
   "home": {
-    "title": "Trasys | Custom software built with AI, websites and e-commerce",
-    "description": "Trasys S.r.l., Italian IT company since 2011: custom software built with AI, websites, e-commerce, digital signage and guides to fix everyday problems.",
-    "eyebrow": "Advanced Digital Services · AI Assisted",
-    "h1": "Custom software built with artificial intelligence",
-    "lead": "Since 2011 we have helped businesses and professionals with technology. Today we design tailor-made software, websites and e-commerce, faster and more affordable thanks to AI.",
+    "title": "Trasys | Technology partner for SMEs",
+    "description": "Custom software, websites, online shops and IT support for small and medium-sized businesses. Based in Bergamo, Italy, Trasys has worked in technology since 2011.",
+    "eyebrow": "Your technology partner for SMEs",
+    "h1": "Tailored solutions for your digital future.",
+    "lead": "We build websites, online shops and software for small and medium-sized businesses. We connect the tools your team already uses to manage enquiries, orders and customer data.",
     "cta": [
       {
-        "label": "Our services",
-        "page": "servizi"
+        "label": "Discuss your project",
+        "page": "contatti"
       },
       {
-        "label": "Contact us",
-        "page": "contatti"
+        "label": "Explore our services",
+        "page": "servizi"
       }
     ],
-    "servicesTitle": "What we do",
+    "servicesTitle": "Services for your business",
     "services": [
       [
-        "Custom software",
-        "Management tools, automations and integrations built around your processes."
+        "Websites and online shops",
+        "We design the steps customers take from browsing a catalogue to requesting a quote."
       ],
       [
-        "Websites and e-commerce",
-        "Fast, multilingual, search-ready sites with an editor and SEO monitoring."
+        "Software and apps",
+        "We connect orders, customers and tasks in tools built around your team."
       ],
       [
-        "Marketplaces",
-        "Selling on Amazon and eBay: store, listings, pricing and logistics."
+        "AI and automation",
+        "We help teams sort incoming requests and prepare drafts for approval."
+      ],
+      [
+        "Cloud, IoT and telecoms",
+        "We connect offices, IP phones and devices to business services."
       ],
       [
         "Digital signage",
-        "LED walls and screens for shops and outdoor spaces, with AI-assisted graphics."
+        "We set up displays and LED walls and plan what appears on screen."
       ],
       [
-        "VoIP telephony",
-        "IP PBXs and phones for offices and shops, snom experience since 2012."
-      ],
-      [
-        "IT support",
-        "Help with PCs, smartphones, networks and email."
+        "IT consulting and support",
+        "We troubleshoot computers, networks and email."
       ]
     ],
     "servicesMore": "All services",
-    "guidesTitle": "Latest guides",
-    "guidesLead": "New fixes for common IT problems every day (in Italian).",
-    "guidesMore": "All guides",
-    "storyTitle": "Over 15 years in technology",
-    "story": "Founded in 2011, Trasys has worked in technology retail, technical support, telephony and B2B. That field experience now powers our software projects.",
+    "guidesTitle": "Magazine and guides",
+    "guidesLead": "Practical advice on business software and everyday IT.",
+    "guidesMore": "All articles",
+    "storyTitle": "From technical support to software development",
+    "story": "Our work in retail, repairs and telecommunications since 2011 shapes the software we build for businesses today.",
     "storyMore": "Our story",
     "projectsTitle": "Selected projects",
     "projects": [
@@ -170,9 +214,44 @@
       "Fotovoltaico Pro",
       "uPakk"
     ],
-    "projectsMore": "See projects",
-    "ctaTitle": "Have a project in mind?",
-    "ctaText": "Tell us about it: we will reply with a clear proposal on time and cost.",
-    "ctaButton": "Write to us"
+    "projectsMore": "View projects",
+    "ctaTitle": "Which task would you like to simplify?",
+    "ctaText": "Tell us how you handle it today and where you get stuck.",
+    "ctaButton": "Contact us",
+    "intro": "Tailored solutions for your",
+    "accent": "digital future.",
+    "alt": "Colleagues discussing a project in an office",
+    "principles": [
+      "Tailored design",
+      "Ease of use",
+      "Ongoing support"
+    ],
+    "servicesLead": "Where would you like to start?",
+    "learn": "Learn more",
+    "question": "Entering the same order twice?",
+    "example": "We trace how orders move from your online shop to your back office and identify where software can take over manual tasks.",
+    "meet": "Request a meeting",
+    "labs": "See how we coordinate AI agents and test a radio and podcast app across devices.",
+    "explore": "Explore our lab",
+    "method": [
+      [
+        "Discovery",
+        "We walk through a real task with the people who do it."
+      ],
+      [
+        "Development",
+        "We build a prototype and test it with your team."
+      ],
+      [
+        "Support",
+        "We plan updates and regular checks."
+      ]
+    ],
+    "projectDescriptions": [
+      "Online shop for a Trasys brand",
+      "Online retail under the IperNatura brand",
+      "Website for solar energy consulting",
+      "Multilingual shop for Calabrian food"
+    ]
   }
 }

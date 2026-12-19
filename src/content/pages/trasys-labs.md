@@ -1,30 +1,19 @@
 ---
-title: "Trasys Labs – ricerca e sviluppo"
-description: "Il laboratorio di ricerca e sviluppo Trasys: software, automazione, agenti AI e progetti open source."
+title: "Trasys Labs | Ricerca e sviluppo"
+description: "Segui lo sviluppo di TAAH, dedicato al coordinamento degli agenti AI, e di WeRadyus, app per radio e podcast."
 h1: "Trasys Labs"
-published: 2026-12-19
+published: "2026-12-19"
 draft: false
 ---
 
-![Ambiente tecnologico dedicato alla ricerca sull'intelligenza artificiale](/corporate/ai.webp) Trasys Labs è lo spazio dedicato alla ricerca, alla sperimentazione e allo sviluppo di nuovi prodotti digitali. L'obiettivo è trasformare idee in soluzioni verificabili, semplici da usare e documentate.
+![Ambiente di ricerca digitale](/corporate/ai.webp) In Trasys Labs verifichiamo come funzionano i prototipi nelle situazioni che mettono alla prova chi li usa. Due progetti sono in sviluppo.
 
-## Aree di ricerca
+## TAAH – Trasys AI Agent Hub
 
-- Sviluppo assistito dall'AI e collaborazione tra persone e agenti.
-- Applicazioni web, desktop e Android.
-- Integrazione di strumenti digitali e automazione dei flussi di lavoro.
-- Software open source e metodologie di sviluppo accessibili.
+Come seguire il lavoro di più agenti AI da una sola interfaccia? Stiamo sperimentando ambienti separati e punti di controllo in cui una persona può verificare il lavoro e intervenire prima di un’azione importante.
 
-## Progetti in sviluppo
+## WeRadyus
 
-- **TAAH – Trasys AI Agent Hub**
+Sperimentiamo un’app per ascoltare radio e podcast su dispositivi diversi. Tra le prove ci sono la ricerca di una stazione con il telecomando e il recupero dei preferiti dopo la riapertura dell’app.
 
-  Progetto di ricerca per coordinare agenti AI in ambienti separati con supervisione umana, allo scopo di supportare attività di sviluppo e gestione digitale.
-
-- **WeRadyus**
-
-  Progetto applicativo per la fruizione di radio e podcast, oggetto di sviluppo e collaudo multipiattaforma.
-
-Le funzionalità e le date di disponibilità saranno comunicate quando validate. I progetti in sviluppo non sono presentati come prodotti già disponibili in produzione.
-
-[Scopri i progetti Trasys](/progetti/).
+Non abbiamo ancora fissato date di disponibilità. [Consulta i progetti realizzati](/progetti/).
