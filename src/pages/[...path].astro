@@ -34,7 +34,7 @@ export async function getStaticPaths() {
   return out;
 }
 const { lang, view, post, page } = Astro.props as any;
-const vars = { owner: site.owner, address: site.ownerAddress, email: site.email };
+const vars = { owner: site.owner, address: lang === 'en' ? site.ownerAddress.replace('Italia', 'Italy') : site.ownerAddress, email: site.email };
 ---
 {view === 'tps-model' && <Model {...Astro.props} />}
 {view === 'home' && <Home lang={lang} />}

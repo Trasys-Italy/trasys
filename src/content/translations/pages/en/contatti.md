@@ -2,20 +2,36 @@
 kind: "pages"
 lang: "en"
 source: "contatti"
-source_hash: "e45947201b339097b78b854708126a3ded1f6d12dd0d88a636da96a800657c68"
+source_hash: "f796f81af489d229544a967ed152cce9030a92498a1b88609d79317c8424d8d1"
 machine: true
 reviewed: false
-title: "Contact – Trasys S.r.l., Bergamo, Italy"
-description: "Write to Trasys S.r.l. for a quote on software, websites, e-commerce or digital signage. Via San Sisto 34, Bergamo, Italy."
-h1: "Contact"
+title: "Contact us | Trasys in Bergamo, Italy"
+description: "Discuss a software project, website, online shop or IT issue with Trasys by phone, email or WhatsApp."
+h1: "Contact us"
 ---
 
+![Office meeting](/corporate/consulting.webp) Tell us what you want to improve, which tools you use and what a good outcome would look like. Include any deadline. Please leave passwords and customer data out of your message.
+
+## Get in touch
+
+- **Email**
+
+  [info@trasys.it](mailto:info@trasys.it)
+
+- **Phone**
+
+  [+39 351 000 9000](tel:+393510009000)
+
+- **WhatsApp**
+
+  [Message us on WhatsApp](https://wa.me/393510009000)
+
+## Our office
+
 **Trasys S.r.l.**
+
 Via San Sisto 34, 24126 Bergamo (BG), Italy
-VAT IT07255860962
 
-Email: [info@trasys.it](mailto:info@trasys.it)
+VAT number IT07255860962
 
-Tell us about your project: we will reply with a clear proposal on time and cost.
-
-For everyday IT problems, check our [guides](/en/guides/) (in Italian).
+For step-by-step help, browse our [practical guides](/en/guides/).

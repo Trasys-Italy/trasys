@@ -1,28 +1,26 @@
 ---
-title: "Digitalizzare i processi di una PMI: da dove iniziare?"
-description: "Una guida per individuare i processi da digitalizzare, definire priorità e valutare soluzioni utili per una piccola impresa."
-published: 2026-12-19
-author: Redazione Trasys
+title: "Digitalizzare una PMI partendo dalle richieste dei clienti"
+description: "Segui una richiesta dal primo messaggio alla risposta. Trova i passaggi doppi e misura se il nuovo sistema riduce gli arretrati."
+published: "2026-12-19"
+author: "Redazione Trasys"
+social: "Segui una richiesta dal primo messaggio alla risposta. Trova i passaggi doppi e misura se il nuovo sistema riduce gli arretrati."
 draft: false
-social: "Una guida per individuare i processi da digitalizzare, definire priorità e valutare soluzioni utili per una piccola impresa."
 ---
 
-Digitalizzare non significa necessariamente acquistare un nuovo gestionale. Significa capire dove il lavoro perde tempo, dove si duplicano informazioni e come migliorare i passaggi tra persone e strumenti.
+Un cliente richiama per un preventivo e due colleghi cercano l’ultima email. Se succede anche nella tua azienda, comincia da una domanda precisa. **Chi deve fare la prossima mossa e dove può vederlo il resto del team?**
 
-## 1. Disegnare il processo reale
+## Ricostruisci una richiesta dall’inizio alla fine
 
-Scegli una singola attività, per esempio la gestione delle richieste dei clienti. Descrivi come arriva una richiesta, chi la prende in carico, dove vengono registrati i dati e come si conclude. Evidenzia le informazioni inserite più volte e i passaggi senza un responsabile chiaro.
+Scegli una pratica conclusa e una rimasta in sospeso. Chiedi a chi le ha seguite di mostrarti dove ha registrato la richiesta, a chi l’ha passata e come ha saputo che il lavoro era finito. Segna ogni volta che qualcuno ricopia un dato o deve chiedere conferma a voce.
 
-## 2. Definire un obiettivo misurabile
+Per esempio, il commerciale può aver già inviato l’offerta mentre il collega al telefono vede ancora «da preparare». In questo caso serve rendere visibile l’invio.
 
-Può essere ridurre la duplicazione dei dati o ottenere una visione condivisa dello stato delle richieste. Stabilisci una misura di partenza e confrontala dopo la modifica.
+## Prova una scheda condivisa
 
-## 3. Valutare strumenti e integrazioni
+Usa uno strumento aziendale già autorizzato. Parti da un identificativo della pratica, un referente, lo stato, la prossima azione e la scadenza. Concorda chi aggiorna la scheda quando il referente è assente. Limita la visibilità a chi segue il lavoro.
 
-Verifica se i software già presenti possono comunicare tra loro. Una piccola integrazione può essere più efficace di una sostituzione completa. Quando introduci un nuovo strumento, considera chi lo userà, le autorizzazioni e le modalità di recupero dei dati.
+## Confronta periodi simili
 
-## 4. Iniziare con un progetto pilota
+Conta le richieste senza referente alla fine della giornata e dividile per il totale delle richieste aperte. In un esempio ipotetico, 4 su 20 equivalgono al 20%. Se in seguito ne trovi 3 su 10, il numero è sceso ma la quota è salita al 30%. Annota anche il tempo necessario ad aggiornare la scheda.
 
-Coinvolgi un gruppo ristretto, raccogli i problemi emersi durante l'utilizzo e correggi il processo prima di estenderlo a tutta l'impresa.
-
-Per definire un percorso di digitalizzazione puoi [confrontarti con Trasys](/contatti/).
+Se il problema rimane la doppia registrazione, valuta [un’integrazione fra i software](/sviluppo-software/). Se manca un responsabile, chiarisci prima il passaggio di consegne.

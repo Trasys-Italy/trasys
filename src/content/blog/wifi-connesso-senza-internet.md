@@ -1,61 +1,30 @@
 ---
-title: "Wi-Fi connesso ma senza internet: come risolvere"
-description: "Il dispositivo è collegato al Wi-Fi ma le pagine non si aprono? Ecco i controlli da fare, in ordine, su modem, PC e smartphone."
-published: 2026-12-17T08:00:00+01:00
-author: Redazione Trasys
+title: "Wi-Fi connesso senza internet, come isolare il problema"
+description: "Prova due siti e due dispositivi sulla stessa rete per capire se controllare il computer, il router o la linea."
+published: "2026-12-17T08:00:00+01:00"
+author: "Redazione Trasys"
+social: "Prova due siti e due dispositivi sulla stessa rete per capire se controllare il computer, il router o la linea."
 draft: false
-social: "Wi-Fi collegato ma internet non va? I controlli da fare in ordine, dal modem allo smartphone."
 ---
 
-Il simbolo del Wi-Fi è pieno, ma le pagine non si caricano e compare la scritta "Connesso, nessuna connessione a Internet". Il problema può stare nel modem, nella linea o nel singolo dispositivo. Ecco come capirlo in pochi minuti.
+Il simbolo del Wi-Fi indica il collegamento al punto di accesso. Per capire se la rete raggiunge internet, **apri due siti diversi e ripeti la prova su un secondo dispositivo collegato alla stessa rete**. Se usi un telefono, disattiva per la prova i dati mobili e poi ripristinali.
 
-## 1. Capire se il problema è di tutti o di un solo dispositivo
+## Un solo sito non risponde
 
-Prova a navigare con un altro telefono o PC collegato **alla stessa rete**.
+Se gli altri siti funzionano, annota il messaggio di errore e riprova più tardi. Se il browser segnala un problema con il certificato, evita di inserire credenziali. Un riavvio del router interromperebbe anche il lavoro degli altri senza aver ancora individuato il guasto.
 
-- **Non funziona su nessun dispositivo**: il problema è nel modem o nella linea. Vai al punto 2.
-- **Non funziona solo su un dispositivo**: il problema è in quel dispositivo. Vai al punto 4.
+## Un solo dispositivo non naviga
 
-## 2. Riavviare modem e router nel modo giusto
+Verifica il nome della rete. Spegni e riaccendi il Wi-Fi sul dispositivo. In albergo o in uno spazio condiviso potrebbe essere necessario completare l’accesso dal portale indicato dalla struttura.
 
-1. Spegni il modem dal pulsante o staccando l'alimentazione.
-2. Aspetta **almeno 30 secondi**.
-3. Riaccendilo e attendi 2-3 minuti, finché le spie si stabilizzano.
+Su Windows prova lo strumento di risoluzione dei problemi di rete. Se il computer è aziendale, lascia invariati VPN, DNS e protezioni. Comunica al referente IT se il problema riguarda solo i servizi interni.
 
-Se hai un modem e un router separati, accendi prima il modem e, quando è pronto, il router.
+## Nessun dispositivo naviga
 
-## 3. Controllare le spie e la linea
+Verifica eventuali disservizi dell’operatore tramite rete mobile. Confronta le spie con il manuale del tuo modello. Il significato dei colori varia.
 
-Guarda le spie del modem: di solito quella chiamata **Internet**, **DSL**, **Fibra** o **WAN** deve essere accesa fissa (spesso verde o bianca). Se è spenta, rossa o lampeggia a lungo, la linea non arriva.
+Se gestisci tu la rete e puoi interrompere la connessione, avvisa chi la usa e segui le istruzioni di riavvio del produttore. **Evita il pulsante Reset**, che può cancellare la configurazione. Prima di intervenire in ufficio considera anche telefoni e terminali di pagamento collegati.
 
-In questo caso:
+## Cosa riferire all’assistenza
 
-- verifica che il cavo telefonico o della fibra sia ben inserito;
-- controlla sul sito o sull'app del tuo operatore se ci sono guasti nella tua zona;
-- se il problema continua, contatta l'assistenza dell'operatore.
-
-## 4. Se il problema è su un solo dispositivo
-
-**Su PC Windows**
-
-1. Disattiva e riattiva il Wi-Fi dall'icona in basso a destra.
-2. Apri *Impostazioni → Rete e Internet → Wi-Fi → Gestisci reti note*, seleziona la tua rete e scegli **Ignora**, poi ricollegati inserendo la password.
-3. Se non basta, apri *Impostazioni → Rete e Internet → Impostazioni di rete avanzate → Reimpostazione rete*. Il PC si riavvia e reinstalla le schede di rete.
-
-**Su smartphone**
-
-1. Attiva e disattiva la modalità aereo.
-2. Dimentica la rete Wi-Fi e ricollegati.
-3. Se usi una VPN o un'app "di protezione", disattivala per una prova.
-
-## 5. Controllare data, ora e VPN
-
-Una data o un'ora sbagliate possono impedire l'apertura dei siti sicuri (HTTPS). Imposta data e ora automatiche. Anche una VPN o un proxy configurati male bloccano la navigazione: disattivali e riprova.
-
-## 6. Provare un DNS diverso
-
-Se alcuni siti si aprono e altri no, il problema può essere nel DNS dell'operatore. Puoi impostare un DNS pubblico nelle impostazioni della scheda di rete, per esempio quello di Cloudflare (1.1.1.1) o di Google (8.8.8.8).
-
-## Quando chiamare un tecnico
-
-Se dopo questi passaggi la connessione non torna su nessun dispositivo e l'operatore non segnala guasti, il modem potrebbe essere difettoso. Per un'azienda, una rete instabile costa tempo: [contattaci](/contatti/) per una verifica della rete del tuo ufficio.
+Indica l’ora del primo guasto, i dispositivi provati, le spie e il risultato del riavvio, se eseguito. Per i passaggi sul PC consulta la [guida Wi-Fi di Microsoft](https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c).

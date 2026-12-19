@@ -1,32 +1,23 @@
 ---
-title: "Progetti – e-commerce, siti, digital signage e piattaforme"
-description: "Alcuni progetti realizzati da Trasys: Edomea, IperNatura, Fotovoltaico Pro, uPakk, digital signage e una piattaforma di quality audit."
+title: "Progetti | Siti e negozi online"
+description: "Scopri Edomea, IperNatura, Fotovoltaico Pro e uPakk, dal commercio online ai siti per la consulenza energetica."
 h1: "Progetti"
-published: 2026-12-17
+published: "2026-12-17"
 draft: false
 ---
 
-![Ambiente di lavoro digitale, immagine illustrativa](/corporate/software.webp) Il nostro portfolio descrive applicazioni concrete delle competenze Trasys, dalle piattaforme commerciali alla comunicazione digitale.
+![Postazione di lavoro digitale](/corporate/software.webp) Un negozio deve accompagnare il cliente fino all’ordine. Un sito di consulenza deve aiutarlo a capire quale domanda fare. I nostri progetti mostrano entrambi i percorsi.
 
-## E-commerce e siti vetrina
+## Commercio elettronico
 
-- **[Edomea](https://edomea.com)**: e-commerce. Edomea è un marchio registrato di Trasys S.r.l.
-- **[IperNatura](https://ipernatura.com)**: e-commerce. IperNatura è un marchio registrato di Trasys S.r.l.
-- **[Fotovoltaico Pro](https://fotovoltaicopro.it)**: sito vetrina, prima implementazione della nostra piattaforma web.
-- **[uPakk](https://upakk.com)**: e-commerce multilingua di prodotti tipici calabresi, sviluppato sulla piattaforma TPS.
+[Edomea](https://edomea.com) e [IperNatura](https://ipernatura.com) sono negozi online e marchi registrati di Trasys S.r.l. Alla gestione dei negozi si affianca l’esperienza di vendita su Amazon ed eBay.
 
-## Digital signage
+Per [uPakk](https://upakk.com) abbiamo utilizzato la piattaforma TPS per presentare e vendere specialità calabresi in più lingue.
 
-Per **Edomea Store** abbiamo realizzato un sistema ledwall outdoor con configurazione Novastar TB40 e contenuti grafici realizzati con l'assistenza dell'AI.
+## Consulenza energetica
 
-## Piattaforme
+[Fotovoltaico Pro](https://fotovoltaicopro.it) è il primo sito realizzato con la nostra piattaforma web. Presenta il fotovoltaico alle imprese e offre un punto di contatto per valutare un impianto.
 
-Sviluppo di una **piattaforma per quality audit e mystery shopping**.
+## Progetti in sviluppo
 
-
-## Ricerca e sviluppo
-
-I progetti TAAH e WeRadyus sono presentati nel [laboratorio Trasys Labs](/trasys-labs/), con lo stato di sviluppo distinto dalle soluzioni già realizzate.
-
-## Marketplace
-Gestione delle vendite online su **Amazon** ed **eBay**.
+Lavoriamo a una piattaforma per quality audit e mystery shopping. Per seguire TAAH e WeRadyus visita [Trasys Labs](/trasys-labs/).

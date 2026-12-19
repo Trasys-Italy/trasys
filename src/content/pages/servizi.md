@@ -1,55 +1,55 @@
 ---
-title: "Soluzioni digitali per le PMI"
-description: "Software, app, siti web, e-commerce, automazione, telecomunicazioni, digital signage e assistenza IT per le PMI."
-h1: "Soluzioni per la tua impresa"
-published: 2026-12-19
+title: "Servizi digitali per le PMI"
+description: "Siti, software, automazione, reti e assistenza IT per le piccole e medie imprese. Scopri quando integrare gli strumenti che usi già."
+h1: "Servizi digitali per le PMI"
+published: "2026-12-19"
 draft: false
 ---
 
-![Postazione di lavoro per la progettazione di soluzioni digitali](/corporate/web.webp) Trasys è il partner tecnologico per aziende e professionisti che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro.
+![Postazione per la progettazione web](/corporate/web.webp) Un ordine online può coinvolgere il sito, il magazzino e l’amministrazione. Seguiamo il percorso dei dati con le persone che li usano per capire dove intervenire.
 
 - ![](/corporate/web.webp)
 
-  ## Web & e-commerce
+  ## Siti web ed e-commerce
 
-  Siti istituzionali, portali aziendali e negozi online. Progettiamo interfacce accessibili e responsive, contenuti strutturati, SEO tecnica e strumenti di gestione. L'esperienza nei marketplace Amazon ed eBay completa le competenze nel commercio digitale.
+  Dal catalogo alla richiesta di preventivo, progettiamo il percorso dei tuoi clienti.
 
-  [Scopri web ed e-commerce](/siti-web-e-commerce/).
+  [Siti web ed e-commerce](/siti-web-e-commerce/).
 
 - ![](/corporate/software.webp)
 
-  ## Software & app
+  ## Software e app
 
-  Gestionali, CRM, configuratori commerciali, applicazioni web, desktop e Android. Lo sviluppo parte dalle esigenze del cliente; integrazioni, ruoli e dati vengono progettati in funzione del processo.
+  Colleghiamo ordini, clienti e attività in strumenti su misura per il tuo team.
 
-  [Scopri lo sviluppo software](/sviluppo-software/).
+  [Software e app](/sviluppo-software/).
 
 - ![](/corporate/ai.webp)
 
-  ## AI & automazione
+  ## AI e automazione
 
-  Strumenti per automatizzare attività ripetitive, elaborare informazioni e collegare sistemi, con controllo umano e verifiche.
+  Organizziamo richieste e prepariamo bozze da sottoporre a chi decide.
 
-  [Scopri AI e automazione](/ai-automazione/).
+  [AI e automazione](/ai-automazione/).
 
 - ![](/corporate/cloud.webp)
 
-  ## Cloud, IoT & telecomunicazioni
+  ## Cloud, IoT e telecomunicazioni
 
-  Connettività, telefonia IP e VoIP, dispositivi connessi e integrazioni. Definiamo insieme i requisiti dell'infrastruttura, della protezione dei dati e della continuità operativa.
+  Colleghiamo sedi, telefoni IP e dispositivi ai servizi aziendali. Valutiamo le esigenze di connettività e continuità prima di modificare la rete.
 
 - ![](/corporate/signage.webp)
 
   ## Digital signage
 
-  LED wall e schermi digitali per punti vendita e spazi aziendali: configurazione degli impianti, gestione dei contenuti e comunicazione visiva.
+  Configuriamo schermi e LED wall e organizziamo i contenuti da mostrare. Adattiamo la grafica alle dimensioni dello schermo e alla distanza di lettura.
 
 - ![](/corporate/consulting.webp)
 
-  ## Consulenza & assistenza IT
+  ## Consulenza e assistenza IT
 
-  Analisi dei bisogni tecnologici, supporto informatico, reti e posta elettronica. Progettiamo il percorso in base alle priorità e alle risorse dell'impresa.
+  Individuiamo le cause dei problemi su computer, reti e posta elettronica. Concordiamo quali problemi affrontare subito e quali interventi pianificare.
 
-## Costruiamo insieme la soluzione più adatta
+## Hai più esigenze?
 
-[Parliamo del tuo progetto](/contatti/).
+[Descrivici il passaggio più difficile](/contatti/).
