@@ -6,7 +6,7 @@ published: 2026-12-17
 draft: false
 ---
 
-![Professionista al telefono in un ufficio luminoso, pronta a rispondere a un cliente](/corporate/contatti.webp) Raccontaci il tuo progetto: ascoltiamo le tue esigenze e ti rispondiamo con una proposta chiara su tempi e costi.
+![Conversazione con Trasys: scrivici o chiamaci](/corporate/contatti.svg) Raccontaci il tuo progetto: ascoltiamo le tue esigenze e ti rispondiamo con una proposta chiara su tempi e costi.
 
 ## Come contattarci
 

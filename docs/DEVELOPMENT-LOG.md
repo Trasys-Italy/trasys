@@ -89,5 +89,5 @@
 ## 20/12/2026 — P1 coerenza grafica (candidato)
 - Pagine dettaglio servizio (`siti-web-e-commerce`, `sviluppo-software`, `ai-automazione`): immagine di apertura e stesso trattamento Bright Corporate delle altre pagine interne (hero, titoli, schede elenco), solo CSS locale in `src/styles/theme.css`.
 - Copertine indice guide anche per le tre guide B2B; testi alternativi sulle immagini card di `/servizi/`.
-- Foto duplicate ridotte: hero Servizi su `cloud.webp` (diversa dalla prima card), nuova `public/corporate/contatti.webp` per `/contatti/` al posto della foto consulting riusata.
+- Foto duplicate ridotte: hero Servizi su `cloud.webp` (diversa dalla prima card), nuova illustrazione `public/corporate/contatti.svg` per `/contatti/` al posto della foto consulting riusata.
 - Indice preservato: build prima/dopo, sitemap identica (17 URL, 20 pagine). Da verificare dopo merge e deploy: tre pagine dettaglio, indice guide, Servizi e Contatti desktop/mobile.
