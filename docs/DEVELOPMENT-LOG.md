@@ -71,3 +71,5 @@
 - Da validare CI e deploy, caricamento immagini e rendering delle sei pagine in produzione.
 
 - PR #8 integrata (185922e), CI e deploy 50537591652 verdi. Tutte le sei pagine verificate a 1440px, immagini Markdown caricate, nessun overflow, footer nero. Contatti verificata a 375px. Fix locale post-deploy per larghezza hero e Magazine e padding delle card; verifica finale da eseguire.
+
+- PR #9 pubblicata: padding Magazine 22px verificato; limite max-width del componente scoped prevaleva ancora. Branch `fix/magazine-maxwidth`: override esplicito, da verificare dopo deploy.
