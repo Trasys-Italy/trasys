@@ -56,3 +56,8 @@
 
 ## 18/12/2026 — Monitor privato SEO Trasys (0.5.7 candidato)
 - Audit conserva esiti booleani delle fonti, presenza collegamento GSC e ultimo giorno disponibile; nessuna chiave e nessun contenuto report. Workflow giornaliero cPanel in sola lettura verifica l'audit del giorno precedente, esito di sincronizzazione e disponibilità dati; la ricezione della email non è attestata dall'accettazione SMTP. Distingue ritardo dati da errore API.
+
+## 19/12/2026 — Bright Corporate (candidato)
+- Home istituzionale, palette bianca con accenti vivaci, sei fotografie illustrative WebP, pulsanti arrotondati, footer nero, contatti e WhatsApp.
+- Identità, missione, servizi, sviluppo software, web, automazione, Trasys Labs e tre approfondimenti editoriali. Le guide e gli URL esistenti restano invariati.
+- Solo personalizzazioni locali; nessuna modifica al TPS Core, ai plugin, ai workflow di deploy o a OAuth/SEO. Build e collaudo LIVE da verificare prima della pubblicazione.

@@ -15,14 +15,15 @@ export default defineTheme<Lang>({
   nav(lang) {
     const t = dict(lang).chrome.nav;
     return [[page(lang, 'chi-siamo'), t.about], [page(lang, 'servizi'), t.services], [page(lang, 'progetti'), t.projects],
-      [href(lang, 'blog'), t.blog], [page(lang, 'contatti'), t.contact]];
+      [page(lang, 'trasys-labs'), 'Labs'], [href(lang, 'blog'), t.blog], [page(lang, 'contatti'), t.contact]];
   },
+  whatsapp: () => 'https://wa.me/393510009000',
   footerLinks(lang) {
     const t = dict(lang).chrome.footer;
     return [
       [{ href: page(lang, 'chi-siamo'), label: t.about }, { href: page(lang, 'servizi'), label: t.services },
-        { href: page(lang, 'progetti'), label: t.projects }, { href: href(lang, 'blog'), label: t.blog }, { href: page(lang, 'contatti'), label: t.contact }],
-      [{ href: href(lang, 'privacy'), label: t.privacy }, { href: href(lang, 'credits'), label: t.credits }]
+        { href: page(lang, 'progetti'), label: t.projects }, { href: page(lang, 'trasys-labs'), label: 'Trasys Labs' }, { href: href(lang, 'blog'), label: t.blog }, { href: page(lang, 'contatti'), label: t.contact }],
+      [{ href: 'tel:+393510009000', label: '+39 351 000 9000' }, { href: 'https://wa.me/393510009000', label: 'WhatsApp' }, { href: href(lang, 'privacy'), label: t.privacy }, { href: href(lang, 'credits'), label: t.credits }]
     ];
   },
   cookieScript: '/tps-avviso.js'

@@ -15,14 +15,14 @@
       "about": "Chi siamo",
       "services": "Servizi",
       "projects": "Progetti",
-      "blog": "Guide",
+      "blog": "Magazine",
       "contact": "Contatti"
     },
     "whatsappOrder": "Scrivici su WhatsApp",
     "language": "Lingua",
-    "footerAbout": "Advanced Digital Services · AI Assisted.",
+    "footerAbout": "Advanced Digital Services · AI Assisted. Il partner tecnologico per le PMI.",
     "footer": {
-      "blog": "Guide",
+      "blog": "Magazine e guide",
       "newsletter": "Newsletter",
       "privacy": "Privacy e cookie",
       "credits": "Crediti foto",
@@ -43,10 +43,10 @@
     }
   },
   "landing": {
-    "title": "Trasys | Software personalizzati sviluppati con AI, siti ed e-commerce",
-    "description": "Trasys S.r.l., azienda informatica italiana dal 2011: software su misura sviluppati con AI, siti, e-commerce, digital signage e guide per risolvere i problemi di tutti i giorni.",
-    "h1": "Trasys",
-    "lead": "Sito in preparazione. The best is yet to come.",
+    "title": "Trasys | Partner tecnologico per le PMI",
+    "description": "Trasys S.r.l. sviluppa software, app, siti web, e-commerce e soluzioni digitali personalizzate per le piccole e medie imprese.",
+    "h1": "Soluzioni personalizzate per il tuo futuro digitale.",
+    "lead": "Affianchiamo aziende e professionisti nella trasformazione digitale. Progettiamo siti, software e applicazioni su misura, integrando tecnologia ed esperienza sul campo.",
     "latest": "Ultimi racconti",
     "cta": [
       {
@@ -60,12 +60,12 @@
     ]
   },
   "blog": {
-    "title": "Guide informatiche: come risolvere i problemi di tutti i giorni | Trasys",
-    "description": "Guide semplici e pratiche per risolvere i problemi più comuni di PC, smartphone, internet, email e app.",
-    "h1": "Guide",
-    "lead": "Soluzioni passo passo ai piccoli problemi informatici di tutti i giorni.",
+    "title": "Magazine e guide informatiche | Trasys",
+    "description": "Approfondimenti su innovazione digitale, software, web, automazione e guide informatiche pratiche.",
+    "h1": "Magazine e guide",
+    "lead": "Tecnologia, innovazione e soluzioni pratiche per aziende e professionisti.",
     "empty": "Le prime guide sono in arrivo.",
-    "all": "Tutte le guide",
+    "all": "Tutti gli articoli",
     "draft": "Bozza",
     "author": "Redazione Trasys"
   },
@@ -165,54 +165,54 @@
     "cta": "Torna alla pagina iniziale"
   },
   "home": {
-    "title": "Trasys | Software personalizzati sviluppati con AI, siti ed e-commerce",
-    "description": "Trasys S.r.l., azienda informatica italiana dal 2011: software su misura sviluppati con AI, siti, e-commerce, digital signage e guide per risolvere i problemi di tutti i giorni.",
-    "eyebrow": "Advanced Digital Services · AI Assisted",
-    "h1": "Software personalizzati sviluppati con l'intelligenza artificiale",
-    "lead": "Dal 2011 aiutiamo aziende e professionisti con la tecnologia. Oggi progettiamo software, siti ed e-commerce su misura, più veloci e sostenibili grazie all'AI.",
+    "title": "Trasys | Partner tecnologico per le PMI",
+    "description": "Trasys S.r.l. sviluppa software, app, siti web, e-commerce e soluzioni digitali personalizzate per le piccole e medie imprese.",
+    "eyebrow": "Il partner tecnologico per le PMI",
+    "h1": "Soluzioni personalizzate per il tuo futuro digitale.",
+    "lead": "Affianchiamo aziende e professionisti nella trasformazione digitale. Progettiamo siti, software e applicazioni su misura, integrando tecnologia ed esperienza sul campo.",
     "cta": [
       {
-        "label": "Scopri i servizi",
-        "page": "servizi"
+        "label": "Parliamo del tuo progetto",
+        "page": "contatti"
       },
       {
-        "label": "Contattaci",
-        "page": "contatti"
+        "label": "Scopri le soluzioni",
+        "page": "servizi"
       }
     ],
-    "servicesTitle": "Cosa facciamo",
+    "servicesTitle": "Soluzioni per la tua impresa",
     "services": [
       [
-        "Software su misura",
-        "Gestionali, automazioni e integrazioni costruiti attorno ai tuoi processi."
+        "Web & E-commerce",
+        "Siti professionali, portali aziendali e negozi online progettati per velocità, accessibilità e risultati."
       ],
       [
-        "Siti ed e-commerce",
-        "Siti veloci, multilingua e pronti per Google, con editor e monitoraggio SEO."
+        "Software & App",
+        "Gestionali, CRM, configuratori e applicazioni web, desktop e mobile su misura."
       ],
       [
-        "Marketplace",
-        "Vendita su Amazon ed eBay: negozio, schede prodotto, prezzi e logistica."
+        "AI & Automazione",
+        "Intelligenza artificiale applicata ai processi, con controllo umano e integrazioni mirate."
       ],
       [
-        "Digital signage",
-        "Ledwall e schermi per negozi e spazi esterni, con grafica assistita dall'AI."
+        "Cloud, IoT & TLC",
+        "Connettività, telefonia IP, infrastrutture e sistemi integrati."
       ],
       [
-        "Telefonia VoIP",
-        "Centralini IP e telefoni per uffici e negozi, esperienza snom dal 2012."
+        "Digital Signage",
+        "LED wall, schermi digitali e gestione dei contenuti."
       ],
       [
-        "Assistenza IT",
-        "Supporto per PC, smartphone, reti e posta elettronica."
+        "Consulenza & Assistenza IT",
+        "Analisi, progettazione e supporto nelle scelte tecnologiche della tua impresa."
       ]
     ],
     "servicesMore": "Tutti i servizi",
-    "guidesTitle": "Ultime guide",
-    "guidesLead": "Ogni giorno nuove soluzioni ai problemi informatici più comuni.",
+    "guidesTitle": "Magazine e guide",
+    "guidesLead": "Approfondimenti, idee e soluzioni pratiche per vivere e lavorare meglio con la tecnologia.",
     "guidesMore": "Tutte le guide",
-    "storyTitle": "Oltre 15 anni di tecnologia",
-    "story": "Fondata nel 2011, Trasys ha lavorato nel retail tecnologico, nell'assistenza tecnica, nella telefonia e nel B2B. Questa esperienza sul campo oggi è al servizio dei nostri progetti software.",
+    "storyTitle": "Esperienza sul campo, visione digitale",
+    "story": "Dal 2011 Trasys opera nel mondo della tecnologia. Oggi mettiamo l'esperienza maturata nell'assistenza tecnica, nelle telecomunicazioni e nel B2B al servizio dello sviluppo software.",
     "storyMore": "La nostra storia",
     "projectsTitle": "Alcuni progetti",
     "projects": [
@@ -222,8 +222,8 @@
       "uPakk"
     ],
     "projectsMore": "Vedi i progetti",
-    "ctaTitle": "Hai un progetto in mente?",
-    "ctaText": "Raccontacelo: ti rispondiamo con una proposta chiara su tempi e costi.",
-    "ctaButton": "Scrivici"
+    "ctaTitle": "Costruiamo il tuo prossimo passo.",
+    "ctaText": "Raccontaci le tue esigenze: analizziamo insieme il progetto, gli obiettivi e le soluzioni possibili.",
+    "ctaButton": "Contattaci"
   }
 }
