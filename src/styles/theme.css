@@ -124,7 +124,7 @@ body main > section > ul.posts > li > p.meta {font-size:.875rem; margin-top:12px
 
 /* Collaudo LIVE: il CSS scoped di TPS limita le righe del Magazine a 760px
  * e sovrascrive i margini delle schede. Manteniamo il contenitore generale. */
-body main > section > ul.posts {max-width:none; width:100%}
+body main > section > ul.posts {max-width:none !important; width:100%}
 body main > section > ul.posts > li {padding:22px !important; border-top:4px solid #2355ef !important}
 body main > section > ul.posts > li:nth-child(3n+2){border-top-color:#7847f2 !important}
 body main > section > ul.posts > li:nth-child(3n+3){border-top-color:#008e91 !important}
