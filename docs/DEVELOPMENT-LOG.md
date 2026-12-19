@@ -91,3 +91,6 @@
 - Copertine indice guide anche per le tre guide B2B; testi alternativi sulle immagini card di `/servizi/`.
 - Foto duplicate ridotte: hero Servizi su `cloud.webp` (diversa dalla prima card), nuova illustrazione `public/corporate/contatti.svg` per `/contatti/` al posto della foto consulting riusata.
 - Indice preservato: build prima/dopo, sitemap identica (17 URL, 20 pagine). Da verificare dopo merge e deploy: tre pagine dettaglio, indice guide, Servizi e Contatti desktop/mobile.
+## 20/12/2026 — Revisione grafica e contenuti (documento)
+- Analisi pagina per pagina delle 17 URL in sitemap: `docs/revisione-grafica-contenuti-2026-12-20.md` con regole per non perdere l'indice, fotografia attuale (parole, immagini, link interni) e piano P1/P2/P3 in PR separate con confronto sitemap a ogni passo.
+- Nessuna modifica a pagine, URL o contenuti in questo intervento: solo documento di revisione.

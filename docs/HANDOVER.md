@@ -56,3 +56,6 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ## 20/12/2026 — P1 coerenza grafica (candidato)
 - Branch `feature/coerenza-grafica-p1` da `docs/revisione-grafica-contenuti-2026-12-20.md` (PR #14): stile pagine dettaglio servizio, copertine guide B2B, alt card Servizi, illustrazione Contatti nuova e hero Servizi distinta.
 - Prossimo punto: revisione e merge autorizzato, verifica LIVE; poi P2 contenuti sulle stesse URL.
+## 20/12/2026 — Revisione grafica e contenuti
+- Documento in `docs/revisione-grafica-contenuti-2026-12-20.md`: prossimi passi P1 (coerenza grafica pagine dettaglio servizio, copertine guide B2B, alt text, foto duplicate), P2 (ampliamento contenuti sulle stesse URL), P3 (form contatti, screenshot progetti, decisione digital signage).
+- Regola permanente: URL congelati, sitemap confrontata prima/dopo ogni PR, verifica LIVE dopo deploy.
