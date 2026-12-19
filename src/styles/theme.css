@@ -5,8 +5,9 @@
 @import './tokens.css';
 
 /* Personalizzazione locale: nessun cambiamento del layout TPS condiviso. */
-body .up-footer { background: #0c0d10; color: #f5f6f8; border-color: #24252b; }
-body .up-footer a, body .up-footer .upk-info-footer { color: #f5f6f8; }
+/* Il componente TPS aggiunge selettori Astro scoped dopo il CSS locale. */
+body .up-footer { background: #0c0d10 !important; color: #f5f6f8 !important; border-color: #24252b !important; }
+body .up-footer a, body .up-footer .upk-info-footer { color: #f5f6f8 !important; }
 body .up-footer .up-dev { color: #c4c7cf; }
 body .up-footer img { content: url('/brand/logo-negativo.svg'); }
 body .up-nav-wa { background: #176b48; color: #fff; border-color: #176b48; }

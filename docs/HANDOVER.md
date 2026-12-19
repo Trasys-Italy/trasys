@@ -33,3 +33,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 - Branch candidato `feature/corporate-bright-2026`: Home, token e stile locale, testi, pagine servizi e Labs, magazine, fotografie ottimizzate. Il Core e le integrazioni non cambiano.
 - Claim e posizionamento aggiornati in AGENTS.md. Google Play sito verificato; account aziendale, nessuna app dichiarata pubblicata. TAAH e WeRadyus indicati come in sviluppo.
 - Prossimo punto: CI, revisione, merge autorizzato (deploy automatico su main), verifica homepage, navigazione mobile, link e metriche. Rollback con revert della PR e deploy del precedente contenuto.
+
+### Pubblicazione e correzione footer — 19/12/2026
+- PR #6 pubblicata su main (dcb7c788): CI e deploy cPanel 50526081211 verdi, backup preventivo riuscito. Homepage nuova verificata nel browser.
+- Branch `fix/corporate-footer-cascade`: correzione locale della precedenza CSS del footer (il componente TPS applica selettori scoped dopo gli stili locali). Prossimo passo: CI, merge, deploy e controllo contrasto effettivo in produzione; poi collaudo mobile e metriche prestazionali.

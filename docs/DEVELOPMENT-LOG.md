@@ -61,3 +61,7 @@
 - Home istituzionale, palette bianca con accenti vivaci, sei fotografie illustrative WebP, pulsanti arrotondati, footer nero, contatti e WhatsApp.
 - Identità, missione, servizi, sviluppo software, web, automazione, Trasys Labs e tre approfondimenti editoriali. Le guide e gli URL esistenti restano invariati.
 - Solo personalizzazioni locali; nessuna modifica al TPS Core, ai plugin, ai workflow di deploy o a OAuth/SEO. Build e collaudo LIVE da verificare prima della pubblicazione.
+
+## 19/12/2026 — Pubblicazione Bright Corporate e correzione footer
+- PR #6 integrata (dcb7c788); CI e deploy cPanel 50526081211 completati con backup e verifiche HTTP positivi. Homepage LIVE contiene claim, servizi, Labs, magazine, WhatsApp; hero caricata, nessun overflow a 1440 px.
+- Il CSS scoped del tema TPS prevaleva sul colore del footer: override locale mirato di sfondo, testo e link, senza cambiare il tema master. Nuova CI/deploy e verifica visiva da completare.
