@@ -6,18 +6,21 @@ published: 2026-12-17
 draft: false
 ---
 
-Il nostro portfolio descrive applicazioni concrete delle competenze Trasys, dalle piattaforme commerciali alla comunicazione digitale.
+![Ambiente di lavoro digitale, immagine illustrativa](/corporate/software.webp) Il nostro portfolio descrive applicazioni concrete delle competenze Trasys, dalle piattaforme commerciali alla comunicazione digitale.
 
 ## E-commerce e siti vetrina
+
 - **[Edomea](https://edomea.com)**: e-commerce. Edomea è un marchio registrato di Trasys S.r.l.
 - **[IperNatura](https://ipernatura.com)**: e-commerce. IperNatura è un marchio registrato di Trasys S.r.l.
 - **[Fotovoltaico Pro](https://fotovoltaicopro.it)**: sito vetrina, prima implementazione della nostra piattaforma web.
 - **[uPakk](https://upakk.com)**: e-commerce multilingua di prodotti tipici calabresi, sviluppato sulla piattaforma TPS.
 
 ## Digital signage
+
 Per **Edomea Store** abbiamo realizzato un sistema ledwall outdoor con configurazione Novastar TB40 e contenuti grafici realizzati con l'assistenza dell'AI.
 
 ## Piattaforme
+
 Sviluppo di una **piattaforma per quality audit e mystery shopping**.
 
 

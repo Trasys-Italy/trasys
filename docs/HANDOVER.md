@@ -37,3 +37,6 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ### Pubblicazione e correzione footer — 19/12/2026
 - PR #6 pubblicata su main (dcb7c788): CI e deploy cPanel 50526081211 verdi, backup preventivo riuscito. Homepage nuova verificata nel browser.
 - Branch `fix/corporate-footer-cascade`: correzione locale della precedenza CSS del footer (il componente TPS applica selettori scoped dopo gli stili locali). Prossimo passo: CI, merge, deploy e controllo contrasto effettivo in produzione; poi collaudo mobile e metriche prestazionali.
+
+### Estensione Bright Corporate alle pagine del menu — 19/12/2026
+- Branch `feature/corporate-inner-pages`: modifica CSS locale su attributi contenuto TPS e griglia Magazine; Markdown editabile, fotografie illustrative già presenti, nessun cambio al tema master. PR #7 precedente pubblicata, footer nero verificato. Prossimo passo: CI, merge, deploy, verifica delle sei pagine e controllo mobile.

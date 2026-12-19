@@ -19,3 +19,105 @@ body .tps-page h1 { max-width: 24ch; letter-spacing: -.035em; }
 body .tps-page-body { max-width: 78ch; }
 body .tps-page-body h2 { margin-top: 2rem; }
 @media (prefers-reduced-motion: reduce) { body .up-btn { transition: none; } }
+
+/* Bright Corporate interno: contenuti Markdown TPS, senza override dei componenti o delle route.
+ * Le immagini editoriali già ottimizzate sono illustrative. Le altre pagine e il backend non sono coinvolti. */
+body main:has(> article[data-tps-content]:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"])),
+body main:has(> section > ul.posts) {
+  background: radial-gradient(ellipse at 87% 2%, #00d9ed23, transparent 370px), radial-gradient(ellipse at 10% 12%, #7847f214, transparent 500px), #fff;
+}
+body main > article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) {
+  padding-block: clamp(32px,5vw,64px);
+}
+body main > article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) > h1,
+body main > section:has(> ul.posts) > h1 {
+  font-size: clamp(2.35rem,4.7vw,4rem); line-height:1.07; letter-spacing:-.043em; margin:0 0 24px; color:var(--ink);
+}
+body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) > .tps-page-body {
+  max-width:none; width:100%; color:var(--ink);
+}
+body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) > .tps-page-body > p:first-child:has(> img) {
+  display:flow-root; padding:clamp(20px,4vw,48px); border:1px solid #dfe5f5; border-radius:24px;
+  background:radial-gradient(ellipse at 100% 20%,#00d9ed1f,transparent 58%),linear-gradient(115deg,#eef2ff,#fff 50%);
+  color:var(--ink); font-size:clamp(1.1rem,1.8vw,1.35rem); line-height:1.65; margin:0 0 36px;
+}
+body article.tps-page .tps-page-body > p:first-child:has(> img) > img {
+  float:right; width:44%; max-width:440px; aspect-ratio:16/10; object-fit:cover; height:auto; border-radius:18px; margin:0 0 0 clamp(20px,3vw,40px); box-shadow:0 12px 30px #233c741c;
+}
+body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) .tps-page-body > h2 {
+  font-size:clamp(1.65rem,2.7vw,2.2rem); margin:40px 0 14px; letter-spacing:-.025em;
+}
+body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) .tps-page-body > p:not(:first-child) {
+  max-width:82ch; color:var(--ink-muted); line-height:1.75;
+}
+body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) .tps-page-body > ul {
+  padding:0; margin:18px 0 32px; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px;
+}
+body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) .tps-page-body > ul > li {
+  list-style:none; min-width:0; margin:0; padding:24px; border:1px solid var(--line); border-radius:18px; background:white;
+  box-shadow:0 5px 16px #203a6b0a; color:var(--ink-muted); overflow-wrap:anywhere; line-height:1.65;
+  border-top:4px solid #2355ef;
+}
+body article.tps-page .tps-page-body > ul > li:nth-child(3n+2) {border-top-color:#7847f2}
+body article.tps-page .tps-page-body > ul > li:nth-child(3n+3) {border-top-color:#008e91}
+body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) .tps-page-body > ul > li strong:first-child {
+  display:block; font-family:var(--font-heading); font-size:1.25rem; color:var(--ink); margin-bottom:8px;
+}
+body article.tps-page[data-tps-content="pages/servizi"] .tps-page-body > ul {
+  grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px;
+}
+body article.tps-page[data-tps-content="pages/servizi"] .tps-page-body > ul > li {
+  padding:0 20px 20px; overflow:hidden; border:1px solid var(--line); border-radius:18px;
+}
+body article.tps-page[data-tps-content="pages/servizi"] .tps-page-body > ul > li > p:first-child:has(img) {
+  margin:0 -20px 20px; 
+}
+body article.tps-page[data-tps-content="pages/servizi"] .tps-page-body > ul > li img {
+  display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; 
+}
+body article.tps-page[data-tps-content="pages/servizi"] .tps-page-body > ul > li h2 {font-size:1.45rem; line-height:1.2; margin:0 0 12px; color:var(--ink)}
+body article.tps-page[data-tps-content="pages/servizi"] .tps-page-body > ul > li a,
+body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul > li a {
+  display:inline-flex; min-height:44px; align-items:center; font-weight:650; color:#1844c4; 
+}
+body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul {grid-template-columns:repeat(3,minmax(0,1fr))}
+body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul > li a {
+  padding:10px 16px; border-radius:12px; background:#eef2ff; text-decoration:none; overflow-wrap:anywhere;
+}
+body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul > li a[href^="https://wa.me/"] {background:#176b48;color:#fff}
+body main > section:has(> ul.posts) {position:relative;padding-block:clamp(32px,5vw,64px)}
+body main > section:has(> ul.posts) > h1, body main > section:has(> ul.posts) > p.lead {max-width:60%}
+body main > section:has(> ul.posts) > p.lead {min-height:110px; color:var(--ink-muted); font-size:1.15rem; line-height:1.55; margin:0 0 30px}
+body main > section:has(> ul.posts)::before {
+  content:""; position:absolute; top:clamp(32px,5vw,64px); right:var(--gutter); width:32%; height:180px; border-radius:20px;
+  background:#e9efff url('/corporate/web.webp') center/cover no-repeat; 
+}
+body main > section > ul.posts {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0; margin:16px 0 0; list-style:none;
+}
+body main > section > ul.posts > li {
+  min-width:0; padding:22px; margin:0; border:1px solid var(--line); border-top:4px solid #2355ef; border-radius:18px;
+  overflow:hidden; box-shadow:0 5px 16px #203a6b0a; background:white;
+}
+body main > section > ul.posts > li:nth-child(3n+2){border-top-color:#7847f2}
+body main > section > ul.posts > li:nth-child(3n+3){border-top-color:#008e91}
+body main > section > ul.posts > li:has(a[href*="automazione-ai-processi"])::before,
+body main > section > ul.posts > li:has(a[href*="digitalizzare-processi"])::before,
+body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale"])::before {
+  content:""; display:block; margin:-22px -22px 18px; aspect-ratio:16/9; background:#eef2ff center/cover no-repeat;
+}
+body main > section > ul.posts > li:has(a[href*="automazione-ai-processi"])::before {background-image:url('/corporate/ai.webp')}
+body main > section > ul.posts > li:has(a[href*="digitalizzare-processi"])::before {background-image:url('/corporate/consulting.webp')}
+body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale"])::before {background-image:url('/corporate/web.webp')}
+body main > section > ul.posts > li > h2 {font-size:1.35rem; line-height:1.25; margin:0 0 12px; letter-spacing:-.02em}
+body main > section > ul.posts > li > p {line-height:1.6; color:var(--ink-muted)}
+body main > section > ul.posts > li > p.meta {font-size:.875rem; margin-top:12px}
+@media (max-width:1000px) {
+  body article.tps-page[data-tps-content="pages/servizi"] .tps-page-body > ul, body main > section > ul.posts {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px) {
+  body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) .tps-page-body > ul, body main > section > ul.posts {grid-template-columns:1fr}
+  body article.tps-page .tps-page-body > p:first-child:has(> img) > img {float:none; display:block; width:100%; max-width:none; height:auto; margin:0 0 20px}
+  body main > section:has(> ul.posts)::before {position:static; display:block; width:100%; height:auto; aspect-ratio:16/7; margin:0 0 24px}
+  body main > section:has(> ul.posts) > h1, body main > section:has(> ul.posts) > p.lead {max-width:none; min-height:0}
+}

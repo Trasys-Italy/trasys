@@ -65,3 +65,7 @@
 ## 19/12/2026 — Pubblicazione Bright Corporate e correzione footer
 - PR #6 integrata (dcb7c788); CI e deploy cPanel 50526081211 completati con backup e verifiche HTTP positivi. Homepage LIVE contiene claim, servizi, Labs, magazine, WhatsApp; hero caricata, nessun overflow a 1440 px.
 - Il CSS scoped del tema TPS prevaleva sul colore del footer: override locale mirato di sfondo, testo e link, senza cambiare il tema master. Nuova CI/deploy e verifica visiva da completare.
+
+## 19/12/2026 — Bright Corporate nelle pagine interne
+- Personalizzazione locale di Chi siamo, Servizi, Progetti, Labs, Magazine e Contatti: fotografie WebP già approvate, schede responsive, cronologia aziendale e griglia editoriale dinamica. Contenuto Markdown, URL, metadati e route TPS mantenuti; nessuna modifica a Core, plugin, workflow o ricerca.
+- Da validare CI e deploy, caricamento immagini e rendering delle sei pagine in produzione.
