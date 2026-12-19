@@ -1,7 +1,7 @@
 # HANDOVER — sito Trasys
 
 ## Stato (17/12/2026)
-- `edomea/trasys` (privato), ramo `main`. Ogni push su `main` pubblica su **www.trasys.it** (workflow `deploy.yml`, ZIP + API cPanel, cartella `~/trasys.it`). Niente staging (decisione del titolare).
+- `Trasys-Italy/trasys` (pubblico, trasferito da `edomea/trasys` il 19/12/2026), ramo `main`. Ogni push su `main` pubblica su **www.trasys.it** (workflow `deploy.yml`, ZIP + API cPanel, cartella `~/trasys.it`). Niente staging (decisione del titolare).
 - Tema `@edomea/tps-theme` 0.6.1 da `vendor/tps/` (release del master `edomea/upakk`).
 - Marchio, palette e caratteri Trasys applicati (`brand/`, `src/styles/`). Sito solo in italiano.
 - Pagine: Home, Chi siamo, Servizi, Progetti, Contatti, Guide, Privacy. Regole delle guide: `docs/guide-editoriali.md`.
@@ -44,3 +44,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 - PR #8 pubblicata e collaudata desktop; branch `fix/inner-page-layout-width` completa larghezze e padding Magazine ereditati dal tema. Dopo deploy controllare griglia e viewport mobile; PageSpeed rimane da misurare.
 
 - PR #9 pubblicata: padding Magazine 22px verificato; limite max-width del componente scoped prevaleva ancora. Branch `fix/magazine-maxwidth`: override esplicito, da verificare dopo deploy.
+
+## 20/12/2026 — Redirect host canonico (candidato)
+- Branch `fix/redirect-host-canonico`: redirect 301 `trasys.it` → `www.trasys.it` nel `.htaccess` del sito, mantenuto dal deploy tramite `backend/tools/canonical-host.php` perché il `.htaccess` di root non viene sovrascritto dalla sincronizzazione cPanel.
+- Prossimo punto: revisione e merge autorizzato (deploy automatico su main), poi verifica LIVE di 301 senza www, login pannello con www e homepage.

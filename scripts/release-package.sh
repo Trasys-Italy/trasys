@@ -36,6 +36,7 @@ deployment:
     - /usr/bin/rsync -a --delete --exclude=.well-known --exclude=/.htaccess --exclude=error_log --exclude=/backend/plugins/ --exclude=/media/ --exclude=/cgi-bin/ --exclude=/activation-key.txt public/ \$DEPLOYPATH
     - /bin/mkdir -p \$DEPLOYPATH/backend/plugins
     - /usr/bin/rsync -a public/backend/plugins/.htaccess \$DEPLOYPATH/backend/plugins/.htaccess
+    - $PHP \$DEPLOYPATH/backend/tools/canonical-host.php \$DEPLOYPATH
     - $PHP \$DEPLOYPATH/backend/tools/content-run.php search >> \$HOME/${PRIVATE_ENV}/search.log 2>&1 || true
 YML
 for d in release/public/backend/plugins/*/; do id=$(basename "$d"); printf '    - /usr/bin/rsync -a --delete public/backend/plugins/%s/ $DEPLOYPATH/backend/plugins/%s/\n' "$id" "$id" >> release/.cpanel.yml; done
