@@ -6,36 +6,50 @@ published: 2026-12-19
 draft: false
 ---
 
-Trasys è il partner tecnologico per aziende e professionisti che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro.
+![Postazione di lavoro per la progettazione di soluzioni digitali](/corporate/web.webp) Trasys è il partner tecnologico per aziende e professionisti che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro.
 
-## Web & e-commerce
+- ![](/corporate/web.webp)
 
-Siti istituzionali, portali aziendali e negozi online. Progettiamo interfacce accessibili e responsive, contenuti strutturati, SEO tecnica e strumenti di gestione. L'esperienza nei marketplace Amazon ed eBay completa le competenze nel commercio digitale.
+  ## Web & e-commerce
 
-[Scopri web ed e-commerce](/siti-web-e-commerce/).
+  Siti istituzionali, portali aziendali e negozi online. Progettiamo interfacce accessibili e responsive, contenuti strutturati, SEO tecnica e strumenti di gestione. L'esperienza nei marketplace Amazon ed eBay completa le competenze nel commercio digitale.
 
-## Software & app
+  [Scopri web ed e-commerce](/siti-web-e-commerce/).
 
-Gestionali, CRM, configuratori commerciali, applicazioni web, desktop e Android. Lo sviluppo parte dalle esigenze del cliente; integrazioni, ruoli e dati vengono progettati in funzione del processo.
+- ![](/corporate/software.webp)
 
-[Scopri lo sviluppo software](/sviluppo-software/).
+  ## Software & app
 
-## AI & automazione
+  Gestionali, CRM, configuratori commerciali, applicazioni web, desktop e Android. Lo sviluppo parte dalle esigenze del cliente; integrazioni, ruoli e dati vengono progettati in funzione del processo.
 
-Strumenti per automatizzare attività ripetitive, elaborare informazioni e collegare sistemi, con controllo umano e verifiche.
+  [Scopri lo sviluppo software](/sviluppo-software/).
 
-[Scopri AI e automazione](/ai-automazione/).
+- ![](/corporate/ai.webp)
 
-## Cloud, IoT & telecomunicazioni
+  ## AI & automazione
 
-Connettività, telefonia IP e VoIP, dispositivi connessi e integrazioni. Definiamo insieme i requisiti dell'infrastruttura, della protezione dei dati e della continuità operativa.
+  Strumenti per automatizzare attività ripetitive, elaborare informazioni e collegare sistemi, con controllo umano e verifiche.
 
-## Digital signage
+  [Scopri AI e automazione](/ai-automazione/).
 
-LED wall e schermi digitali per punti vendita e spazi aziendali: configurazione degli impianti, gestione dei contenuti e comunicazione visiva.
+- ![](/corporate/cloud.webp)
 
-## Consulenza & assistenza IT
+  ## Cloud, IoT & telecomunicazioni
 
-Analisi dei bisogni tecnologici, supporto informatico, reti e posta elettronica. Progettiamo il percorso in base alle priorità e alle risorse dell'impresa.
+  Connettività, telefonia IP e VoIP, dispositivi connessi e integrazioni. Definiamo insieme i requisiti dell'infrastruttura, della protezione dei dati e della continuità operativa.
+
+- ![](/corporate/signage.webp)
+
+  ## Digital signage
+
+  LED wall e schermi digitali per punti vendita e spazi aziendali: configurazione degli impianti, gestione dei contenuti e comunicazione visiva.
+
+- ![](/corporate/consulting.webp)
+
+  ## Consulenza & assistenza IT
+
+  Analisi dei bisogni tecnologici, supporto informatico, reti e posta elettronica. Progettiamo il percorso in base alle priorità e alle risorse dell'impresa.
+
+## Costruiamo insieme la soluzione più adatta
 
 [Parliamo del tuo progetto](/contatti/).
