@@ -85,3 +85,7 @@
 - La lista dei link nel footer (10 link più il pulsante cookie) era in un'unica colonna lunga: regola locale in `src/styles/theme.css` che la dispone in due colonne, senza modificare tema master, link, indirizzi o contenuti.
 - Indice delle pagine preservato: build di produzione prima e dopo la modifica, sitemap identica (17 URL, 20 pagine generate).
 - Da verificare dopo merge e deploy: footer a due colonne su desktop e mobile, nessun overflow, link e pulsante cookie funzionanti.
+
+## 20/12/2026 — Revisione grafica e contenuti (documento)
+- Analisi pagina per pagina delle 17 URL in sitemap: `docs/revisione-grafica-contenuti-2026-12-20.md` con regole per non perdere l'indice, fotografia attuale (parole, immagini, link interni) e piano P1/P2/P3 in PR separate con confronto sitemap a ogni passo.
+- Nessuna modifica a pagine, URL o contenuti in questo intervento: solo documento di revisione.
