@@ -6,6 +6,8 @@ published: 2026-12-17
 draft: false
 ---
 
+Il nostro portfolio descrive applicazioni concrete delle competenze Trasys, dalle piattaforme commerciali alla comunicazione digitale.
+
 ## E-commerce e siti vetrina
 - **[Edomea](https://edomea.com)**: e-commerce. Edomea è un marchio registrato di Trasys S.r.l.
 - **[IperNatura](https://ipernatura.com)**: e-commerce. IperNatura è un marchio registrato di Trasys S.r.l.
@@ -17,6 +19,11 @@ Per **Edomea Store** abbiamo realizzato un sistema ledwall outdoor con configura
 
 ## Piattaforme
 Sviluppo di una **piattaforma per quality audit e mystery shopping**.
+
+
+## Ricerca e sviluppo
+
+I progetti TAAH e WeRadyus sono presentati nel [laboratorio Trasys Labs](/trasys-labs/), con lo stato di sviluppo distinto dalle soluzioni già realizzate.
 
 ## Marketplace
 Gestione delle vendite online su **Amazon** ed **eBay**.

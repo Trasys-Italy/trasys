@@ -15,8 +15,18 @@ draft: false
 - **Dal 2020, servizi B2B.** Iscrizione come agenzia di telecomunicazioni e attività di agente plurimandatario.
 - **Oggi, la nuova Trasys.** Sviluppiamo software personalizzati, siti ed e-commerce con l'assistenza dell'intelligenza artificiale, su una piattaforma proprietaria.
 
+## La nostra missione
+
+Essere il partner tecnologico delle piccole e medie imprese: ascoltare le loro esigenze, progettare strumenti digitali utili e accompagnarle nell'evoluzione dei processi, senza imporre soluzioni standard.
+
+## La nostra visione
+
+Vogliamo rendere la tecnologia più accessibile alle aziende, anche quando non dispongono di un reparto informatico interno. La qualità del software, la sicurezza, la semplicità d'uso e la sostenibilità delle scelte guidano il nostro lavoro.
+
 ## Come lavoriamo
 
-Uniamo l'esperienza sul campo con strumenti di sviluppo assistiti dall'AI. Questo ci permette di realizzare soluzioni su misura in tempi brevi, con costi sostenibili anche per piccole e medie imprese, senza rinunciare a sicurezza, prestazioni e SEO.
+Uniamo l'esperienza sul campo con strumenti di sviluppo assistiti dall'AI. Progettiamo soluzioni proporzionate agli obiettivi e alle risorse dell'impresa. Verifichiamo il funzionamento, l'accessibilità e le prestazioni, con un processo di sviluppo assistito dall'AI e supervisione umana.
 
-**Advanced Digital Services · AI Assisted.** E il meglio deve ancora venire.
+**Trasys – Advanced Digital Services.** Soluzioni personalizzate per il tuo futuro digitale.
+
+Scopri le nostre [soluzioni](/servizi/) e il nostro laboratorio di ricerca e sviluppo [Trasys Labs](/trasys-labs/).

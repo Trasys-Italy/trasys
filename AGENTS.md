@@ -13,7 +13,7 @@
 - Pagine particolari: `src/views/` usando layout e componenti del tema.
 
 ## 2. Contenuti e tono (decisioni del titolare)
-- Nome: **Trasys** ("la nuova Trasys"), nessun nickname. Azienda italiana fondata nel 2011, oltre 15 anni di esperienza. Claim: *the best is yet to come*. Motto del marchio: *Advanced Digital Services · AI Assisted* (senza "dal 2011").
+- Nome: **Trasys** ("la nuova Trasys"), nessun nickname. Azienda italiana fondata nel 2011, oltre 15 anni di esperienza. Claim istituzionale: **Soluzioni personalizzate per il tuo futuro digitale.** Posizionamento: **Il partner tecnologico per le PMI.** Trasys.it è il sito istituzionale di Trasys S.r.l.; layout Bright Corporate (bianco, immagini colorate, sfumature luminose, pulsanti arrotondati, footer nero). Motto del marchio: *Advanced Digital Services · AI Assisted* (senza "dal 2011").
 - Titolare del sito: **Trasys S.r.l.**, Via San Sisto 34, 24126 Bergamo.
 - Non citare l'automotive. Follow My Audit solo come "sviluppo di una piattaforma per quality audit e mystery shopping".
 - I lavori di digital signage arriveranno più avanti su una pagina dedicata.

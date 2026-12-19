@@ -28,3 +28,8 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 - Informativa privacy aggiornata con la sezione Search Console approvata; inserire homepage e privacy URL nel branding OAuth, quindi passare a Produzione dopo autorizzazione. Non esporre credenziali e non modificare gli altri siti.
 
 - Monitor giornaliero privato `TPS SEO - Monitor audit` alle 05:25 UTC; controllare esito e log sanificati. Il destinatario AT resta invariato; il monitor non invia email e non introduce endpoint pubblici. Verificare primo cron audit delle 01 italiane e prossimo workflow pianificato; candidato locale 0.5.7 da riallineare al master uPakk.
+
+## 19/12/2026 — Restyling istituzionale
+- Branch candidato `feature/corporate-bright-2026`: Home, token e stile locale, testi, pagine servizi e Labs, magazine, fotografie ottimizzate. Il Core e le integrazioni non cambiano.
+- Claim e posizionamento aggiornati in AGENTS.md. Google Play sito verificato; account aziendale, nessuna app dichiarata pubblicata. TAAH e WeRadyus indicati come in sviluppo.
+- Prossimo punto: CI, revisione, merge autorizzato (deploy automatico su main), verifica homepage, navigazione mobile, link e metriche. Rollback con revert della PR e deploy del precedente contenuto.

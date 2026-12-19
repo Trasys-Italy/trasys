@@ -12,6 +12,10 @@ P. IVA IT07255860962
 
 Email: [info@trasys.it](mailto:info@trasys.it)
 
+Cellulare: [+39 351 000 9000](tel:+393510009000)
+
+WhatsApp: [Scrivici al numero aziendale](https://wa.me/393510009000)
+
 Raccontaci il tuo progetto: ti rispondiamo con una proposta chiara su tempi e costi.
 
 Per i piccoli problemi informatici di tutti i giorni consulta le nostre [guide](/guide/).

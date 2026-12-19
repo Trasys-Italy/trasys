@@ -1,27 +1,23 @@
-/*
- * Palette Trasys (dal logo: rosso #DD553B, nero, bianco). I nomi sono quelli del tema TPS, i valori sono di Trasys:
- * peperoncino = rosso Trasys per azioni (scurito per il contrasto AA del testo bianco), kraft = rosso del marchio per
- * decorazioni (linee, sottolineature, mai testo piccolo), olive = conferme, mare = informazioni e focus.
- */
+/* Bright Corporate: token TPS invariati, palette istituzionale Trasys. */
 :root, [data-theme="light"] {
   /* Sei colori di marca */
   --paper: #ffffff;
-  --ink: #141414;
-  --peperoncino: #c2452d;   /* pulsanti e link: bianco sopra 5.0:1 */
-  --kraft: #dd553b;         /* rosso del logo, solo decorativo */
+  --ink: #142038;
+  --peperoncino: #2355ef;   /* pulsanti e link: bianco sopra 5.0:1 */
+  --kraft: #7847f2;         /* rosso del logo, solo decorativo */
   --olive: #2e7d4f;
-  --mare: #2b5f8a;
+  --mare: #145a9e;
 
   /* Token semantici complementari */
   --surface: #ffffff;
-  --surface-sunken: #f3f3f1;
-  --line: #e4e4e1;
+  --surface-sunken: #f5f7fa;
+  --line: #dce2ed;
   --line-strong: #8a8a86;
-  --ink-muted: #5c5c5c;
+  --ink-muted: #536076;
   --on-peperoncino: #ffffff;
-  --peperoncino-ink: #b83f27; /* testo rosso su bianco: 5.6:1 */
-  --peperoncino-soft: #fbe6e1;
-  --kraft-soft: #f6f3f2;
+  --peperoncino-ink: #1844c4; /* testo rosso su bianco: 5.6:1 */
+  --peperoncino-soft: #eef2ff;
+  --kraft-soft: #f5f7fb;
   --olive-soft: #e2f0e7;
   --mare-soft: #e1ebf4;
   --ambra: #8a5a00;
@@ -73,7 +69,7 @@
 
   /* Raggi */
   --radius-sm: 6px;
-  --radius-md: 10px;
+  --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 999px;
 

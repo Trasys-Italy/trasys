@@ -1,27 +1,41 @@
 ---
-title: "Servizi – software, siti, e-commerce e digital signage"
-description: "Software su misura sviluppati con l'AI, siti ed e-commerce, marketplace, digital signage, telefonia VoIP e assistenza informatica."
-h1: "Servizi"
-published: 2026-12-17
+title: "Soluzioni digitali per le PMI"
+description: "Software, app, siti web, e-commerce, automazione, telecomunicazioni, digital signage e assistenza IT per le PMI."
+h1: "Soluzioni per la tua impresa"
+published: 2026-12-19
 draft: false
 ---
 
-## Software personalizzati sviluppati con AI
-Applicazioni web, gestionali, automazioni e integrazioni progettate attorno ai processi della tua azienda. Lo sviluppo assistito dall'intelligenza artificiale riduce tempi e costi; il controllo di qualità resta umano.
+Trasys è il partner tecnologico per aziende e professionisti che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro.
 
-## Siti web ed e-commerce
-Siti vetrina e negozi online veloci, multilingua e pronti per i motori di ricerca, sulla nostra piattaforma proprietaria con editor dei contenuti, accessi protetti, backup e monitoraggio SEO.
+## Web & e-commerce
 
-## Vendita sui marketplace
-Esperienza diretta nella vendita online su Amazon ed eBay: apertura e gestione del negozio, schede prodotto, prezzi e logistica.
+Siti istituzionali, portali aziendali e negozi online. Progettiamo interfacce accessibili e responsive, contenuti strutturati, SEO tecnica e strumenti di gestione. L'esperienza nei marketplace Amazon ed eBay completa le competenze nel commercio digitale.
+
+[Scopri web ed e-commerce](/siti-web-e-commerce/).
+
+## Software & app
+
+Gestionali, CRM, configuratori commerciali, applicazioni web, desktop e Android. Lo sviluppo parte dalle esigenze del cliente; integrazioni, ruoli e dati vengono progettati in funzione del processo.
+
+[Scopri lo sviluppo software](/sviluppo-software/).
+
+## AI & automazione
+
+Strumenti per automatizzare attività ripetitive, elaborare informazioni e collegare sistemi, con controllo umano e verifiche.
+
+[Scopri AI e automazione](/ai-automazione/).
+
+## Cloud, IoT & telecomunicazioni
+
+Connettività, telefonia IP e VoIP, dispositivi connessi e integrazioni. Definiamo insieme i requisiti dell'infrastruttura, della protezione dei dati e della continuità operativa.
 
 ## Digital signage
-Ledwall e schermi informativi per punti vendita e spazi esterni: configurazione dell'impianto, gestione dei contenuti e grafica realizzata con l'assistenza dell'AI.
 
-## Telefonia IP e VoIP
-Centralini IP e telefoni per uffici e negozi, con esperienza su tecnologia snom dal 2012.
+LED wall e schermi digitali per punti vendita e spazi aziendali: configurazione degli impianti, gestione dei contenuti e comunicazione visiva.
 
-## Assistenza e consulenza informatica
-Supporto per i problemi di tutti i giorni su PC, smartphone, reti e posta elettronica. Molte soluzioni le trovi già nelle nostre [guide](/guide/).
+## Consulenza & assistenza IT
 
-Vuoi parlarne? [Contattaci](/contatti/).
+Analisi dei bisogni tecnologici, supporto informatico, reti e posta elettronica. Progettiamo il percorso in base alle priorità e alle risorse dell'impresa.
+
+[Parliamo del tuo progetto](/contatti/).

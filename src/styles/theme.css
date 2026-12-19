@@ -3,3 +3,18 @@
 @import '@fontsource-variable/ubuntu-sans/index.css';
 @import '@fontsource-variable/inter/wght.css';
 @import './tokens.css';
+
+/* Personalizzazione locale: nessun cambiamento del layout TPS condiviso. */
+body .up-footer { background: #0c0d10; color: #f5f6f8; border-color: #24252b; }
+body .up-footer a, body .up-footer .upk-info-footer { color: #f5f6f8; }
+body .up-footer .up-dev { color: #c4c7cf; }
+body .up-footer img { content: url('/brand/logo-negativo.svg'); }
+body .up-nav-wa { background: #176b48; color: #fff; border-color: #176b48; }
+body .up-nav-wa:hover { background: #12583b; }
+body .up-btn { min-height: 44px; border-radius: 12px; transition: background-color .18s ease, box-shadow .18s ease; }
+body .up-btn:focus-visible, body a:focus-visible, body button:focus-visible { outline: 3px solid #2355ef; outline-offset: 3px; }
+body .up-footer a:focus-visible, body .up-footer button:focus-visible { outline-color: #7dd3fc; }
+body .tps-page h1 { max-width: 24ch; letter-spacing: -.035em; }
+body .tps-page-body { max-width: 78ch; }
+body .tps-page-body h2 { margin-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { body .up-btn { transition: none; } }
