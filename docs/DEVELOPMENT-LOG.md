@@ -85,3 +85,9 @@
 - La lista dei link nel footer (10 link più il pulsante cookie) era in un'unica colonna lunga: regola locale in `src/styles/theme.css` che la dispone in due colonne, senza modificare tema master, link, indirizzi o contenuti.
 - Indice delle pagine preservato: build di produzione prima e dopo la modifica, sitemap identica (17 URL, 20 pagine generate).
 - Da verificare dopo merge e deploy: footer a due colonne su desktop e mobile, nessun overflow, link e pulsante cookie funzionanti.
+
+## 20/12/2026 — P1 coerenza grafica (candidato)
+- Pagine dettaglio servizio (`siti-web-e-commerce`, `sviluppo-software`, `ai-automazione`): immagine di apertura e stesso trattamento Bright Corporate delle altre pagine interne (hero, titoli, schede elenco), solo CSS locale in `src/styles/theme.css`.
+- Copertine indice guide anche per le tre guide B2B; testi alternativi sulle immagini card di `/servizi/`.
+- Foto duplicate ridotte: hero Servizi su `cloud.webp` (diversa dalla prima card), nuova `public/corporate/contatti.webp` per `/contatti/` al posto della foto consulting riusata.
+- Indice preservato: build prima/dopo, sitemap identica (17 URL, 20 pagine). Da verificare dopo merge e deploy: tre pagine dettaglio, indice guide, Servizi e Contatti desktop/mobile.

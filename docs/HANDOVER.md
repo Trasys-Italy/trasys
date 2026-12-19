@@ -52,3 +52,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ## 20/12/2026 — Footer due colonne (candidato)
 - Branch `fix/footer-due-colonne`: sola regola CSS locale in `src/styles/theme.css`; sitemap invariata (17 URL) verificata con build prima/dopo.
 - Prossimo punto: revisione e merge autorizzato (deploy automatico su main), poi verifica LIVE del footer desktop/mobile. Segue il miglioramento di grafica e contenuti del sito mantenendo invariati URL e indice delle pagine.
+
+## 20/12/2026 — P1 coerenza grafica (candidato)
+- Branch `feature/coerenza-grafica-p1` da `docs/revisione-grafica-contenuti-2026-12-20.md` (PR #14): stile pagine dettaglio servizio, copertine guide B2B, alt card Servizi, foto Contatti nuova e hero Servizi distinta.
+- Prossimo punto: revisione e merge autorizzato, verifica LIVE; poi P2 contenuti sulle stesse URL.

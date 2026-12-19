@@ -6,9 +6,9 @@ published: 2026-12-19
 draft: false
 ---
 
-![Postazione di lavoro per la progettazione di soluzioni digitali](/corporate/web.webp) Trasys è il partner tecnologico per aziende e professionisti che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro.
+![Infrastrutture digitali e servizi cloud per le imprese](/corporate/cloud.webp) Trasys è il partner tecnologico per aziende e professionisti che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro.
 
-- ![](/corporate/web.webp)
+- ![Siti web ed e-commerce aziendali](/corporate/web.webp)
 
   ## Web & e-commerce
 
@@ -16,7 +16,7 @@ draft: false
 
   [Scopri web ed e-commerce](/siti-web-e-commerce/).
 
-- ![](/corporate/software.webp)
+- ![Software e applicazioni personalizzate](/corporate/software.webp)
 
   ## Software & app
 
@@ -24,7 +24,7 @@ draft: false
 
   [Scopri lo sviluppo software](/sviluppo-software/).
 
-- ![](/corporate/ai.webp)
+- ![Intelligenza artificiale e automazione dei processi](/corporate/ai.webp)
 
   ## AI & automazione
 
@@ -32,19 +32,19 @@ draft: false
 
   [Scopri AI e automazione](/ai-automazione/).
 
-- ![](/corporate/cloud.webp)
+- ![Cloud, IoT e telecomunicazioni aziendali](/corporate/cloud.webp)
 
   ## Cloud, IoT & telecomunicazioni
 
   Connettività, telefonia IP e VoIP, dispositivi connessi e integrazioni. Definiamo insieme i requisiti dell'infrastruttura, della protezione dei dati e della continuità operativa.
 
-- ![](/corporate/signage.webp)
+- ![Digital signage e schermi per spazi aziendali](/corporate/signage.webp)
 
   ## Digital signage
 
   LED wall e schermi digitali per punti vendita e spazi aziendali: configurazione degli impianti, gestione dei contenuti e comunicazione visiva.
 
-- ![](/corporate/consulting.webp)
+- ![Consulenza e assistenza IT per le imprese](/corporate/consulting.webp)
 
   ## Consulenza & assistenza IT
 
