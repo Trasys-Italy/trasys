@@ -40,3 +40,5 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 
 ### Estensione Bright Corporate alle pagine del menu — 19/12/2026
 - Branch `feature/corporate-inner-pages`: modifica CSS locale su attributi contenuto TPS e griglia Magazine; Markdown editabile, fotografie illustrative già presenti, nessun cambio al tema master. PR #7 precedente pubblicata, footer nero verificato. Prossimo passo: CI, merge, deploy, verifica delle sei pagine e controllo mobile.
+
+- PR #8 pubblicata e collaudata desktop; branch `fix/inner-page-layout-width` completa larghezze e padding Magazine ereditati dal tema. Dopo deploy controllare griglia e viewport mobile; PageSpeed rimane da misurare.
