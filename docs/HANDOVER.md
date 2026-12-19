@@ -48,3 +48,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ## 20/12/2026 — Redirect host canonico (candidato)
 - Branch `fix/redirect-host-canonico`: redirect 301 `trasys.it` → `www.trasys.it` nel `.htaccess` del sito, mantenuto dal deploy tramite `backend/tools/canonical-host.php` perché il `.htaccess` di root non viene sovrascritto dalla sincronizzazione cPanel.
 - Prossimo punto: revisione e merge autorizzato (deploy automatico su main), poi verifica LIVE di 301 senza www, login pannello con www e homepage.
+
+## 20/12/2026 — Footer due colonne (candidato)
+- Branch `fix/footer-due-colonne`: sola regola CSS locale in `src/styles/theme.css`; sitemap invariata (17 URL) verificata con build prima/dopo.
+- Prossimo punto: revisione e merge autorizzato (deploy automatico su main), poi verifica LIVE del footer desktop/mobile. Segue il miglioramento di grafica e contenuti del sito mantenendo invariati URL e indice delle pagine.

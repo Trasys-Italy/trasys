@@ -80,3 +80,8 @@
 - Il deploy cPanel non sovrascrive il `.htaccess` di root: `scripts/release-package.sh` aggiunge al `.cpanel.yml` l'esecuzione di `canonical-host.php` dopo la sincronizzazione, così il blocco arriva davvero sul server a ogni pubblicazione.
 - Test `tests/canonical-host.php`: inserimento, idempotenza, sostituzione del blocco, regole esistenti intatte, host non validi rifiutati.
 - Da verificare dopo merge e deploy: `curl -I https://trasys.it/backend/` deve dare 301 verso `https://www.trasys.it/backend/`, il pannello con www deve aprire il login e la homepage senza www deve redirigere a www.
+
+## 20/12/2026 — Footer: link in due colonne (candidato)
+- La lista dei link nel footer (10 link più il pulsante cookie) era in un'unica colonna lunga: regola locale in `src/styles/theme.css` che la dispone in due colonne, senza modificare tema master, link, indirizzi o contenuti.
+- Indice delle pagine preservato: build di produzione prima e dopo la modifica, sitemap identica (17 URL, 20 pagine generate).
+- Da verificare dopo merge e deploy: footer a due colonne su desktop e mobile, nessun overflow, link e pulsante cookie funzionanti.

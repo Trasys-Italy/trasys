@@ -10,6 +10,13 @@ body .up-footer { background: #0c0d10 !important; color: #f5f6f8 !important; bor
 body .up-footer a, body .up-footer .upk-info-footer { color: #f5f6f8 !important; }
 body .up-footer .up-dev { color: #c4c7cf; }
 body .up-footer img { content: url('/brand/logo-negativo.svg'); }
+/* Link del footer in due colonne: stessa lista e stessi indirizzi, metà altezza. */
+body .up-footer nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+body .up-footer nav li { min-width: 0; }
+body .up-footer nav li a, body .up-footer nav .upk-info-footer { overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  body .up-footer nav ul { column-gap: 18px; }
+}
 body .up-nav-wa { background: #176b48; color: #fff; border-color: #176b48; }
 body .up-nav-wa:hover { background: #12583b; }
 body .up-btn { min-height: 44px; border-radius: 12px; transition: background-color .18s ease, box-shadow .18s ease; }
