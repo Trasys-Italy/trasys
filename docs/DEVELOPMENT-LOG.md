@@ -69,3 +69,5 @@
 ## 19/12/2026 — Bright Corporate nelle pagine interne
 - Personalizzazione locale di Chi siamo, Servizi, Progetti, Labs, Magazine e Contatti: fotografie WebP già approvate, schede responsive, cronologia aziendale e griglia editoriale dinamica. Contenuto Markdown, URL, metadati e route TPS mantenuti; nessuna modifica a Core, plugin, workflow o ricerca.
 - Da validare CI e deploy, caricamento immagini e rendering delle sei pagine in produzione.
+
+- PR #8 integrata (185922e), CI e deploy 50537591652 verdi. Tutte le sei pagine verificate a 1440px, immagini Markdown caricate, nessun overflow, footer nero. Contatti verificata a 375px. Fix locale post-deploy per larghezza hero e Magazine e padding delle card; verifica finale da eseguire.
