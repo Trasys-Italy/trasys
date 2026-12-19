@@ -73,3 +73,10 @@
 - PR #8 integrata (185922e), CI e deploy 50537591652 verdi. Tutte le sei pagine verificate a 1440px, immagini Markdown caricate, nessun overflow, footer nero. Contatti verificata a 375px. Fix locale post-deploy per larghezza hero e Magazine e padding delle card; verifica finale da eseguire.
 
 - PR #9 pubblicata: padding Magazine 22px verificato; limite max-width del componente scoped prevaleva ancora. Branch `fix/magazine-maxwidth`: override esplicito, da verificare dopo deploy.
+
+## 20/12/2026 — Redirect host canonico trasys.it → www.trasys.it (candidato)
+- Il pannello TPS gira solo su `www.trasys.it` (host di produzione in `backend/site.php`): `https://trasys.it/backend/` senza www rispondeva 403 per il controllo ambiente del Core, verificato dal vivo il 19/12/2026.
+- Personalizzazione locale, nessuna modifica al TPS Core: nuovo `backend/tools/canonical-host.php` (solo CLI) che inserisce in testa al `.htaccess` del sito, in modo idempotente e con copia `.tps-bak`, il redirect 301 da `trasys.it` a `www.trasys.it` con percorso conservato ed esclusione `/.well-known/`; blocco presente anche in `public/.htaccess` per la prima installazione.
+- Il deploy cPanel non sovrascrive il `.htaccess` di root: `scripts/release-package.sh` aggiunge al `.cpanel.yml` l'esecuzione di `canonical-host.php` dopo la sincronizzazione, così il blocco arriva davvero sul server a ogni pubblicazione.
+- Test `tests/canonical-host.php`: inserimento, idempotenza, sostituzione del blocco, regole esistenti intatte, host non validi rifiutati.
+- Da verificare dopo merge e deploy: `curl -I https://trasys.it/backend/` deve dare 301 verso `https://www.trasys.it/backend/`, il pannello con www deve aprire il login e la homepage senza www deve redirigere a www.
