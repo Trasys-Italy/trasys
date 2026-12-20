@@ -189,3 +189,12 @@ body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-co
 body main > section > ul.posts > li:has(a[href*="automazione-ai-processi-controllo-umano"])::before {background-image:url('/corporate/ai.webp')}
 body main > section > ul.posts > li:has(a[href*="digitalizzare-processi-pmi"])::before {background-image:url('/corporate/consulting.webp')}
 body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-come-progettarlo"])::before {background-image:url('/corporate/web.webp')}
+/* Copertine indice guide per le tre guide consumer (completamento P1). */
+body main > section > ul.posts > li:has(a[href*="memoria-piena-smartphone"])::before,
+body main > section > ul.posts > li:has(a[href*="pc-windows-lento"])::before,
+body main > section > ul.posts > li:has(a[href*="wifi-connesso-senza-internet"])::before {
+  content:""; display:block; margin:-22px -22px 18px; aspect-ratio:16/9; background:#eef2ff center/cover no-repeat;
+}
+body main > section > ul.posts > li:has(a[href*="memoria-piena-smartphone"])::before {background-image:url('/corporate/consulting.webp')}
+body main > section > ul.posts > li:has(a[href*="pc-windows-lento"])::before {background-image:url('/corporate/software.webp')}
+body main > section > ul.posts > li:has(a[href*="wifi-connesso-senza-internet"])::before {background-image:url('/corporate/cloud.webp')}
