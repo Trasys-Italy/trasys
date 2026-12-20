@@ -6,7 +6,7 @@ published: 2026-12-17
 draft: false
 ---
 
-![Colloquio professionale in un ufficio moderno](/corporate/consulting.webp) Raccontaci il tuo progetto: ascoltiamo le tue esigenze e ti rispondiamo con una proposta chiara su tempi e costi.
+![Conversazione con Trasys: scrivici o chiamaci](/corporate/contatti.svg) Raccontaci il tuo progetto: ascoltiamo le tue esigenze e ti rispondiamo con una proposta chiara su tempi e costi.
 
 ## Come contattarci
 

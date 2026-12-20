@@ -137,3 +137,55 @@ body main > section > ul.posts > li:nth-child(3n+2){border-top-color:#7847f2 !im
 body main > section > ul.posts > li:nth-child(3n+3){border-top-color:#008e91 !important}
 body main > section > ul.posts > li > h2 {font-size:1.35rem !important}
 body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) > .tps-page-body > p:first-child:has(> img) {max-width:none}
+
+/* P1 coerenza grafica (20/12/2026): stesso trattamento Bright Corporate per le
+ * pagine dettaglio servizio, copertine per le guide B2B. Solo stile locale. */
+body main:has(> article[data-tps-content]:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"])) {
+  background: radial-gradient(ellipse at 87% 2%, #00d9ed23, transparent 370px), radial-gradient(ellipse at 10% 12%, #7847f214, transparent 500px), #fff;
+}
+body main > article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) {
+  padding-block: clamp(32px,5vw,64px);
+}
+body main > article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) > h1 {
+  font-size: clamp(2.35rem,4.7vw,4rem); line-height:1.07; letter-spacing:-.043em; margin:0 0 24px; color:var(--ink);
+}
+body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) > .tps-page-body {
+  max-width:none; width:100%; color:var(--ink);
+}
+body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) > .tps-page-body > p:first-child:has(> img) {
+  display:flow-root; padding:clamp(20px,4vw,48px); border:1px solid #dfe5f5; border-radius:24px;
+  background:radial-gradient(ellipse at 100% 20%,#00d9ed1f,transparent 58%),linear-gradient(115deg,#eef2ff,#fff 50%);
+  color:var(--ink); font-size:clamp(1.1rem,1.8vw,1.35rem); line-height:1.65; margin:0 0 36px;
+}
+body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) > .tps-page-body > p:first-child:has(> img) > img {
+  float:right; width:44%; max-width:440px; aspect-ratio:16/10; object-fit:cover; height:auto; border-radius:18px; margin:0 0 0 clamp(20px,3vw,40px); box-shadow:0 12px 30px #233c741c;
+}
+body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) .tps-page-body > h2 {
+  font-size:clamp(1.65rem,2.7vw,2.2rem); margin:40px 0 14px; letter-spacing:-.025em;
+}
+body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) .tps-page-body > p:not(:first-child) {
+  max-width:82ch; color:var(--ink-muted); line-height:1.75;
+}
+body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) .tps-page-body > ul {
+  padding:0; margin:18px 0 32px; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px;
+}
+body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) .tps-page-body > ul > li {
+  list-style:none; min-width:0; margin:0; padding:24px; border:1px solid var(--line); border-radius:18px; background:white;
+  box-shadow:0 5px 16px #203a6b0a; color:var(--ink-muted); overflow-wrap:anywhere; line-height:1.65;
+  border-top:4px solid #2355ef;
+}
+body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) .tps-page-body > ul > li:nth-child(3n+2) {border-top-color:#7847f2}
+body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) .tps-page-body > ul > li:nth-child(3n+3) {border-top-color:#008e91}
+@media (max-width:680px) {
+  body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) .tps-page-body > ul {grid-template-columns:1fr}
+  body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) > .tps-page-body > p:first-child:has(> img) > img {float:none; display:block; width:100%; max-width:none; height:auto; margin:0 0 20px}
+}
+/* Copertine indice guide per le tre guide B2B (stesso meccanismo delle consumer). */
+body main > section > ul.posts > li:has(a[href*="automazione-ai-processi-controllo-umano"])::before,
+body main > section > ul.posts > li:has(a[href*="digitalizzare-processi-pmi"])::before,
+body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-come-progettarlo"])::before {
+  content:""; display:block; margin:-22px -22px 18px; aspect-ratio:16/9; background:#eef2ff center/cover no-repeat;
+}
+body main > section > ul.posts > li:has(a[href*="automazione-ai-processi-controllo-umano"])::before {background-image:url('/corporate/ai.webp')}
+body main > section > ul.posts > li:has(a[href*="digitalizzare-processi-pmi"])::before {background-image:url('/corporate/consulting.webp')}
+body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-come-progettarlo"])::before {background-image:url('/corporate/web.webp')}

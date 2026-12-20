@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-Il sito istituzionale racconta l'identità di un'impresa. Un negozio online, invece, deve accompagnare il cliente dalla scoperta all'acquisto. Entrambi richiedono contenuti utili, un'architettura chiara e una tecnologia affidabile.
+![Progettazione di un sito web aziendale su schermo](/corporate/web.webp) Il sito istituzionale racconta l'identità di un'impresa. Un negozio online, invece, deve accompagnare il cliente dalla scoperta all'acquisto. Entrambi richiedono contenuti utili, un'architettura chiara e una tecnologia affidabile.
 
 ## Progettazione e sviluppo
 
