@@ -11,3 +11,4 @@ deployment:
     - /usr/bin/rsync -a --delete public/backend/plugins/tps-image-optimizer/ $DEPLOYPATH/backend/plugins/tps-image-optimizer/
     - /usr/bin/rsync -a --delete public/backend/plugins/tps-security/ $DEPLOYPATH/backend/plugins/tps-security/
     - /usr/bin/rsync -a --delete public/backend/plugins/tps-seo-manager/ $DEPLOYPATH/backend/plugins/tps-seo-manager/
+    - /usr/bin/rsync -a --delete public/backend/plugins/tps-smm/ $DEPLOYPATH/backend/plugins/tps-smm/
