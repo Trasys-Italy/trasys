@@ -33,7 +33,14 @@ try {
     if ($headers === null && function_exists('apache_request_headers')) {
         $headers = apache_request_headers() ?: null;
     }
-    $auth = TpsAnalyticsApi::authorizationHeader($_SERVER, $headers);
+    $server = $_SERVER;
+    if (function_exists('apache_getenv')) {
+        foreach (['HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION'] as $name) {
+            $value = apache_getenv($name, true);
+            if (is_string($value) && trim($value) !== '' && empty($server[$name])) $server[$name] = $value;
+        }
+    }
+    $auth = TpsAnalyticsApi::authorizationHeader($server, $headers);
     // Prima il controllo chiave senza database: 503 se non configurata, 401 se errata.
     $gate = new TpsAnalyticsApi(null, $dir, $dir . '/plugin-data/tps-seo-manager');
     if (TpsAnalyticsApi::loadKeys($dir) === []) {

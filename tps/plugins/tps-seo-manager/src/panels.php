@@ -758,12 +758,22 @@ function tpsSeoTechnical(TpsSeoManager $m): string
             . 'Resta visibile per 10 minuti o finché non la chiudi; sul server resta solo l\'hash. Generarne una nuova ruota la chiave: la precedente resta valida come seconda chiave finché non revochi o ruoti di nuovo.</p>';
         $onceKey = tpsSeoAnalyticsKeyOnce();
         if ($onceKey !== null) {
+            // Campo a tutta larghezza con la chiave intera visibile (a capo, senza
+            // scorrimento orizzontale) e copia con fallback. Stili e script stanno
+            // negli asset del plugin (assets/seo.css, assets/seo-key.js): la CSP
+            // del pannello (style-src/script-src 'self') blocca inline, ed e' per
+            // questo che campo e pulsante copia non funzionavano (20/12/2026).
+            $keyJs = dirname(__DIR__) . '/assets/seo-key.js';
+            $keyJsV = is_file($keyJs) ? substr(hash_file('sha256', $keyJs), 0, 10) : '0';
             $apiBody .= '<div class="seo-key-once" role="alert"><p><strong>Chiave API da copiare ora</strong> — incollala nel flusso sicuro di Muse, poi chiudi questo avviso. '
                 . 'Se ricarichi la pagina resta visibile per 10 minuti dalla generazione.</p>'
-                . '<label>Chiave API <input type="text" readonly value="' . TpsSeoUi::e($onceKey) . '" '
-                . 'onclick="this.select()" style="width:100%;font-family:monospace"></label>'
-                . '<button type="button" onclick="var i=this.parentNode.querySelector(\'input\');i.select();'
-                . 'if(navigator.clipboard){navigator.clipboard.writeText(i.value);this.textContent=\'Copiata\';}">Copia la chiave</button>'
+                . '<label class="seo-key-label">Chiave API'
+                . '<textarea class="seo-key-value" readonly rows="3" spellcheck="false" autocomplete="off">'
+                . TpsSeoUi::e($onceKey) . '</textarea></label>'
+                . '<p class="seo-key-actions">'
+                . '<button type="button" class="seo-key-copy">Copia la chiave</button>'
+                . '<span class="seo-key-copy-status" role="status" aria-live="polite"></span></p>'
+                . '<script defer src="./?plugin_asset=tps-seo-manager/seo-key.js&amp;v=' . $keyJsV . '"></script>'
                 . tpsSeoTechForm('seo_analytics_key_dismiss', '', 'Ho copiato la chiave, chiudi', false)
                 . '</div>';
         }
