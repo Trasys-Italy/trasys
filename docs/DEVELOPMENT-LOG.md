@@ -94,3 +94,6 @@
 ## 20/12/2026 — Revisione grafica e contenuti (documento)
 - Analisi pagina per pagina delle 17 URL in sitemap: `docs/revisione-grafica-contenuti-2026-12-20.md` con regole per non perdere l'indice, fotografia attuale (parole, immagini, link interni) e piano P1/P2/P3 in PR separate con confronto sitemap a ogni passo.
 - Nessuna modifica a pagine, URL o contenuti in questo intervento: solo documento di revisione.
+
+## 20/12/2026 — Copertine guide consumer (completamento P1)
+- Verifica LIVE post PR #16: pagine dettaglio servizio, Contatti e Servizi corrette; indice guide con copertina solo sulle tre guide B2B. Aggiunte copertine anche alle tre guide consumer (memoria smartphone, PC lento, Wi-Fi) con lo stesso meccanismo CSS locale. Sitemap invariata da verificare in build.
