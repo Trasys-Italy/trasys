@@ -21,11 +21,12 @@ try {
  $dir = webCorePrivateDir($env);
  $pdo = webCorePdo(webCoreDatabaseConfig(require $dir.'/config.php', $env));
  if ($auditOnly) {
+  // Compatibilità con la riga cron cPanel dedicata: l'audit è il lavoro cron 'audit' del plugin
+  // allineato al core (dalle 01:00 Europe/Rome, stato anti-doppione nel plugin).
   $rt = new TwcRuntime($dir, dirname(__DIR__).'/plugins', $pdo, (string)webCoreSiteDefinition()['version']);
   $rt->boot();
-  $audit = $rt->resolve('seo.daily-audit');
-  if (!is_callable($audit)) throw new RuntimeException('servizio audit SEO non disponibile');
-  echo $rt->run('tps-seo-manager', $audit)."\nESITO: OK\n";
+  $res = $rt->runCron(time());
+  echo 'tps-seo-manager:audit: '.($res['tps-seo-manager:audit'] ?? 'non registrato')."\nESITO: OK\n";
   exit(0);
  }
  // Contenuti programmati (Core): un errore qui non ferma i lavori dei plugin.

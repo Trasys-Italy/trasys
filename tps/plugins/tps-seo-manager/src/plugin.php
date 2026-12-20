@@ -27,23 +27,15 @@ return static function (TwcPluginApi $tps): void {
     $tps->opAction('p_seo_kw_remove', ['seo.manage'], static fn(array $post, array $files, array $user): array => tpsSeoKwRemove($manager(), $post));
 
     // ------------------------------------------------------------ pannello tecnico
-    $tps->section('analytics', 'Analytics', 'seo.configure', static fn(): string => tpsSeoAnalytics($manager(), $_GET, 'p-tps-seo-manager-analytics'));
-    $tps->section('seo', 'SEO', 'seo.configure', static fn(): string => tpsSeoSeo($manager(), $_GET, ['can' => static fn(string $permission): bool => false], 'p-tps-seo-manager-seo'));
     $tps->section('seo-manager', 'SEO Manager', 'seo.configure', static fn(): string => tpsSeoTechnical($manager()));
+    // Le stesse dashboard dell'Amministratore operativo, in sola lettura (decisione del titolare del 17/12/2026: visibili a entrambi gli amministratori)
+    $techUser = static fn(): array => ['id' => 0, 'username' => '', 'role' => 'technical_admin', 'csrf' => '', 'can' => static fn(string $p): bool => false];
+    $tps->section('analytics', 'Analytics', 'seo.configure', static fn(): string => tpsSeoAnalytics($manager(), $_GET, 'p-tps-seo-manager-analytics'));
+    $tps->section('seo', 'SEO', 'seo.configure', static fn(): string => tpsSeoSeo($manager(), $_GET, $techUser(), 'p-tps-seo-manager-seo'));
     foreach (['seo_run' => false, 'seo_settings' => false, 'seo_gsc_key' => true, 'seo_gsc_remove' => true, 'seo_gsc_oauth_start' => true, 'seo_gsc_oauth_remove' => true, 'seo_secret' => true, 'seo_secret_remove' => true,
         'seo_analytics_key_generate' => true, 'seo_analytics_key_revoke' => true, 'seo_analytics_key_dismiss' => false] as $action => $reauth) {
         $tps->action($action, 'seo.configure', static fn(array $post): string => tpsSeoTechAction($manager(), $action, $post), reauth: $reauth);
     }
-
-    $tps->action('seo_audit_config', 'seo.configure', static function (array $post) use ($manager): string {
-        $audit = new TpsSeoAudit($manager());
-        try {
-            $enable = ($post['enable'] ?? '') === '1';
-            $audit->configure($enable, (string)($post['recipient'] ?? ''));
-            return $enable ? 'Audit giornaliero autorizzato.' : 'Audit giornaliero disattivato.';
-        } catch (Throwable $e) { return 'Non salvate: ' . $e->getMessage(); }
-    }, reauth: true);
-    $tps->service('seo.daily-audit', static fn() => static fn(): string => (new TpsSeoAudit($manager()))->send(new DateTimeImmutable('now'), static fn(string $to, string $subject, string $body) => $tps->mail($to, $subject, $body)));
 
     // ------------------------------------------------------------ lavori automatici
     $tps->cron('log', 'hourly', static fn() => $manager()->job('log'));
@@ -57,10 +49,25 @@ return static function (TwcPluginApi $tps): void {
         if ($errors) throw new RuntimeException(implode(' | ', $errors));
     });
 
+    // Audit giornaliero all'Amministratore tecnico (decisione del titolare del 17/12/2026): dalle 01:00 ora italiana,
+    // al primo passaggio del cron del Core, con i dati del giorno precedente. Registrato dopo "log": il cron lo esegue dopo la lettura.
+    $tps->cron('audit', 'hourly', static function () use ($manager, $tps): void {
+        $m = $manager();
+        $day = TpsSeoAudit::due($m);
+        if ($day !== null) TpsSeoAudit::run($m, $day, static fn(string $s, string $t) => $tps->mailAdmin($s, $t));
+    });
+    $tps->action('seo_audit_send', 'seo.configure', static function () use ($manager, $tps): string {
+        $m = $manager();
+        $day = (new DateTimeImmutable('now', new DateTimeZone(TpsSeoAudit::TZ)))->modify('-1 day')->format('Y-m-d');
+        @set_time_limit(90);
+        try { return 'Fatto. ' . TpsSeoAudit::run($m, $day, static fn(string $s, string $t) => $tps->mailAdmin($s, $t)) . '.'; }
+        catch (Throwable $e) { return 'Non riuscito: ' . mb_substr($e->getMessage(), 0, 300); }
+    }, reauth: false);
+
     // ------------------------------------------------------------ servizio per altri plugin
     $tps->service('seo.summary', static fn() => static function () use ($manager): array {
         $m = $manager(); $r = new TpsSeoReport($m->db);
         $p = TpsSeoReport::period($m->today(), 28);
-        return ['traffic' => $r->trafficTotals($p['from'], $p['to']), 'http' => $r->httpTotals($p['from'], $p['to']), 'search' => $r->hasGsc() ? $r->gscTotals($p['from'], $p['to']) : null];
+        return ['traffic' => $r->trafficTotals($p['from'], $p['to']), 'search' => $r->hasGsc() ? $r->gscTotals($p['from'], $p['to']) : null];
     });
 };
