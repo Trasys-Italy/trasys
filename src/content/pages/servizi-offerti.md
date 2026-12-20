@@ -6,7 +6,9 @@ published: 2026-12-20
 draft: false
 ---
 
-Tutti i servizi che Trasys offre ad aziende, liberi professionisti e attività di ristorazione, in un unico catalogo: per ciascuno trovi per chi è pensato, cosa include e cosa serve da te per partire. I prezzi sono su misura in base al progetto: il listino è in preparazione, nel frattempo richiedi un preventivo gratuito dal modulo contatti.
+Questa pagina è la nostra politica commerciale, in chiaro: servizi a listino con ambito definito — cosa è incluso, cosa serve da te per partire — e prezzi trasparenti che stiamo definendo e pubblicheremo qui. Nel frattempo ogni servizio si attiva con un preventivo gratuito: il prezzo si forma su ambito, contenuti, integrazioni e assistenza richiesta, e lo conosci per iscritto prima di iniziare, senza sorprese.
+
+Come si arriva al preventivo: ci scrivi dal modulo contatti indicando il servizio che ti interessa, analizziamo la richiesta e ti rispondiamo con una proposta scritta con ambito e prezzo. Se l'ambito cambia in corso d'opera, lo concordiamo prima di procedere.
 
 Come riusciamo a mantenere i costi accessibili senza abbassare la qualità? Usiamo l'intelligenza artificiale in modo estensivo nei processi di produzione — analisi, contenuti, sviluppo e controlli — con supervisione umana su ogni risultato. Automatizzare le attività ripetitive riduce tempi e costi di realizzazione e ci permette di offrire a piccole imprese, liberi professionisti e attività locali gli stessi strumenti e lo stesso livello di cura che di solito si possono permettere le grandi aziende: perché i piccoli meritano gli stessi servizi dei grandi.
 

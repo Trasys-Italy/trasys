@@ -71,7 +71,7 @@ function trsContactValidate(array $in): array
     }
     $servizi = ['google-maps', 'identita-digitale', 'siti-web-ecommerce', 'menu-digitali',
         'delivery-pagamenti', 'comunicazione-marketing', 'software-portali', 'ai-automazione',
-        'cloud-backup', 'assistenza-it', 'videosorveglianza', 'digital-signage'];
+        'cloud-backup', 'assistenza-it', 'videosorveglianza', 'digital-signage', 'soluzione-personalizzata'];
     if ($data['servizio'] !== '' && !in_array($data['servizio'], $servizi, true)) {
         $errors['servizio'] = 'Servizio non valido.';
         $data['servizio'] = '';
