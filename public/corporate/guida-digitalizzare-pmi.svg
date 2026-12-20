@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Digitalizzazione dei processi di una PMI">
+  <!-- Illustrazione originale Trasys (Bright Corporate), nessun contenuto fotografico. -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b7a75"/><stop offset="1" stop-color="#00a99e"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/><circle cx="700" cy="60" r="150" fill="#7dd3fc" opacity=".28"/><circle cx="80" cy="410" r="170" fill="#00a99e" opacity=".25"/><circle cx="640" cy="360" r="46" fill="none" stroke="#fff" stroke-width="10" opacity=".5"/><rect x="225" y="72" width="350" height="306" rx="36" fill="#ffffff" opacity=".14"/><circle cx="300" cy="300" r="34" fill="none" stroke="#fff" stroke-width="14"/><circle cx="400" cy="160" r="34" fill="none" stroke="#fff" stroke-width="14"/><circle cx="505" cy="300" r="34" fill="#fff"/><path d="M325 275 L380 190M425 190 L480 275M334 300h137" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+</svg>

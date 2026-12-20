@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Connessione Wi-Fi senza internet">
+  <!-- Illustrazione originale Trasys (Bright Corporate), nessun contenuto fotografico. -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2355ef"/><stop offset="1" stop-color="#7847f2"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/><circle cx="90" cy="70" r="140" fill="#00d9ed" opacity=".30"/><circle cx="720" cy="400" r="180" fill="#2355ef" opacity=".35"/><path d="M0 380 Q 200 320 400 380 T 800 380 V450 H0 Z" fill="#ffffff" opacity=".16"/><circle cx="400" cy="225" r="168" fill="#ffffff" opacity=".15"/><g transform="translate(400 225) scale(.88) translate(-400 -225)"><path d="M290 215a155 155 0 0 1 220 0M325 262a105 105 0 0 1 150 0M360 308a55 55 0 0 1 80 0" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><circle cx="400" cy="345" r="17" fill="#fff"/></g>
+</svg>
