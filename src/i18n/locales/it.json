@@ -95,7 +95,7 @@
   },
   "credits": {
     "title": "Crediti fotografici | Trasys",
-    "description": "Autori e licenze delle fotografie.",
+    "description": "Autori e licenze delle fotografie e delle illustrazioni usate sul sito Trasys.",
     "h1": "Crediti fotografici",
     "lead": "Autori e licenze delle foto di terzi usate sul sito.",
     "author": "Autore",
@@ -124,13 +124,13 @@
       {
         "h": "Dati che ci invii",
         "p": [
-          "Se ci scrivi via email usiamo i tuoi dati solo per risponderti e, se lo chiedi, per preparare un preventivo. La base giuridica è la tua richiesta (art. 6, par. 1, lett. b, GDPR). Conserviamo la corrispondenza per il tempo necessario a gestire la richiesta e per gli obblighi di legge."
+          "Se ci scrivi via email o tramite il modulo contatti del sito usiamo i tuoi dati solo per risponderti e, se lo chiedi, per preparare un preventivo. Se arrivi al sito da una campagna pubblicitaria, il modulo allega alla richiesta i dati di provenienza della campagna (parametri UTM e identificativi di campagna e inserzione, pagina di atterraggio): li trattiamo per gestire la richiesta e misurare l'efficacia delle campagne. La base giuridica è la tua richiesta (art. 6, par. 1, lett. b, GDPR). Conserviamo la corrispondenza per il tempo necessario a gestire la richiesta e per gli obblighi di legge."
         ]
       },
       {
         "h": "Cookie",
         "p": [
-          "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo. Non usiamo cookie pubblicitari, di profilazione o di analisi di terze parti."
+          "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo e, per la durata della sessione di navigazione, dei dati di provenienza di un'eventuale campagna pubblicitaria da allegare a una richiesta inviata tramite il modulo contatti. Non usiamo cookie pubblicitari, di profilazione o di analisi di terze parti."
         ]
       },
       {
@@ -154,7 +154,7 @@
       {
         "h": "Aggiornamenti",
         "p": [
-          "Ultimo aggiornamento: 18 dicembre 2026."
+          "Ultimo aggiornamento: 20 dicembre 2026."
         ]
       }
     ]
@@ -166,7 +166,7 @@
   },
   "home": {
     "title": "Trasys | Partner tecnologico per le PMI",
-    "description": "Trasys S.r.l. sviluppa software, app, siti web, e-commerce e soluzioni digitali personalizzate per le piccole e medie imprese, da Bergamo.",
+    "description": "Trasys S.r.l. sviluppa software, siti web, e-commerce, menù digitali e soluzioni su misura per PMI, liberi professionisti e ristorazione, da Bergamo.",
     "eyebrow": "Il partner tecnologico per le PMI",
     "h1": "Soluzioni personalizzate per il tuo futuro digitale.",
     "lead": "Affianchiamo aziende e professionisti nella trasformazione digitale. Progettiamo siti, software e applicazioni su misura, integrando tecnologia ed esperienza sul campo.",
@@ -225,5 +225,19 @@
     "ctaTitle": "Costruiamo il tuo prossimo passo.",
     "ctaText": "Raccontaci le tue esigenze: analizziamo insieme il progetto, gli obiettivi e le soluzioni possibili.",
     "ctaButton": "Contattaci"
+  },
+  "search": {
+    "label": "Cerca nel sito",
+    "placeholder": "Cerca…",
+    "submit": "Cerca",
+    "title": "Cerca nel sito | Trasys",
+    "h1": "Cerca nel sito",
+    "description": "Cerca tra servizi, progetti e guide del sito Trasys: software, siti web, e-commerce, automazione e assistenza IT.",
+    "empty": "Scrivi una o più parole: trovi le pagine che le contengono tutte.",
+    "none": "Nessun risultato per «{q}». Prova con meno parole o con parole diverse.",
+    "one": "1 risultato per «{q}»",
+    "many": "{n} risultati per «{q}»",
+    "error": "La ricerca non è disponibile in questo momento. Riprova fra poco.",
+    "short": "Scrivi almeno 2 lettere."
   }
 }

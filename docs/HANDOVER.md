@@ -76,3 +76,9 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ## 20/12/2026 — Homepage e Magazine senza foto duplicate (candidato)
 - Branch `fix/home-magazine-foto`: illustrazioni SVG originali distinte per card Consulenza, testata Magazine, copertine indice guide e card articolo home; alt descrittivi, ancore Servizi, descrizioni progetti corrette.
 - Prossimo punto: revisione e merge autorizzato dal titolare (deploy automatico su main), verifica LIVE home e `/guide/`; resta aperta la decisione digital signage e la P2 contenuti pagine servizio/Progetti.
+
+## 20/12/2026 — Revisione completa + modulo contatti (candidato, PR unica)
+- Copertine guide allineate home/Magazine, header mobile sistemato, WhatsApp professionale, icone nelle card testuali, immagini interne distinte, Progetti e pagine servizio riscritte/ampliate, guide Magazine informative con fonti.
+- Modulo contatti attivo in pagina: invio a info@trasys.it via SMTP Core, Reply-To mittente (D9 in `docs/divergenze-core-master.md`).
+- Redirect `trasys.it/backend/` corretto in `backend/.htaccess` (causa: RewriteEngine locale che escludeva le regole root).
+- Prossimo punto: merge autorizzato dal titolare, deploy, verifica live completa e invio di prova modulo con conferma arrivo in casella; chiarire provenienza/licenza foto corporate webp (crediti vuoti); decisione digital signage ancora aperta.

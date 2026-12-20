@@ -51,8 +51,10 @@ function smtpServerReply(string $transcript):string{$r=[];foreach(explode("\n",$
  * (127.0.0.1) con lo stesso nome host: certificato e TLS si verificano comunque sul nome del server di posta.
  * $transcript riceve la conversazione SMTP senza credenziali (diagnosi).
  */
-function smtpSendText(array $cfg,string $to,string $subject,string $message,?string &$transcript=null,bool $noop=false):void{
+function smtpSendText(array $cfg,string $to,string $subject,string $message,?string &$transcript=null,bool $noop=false,?string $replyTo=null):void{
  smtpLastDetail('');$transcript='';
+ // Reply-To per singolo messaggio (modulo contatti): validato come indirizzo, mai testo libero.
+ if($replyTo!==null&&!filter_var($replyTo,FILTER_VALIDATE_EMAIL))throw new InvalidArgumentException('reply-to');
  if(!preg_match('/^[\x20-\x7e]{1,160}$/D',$subject)||strlen($message)>8192)throw new InvalidArgumentException('message');
  if(!extension_loaded('curl')||(!$noop&&(!filter_var($to,FILTER_VALIDATE_EMAIL)||preg_match('/[\r\n]/',$to))))throw new RuntimeException('smtp unavailable');
  if(!in_array('smtp',curl_version()['protocols'],true)||!in_array('smtps',curl_version()['protocols'],true))throw new RuntimeException('smtp transport');
@@ -61,15 +63,15 @@ function smtpSendText(array $cfg,string $to,string $subject,string $message,?str
  $routes=[$ips[0]];if(array_intersect($ips,smtpOwnIps()))$routes[]='127.0.0.1';
  $last=null;
  foreach($routes as $i=>$ip){
-  try{smtpCurl($cfg,$to,$subject,$message,$ip,$log,$noop);$transcript.=($i?"\n--- server locale (127.0.0.1)\n":'').$log;return;}
+  try{smtpCurl($cfg,$to,$subject,$message,$ip,$log,$noop,$replyTo);$transcript.=($i?"\n--- server locale (127.0.0.1)\n":'').$log;return;}
   catch(RuntimeException $e){$transcript.=($i?"\n--- server locale (127.0.0.1)\n":'').$log;$last=$e;if(!in_array($e->getMessage(),['smtp curl 7','smtp curl 28'],true))break;}
  }
  throw $last;
 }
-function smtpCurl(array $cfg,string $to,string $subject,string $message,string $ip,?string &$log,bool $noop):void{
+function smtpCurl(array $cfg,string $to,string $subject,string $message,string $ip,?string &$log,bool $noop,?string $replyTo=null):void{
  $log='';
  $scheme=$cfg['port']==='465'?'smtps':'smtp';
- $body=smtpFromHeader($cfg)."\r\nTo: <".$to.">\r\n".($cfg['reply']!==''?"Reply-To: <".$cfg['reply'].">\r\n":"")."Subject: ".$subject."\r\nDate: ".gmdate('D, d M Y H:i:s +0000')."\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n".str_replace("\n","\r\n",str_replace("\r","",$message))."\r\n";
+ $body=smtpFromHeader($cfg)."\r\nTo: <".$to.">\r\n".((($replyTo??$cfg['reply'])!=='')?"Reply-To: <".($replyTo??$cfg['reply']).">\r\n":"")."Subject: ".$subject."\r\nDate: ".gmdate('D, d M Y H:i:s +0000')."\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n".str_replace("\n","\r\n",str_replace("\r","",$message))."\r\n";
  $stream=fopen('php://memory','w+');fwrite($stream,$body);rewind($stream);
  $err=fopen('php://temp','w+');
  // EHLO: nome del server (scelta di cURL senza percorso, come prima del 04/12). Con il dominio del sito (EHLO upakk.com)

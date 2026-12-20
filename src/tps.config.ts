@@ -23,7 +23,7 @@ export default defineTheme<Lang>({
     return [
       [{ href: page(lang, 'chi-siamo'), label: t.about }, { href: page(lang, 'servizi'), label: t.services },
         { href: page(lang, 'progetti'), label: t.projects }, { href: page(lang, 'trasys-labs'), label: 'Trasys Labs' }, { href: href(lang, 'blog'), label: t.blog }, { href: page(lang, 'contatti'), label: t.contact }],
-      [{ href: 'tel:+393510009000', label: '+39 351 000 9000' }, { href: 'https://wa.me/393510009000', label: 'WhatsApp' }, { href: href(lang, 'privacy'), label: t.privacy }, { href: href(lang, 'credits'), label: t.credits }]
+      [{ href: 'tel:+393510009000', label: '+39 351 000 9000' }, { href: 'https://wa.me/393510009000', label: 'WhatsApp' }, { href: page(lang, 'servizi-offerti'), label: 'Servizi offerti' }, { href: href(lang, 'privacy'), label: t.privacy }, { href: href(lang, 'credits'), label: t.credits }]
     ];
   },
   cookieScript: '/tps-avviso.js'

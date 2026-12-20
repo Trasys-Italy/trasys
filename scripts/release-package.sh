@@ -30,6 +30,9 @@ test -f release/public/backend/tools/.htaccess
 test -f release/public/backend/analytics-api.php
 test -f release/public/backend/analytics-api-core.php
 grep -q 'Authorization passthrough' release/public/backend/.htaccess
+# Modulo contatti e redirect canonico backend devono arrivare in produzione
+test -f release/public/backend/contact-form.php
+grep -q 'host canonico backend' release/public/backend/.htaccess
 grep -q 'Copia la chiave' release/public/backend/plugins/tps-seo-manager/src/panels.php
 grep -q 'seo-key-value' release/public/backend/plugins/tps-seo-manager/src/panels.php
 grep -q 'seo_analytics_key_generate' release/public/backend/plugins/tps-seo-manager/src/plugin.php

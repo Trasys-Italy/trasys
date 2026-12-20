@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-![Sviluppo di software personalizzato in un ambiente di lavoro digitale](/corporate/software.webp) Un'applicazione è utile quando risponde a un'esigenza concreta. Per questo partiamo dal processo aziendale, non dalla tecnologia.
+![Illustrazione: sviluppo software su misura per le imprese](/corporate/software-hero.svg) Un'applicazione è utile quando risponde a un'esigenza concreta. Per questo partiamo dal processo aziendale, non dalla tecnologia.
 
 ## Cosa possiamo progettare
 
@@ -21,4 +21,12 @@ Definiamo requisiti, utenti e responsabilità. Realizziamo prototipi, verifichia
 
 Trasys dispone di un account sviluppatore aziendale Google Play. La disponibilità delle singole app dipende dal loro stato di sviluppo e dalle verifiche di pubblicazione.
 
-[Contattaci per valutare il tuo progetto](/contatti/).
+## Quando serve software su misura
+
+Quando fogli di calcolo, email e strumenti generici non bastano più: dati duplicati, passaggi manuali, informazioni che si perdono tra reparti. Un'applicazione costruita sul processo dell'impresa rende visibile chi fa cosa, riduce gli errori di trascrizione e conserva lo storico delle attività.
+
+## Cosa comprende il percorso
+
+Analisi del processo e dei ruoli, prototipo delle schermate principali, sviluppo per fasi verificabili, prove con gli utenti che useranno davvero lo strumento e formazione essenziale. Sicurezza, autorizzazioni e backup vengono progettati dall'inizio, non aggiunti alla fine.
+
+[Contattaci dal modulo per valutare il tuo progetto](/contatti/#modulo).

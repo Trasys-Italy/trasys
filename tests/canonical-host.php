@@ -31,5 +31,12 @@ try {
     // .htaccess assente: si crea con il solo blocco
     unlink("$d/.htaccess");
     ok(trsCanonicalApply($d, 'trasys.it', 'www.trasys.it') === true && str_contains((string)file_get_contents("$d/.htaccess"), '[R=301,L]'), 'file creato');
-    echo "Redirect host canonico nel .htaccess: inserimento, idempotenza, sostituzione, host non validi — OK\n";
+    // Regressione 20/12/2026: dentro /backend/ valgono le regole Rewrite della
+// sottocartella (passthrough Authorization), non quelle della root: il redirect
+// canonico deve stare anche in backend/.htaccess, prima del passthrough.
+$backendHt = (string)file_get_contents(__DIR__ . '/../backend/.htaccess');
+ok(str_contains($backendHt, 'RewriteCond %{HTTP_HOST} ^trasys\\.it$ [NC]'), 'backend: condizione host senza www');
+ok(str_contains($backendHt, 'RewriteRule ^ https://www.trasys.it%{REQUEST_URI} [R=301,L]'), 'backend: redirect 301 a www');
+ok(strpos($backendHt, 'host canonico backend') < strpos($backendHt, 'Authorization passthrough'), 'backend: redirect prima del passthrough');
+echo "Redirect host canonico nel .htaccess: inserimento, idempotenza, sostituzione, host non validi, backend — OK\n";
 } finally { exec('rm -rf ' . escapeshellarg($d)); }
