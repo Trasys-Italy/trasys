@@ -82,7 +82,8 @@ final class TpsAnalyticsApi
      */
     public static function authorizationHeader(array $server, ?array $headers = null): string
     {
-        foreach (['HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION'] as $name) {
+        foreach (['HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION',
+            'REDIRECT_REDIRECT_HTTP_AUTHORIZATION', 'Authorization'] as $name) {
             $value = $server[$name] ?? '';
             if (is_string($value) && trim($value) !== '') return trim($value);
         }

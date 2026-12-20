@@ -4,6 +4,7 @@ deployment:
     - export DEPLOYPATH=$HOME/trasys.it/
     - /usr/bin/rsync -a --delete --exclude=.well-known --exclude=/.htaccess --exclude=error_log --exclude=/backend/plugins/ --exclude=/media/ --exclude=/cgi-bin/ --exclude=/activation-key.txt public/ $DEPLOYPATH
     - /bin/mkdir -p $DEPLOYPATH/backend/plugins
+    - /usr/bin/rsync -a public/backend/.htaccess $DEPLOYPATH/backend/.htaccess
     - /usr/bin/rsync -a public/backend/plugins/.htaccess $DEPLOYPATH/backend/plugins/.htaccess
     - /opt/cpanel/ea-php84/root/usr/bin/php $DEPLOYPATH/backend/tools/canonical-host.php $DEPLOYPATH
     - /opt/cpanel/ea-php84/root/usr/bin/php $DEPLOYPATH/backend/tools/content-run.php search >> $HOME/trasys-private/production/search.log 2>&1 || true
