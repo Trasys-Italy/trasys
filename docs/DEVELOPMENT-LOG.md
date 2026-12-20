@@ -97,3 +97,7 @@
 
 ## 20/12/2026 — Copertine guide consumer (completamento P1)
 - Verifica LIVE post PR #16: pagine dettaglio servizio, Contatti e Servizi corrette; indice guide con copertina solo sulle tre guide B2B. Aggiunte copertine anche alle tre guide consumer (memoria smartphone, PC lento, Wi-Fi) con lo stesso meccanismo CSS locale. Sitemap invariata da verificare in build.
+
+## 20/12/2026 — IndexNow: file della chiave (candidato)
+- Verifica pannello SEO Manager: log, Search Console, Bing, PageSpeed, salute e audit email collegati; IndexNow con chiave impostata ma file `<chiave>.txt` mancante nella radice, lavoro notturno in errore il 19/12.
+- Aggiunto `public/4263fbbe4d5d65bda3f32e9fa8750b53.txt` contenente la chiave pubblica già configurata nel pannello: dopo il deploy il SEO Manager lo riconosce e IndexNow passa ad attivo.
