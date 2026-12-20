@@ -72,3 +72,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ## 20/12/2026 — Fix campo chiave API e passthrough Authorization
 - PR unica: textarea chiave a tutta larghezza con chiave intera visibile, copia con fallback e feedback; passthrough Authorization rafforzato e rsync esplicito di `backend/.htaccess` nel deploy, marker in `scripts/release-package.sh`; scheda D1 aggiornata.
 - Dopo deploy: il titolare ruota la chiave (quella incollata in chat è esposta), la copia col nuovo pulsante, la reinserisce nel flusso sicuro Muse (reconnect `custom.trasys-analytics`); poi `status`, confronto dashboard e baseline. Se `status` rispondesse ancora 401 con chiave copiata dal pulsante, la causa residua è l'header che non arriva a PHP su questo hosting e va letta nei log cPanel.
+
+## 20/12/2026 — Homepage e Magazine senza foto duplicate (candidato)
+- Branch `fix/home-magazine-foto`: illustrazioni SVG originali distinte per card Consulenza, testata Magazine, copertine indice guide e card articolo home; alt descrittivi, ancore Servizi, descrizioni progetti corrette.
+- Prossimo punto: revisione e merge autorizzato dal titolare (deploy automatico su main), verifica LIVE home e `/guide/`; resta aperta la decisione digital signage e la P2 contenuti pagine servizio/Progetti.

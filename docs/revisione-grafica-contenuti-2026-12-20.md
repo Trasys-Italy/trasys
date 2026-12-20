@@ -70,3 +70,22 @@ Base di confronto: build di produzione, **17 URL in sitemap, 20 pagine generate*
 - Versione inglese: PR #11 in draft, traduzioni parziali (4 pagine). Da decidere a parte; non interferisce con l'indice italiano.
 - URL, slug, struttura menu e footer (appena sistemato): congelati.
 - Tema TPS master e Core: solo personalizzazioni locali, come da regole del repository.
+
+## Aggiornamento 20/12/2026 — Homepage e Magazine (foto duplicate)
+
+Segnalazione del titolare: molte foto duplicate tra homepage e Magazine (`/guide/`, etichetta menu «Magazine»).
+Inventario prima: homepage hero `consulting.webp` ripetuta nella card Consulenza; indice guide con testata
+`web.webp` ripetuta nella card sito istituzionale e `consulting.webp` in due card; card articolo in home
+senza copertina; alt vuoti sulle 6 card servizio; descrizione progetti «Commercio digitale» duplicata.
+
+Intervento (branch `fix/home-magazine-foto`, una PR, merge solo su approvazione del titolare):
+- 14 illustrazioni SVG originali Bright Corporate in `public/corporate/` (testo, nessuna foto esterna,
+  nessuna licenza di terzi): card Consulenza, testata Magazine, 6 copertine indice guide e 6 copertine
+  card articolo in home, tutte distinte tra loro e dalle fotografie esistenti.
+- Alt descrittivi in italiano su card servizio e copertine home; copertine indice guide decorative via CSS
+  (titolo card = testo accessibile), regole CSS duplicate rimosse.
+- Card servizio senza pagina dedicata collegate alle ancore di sezione in `/servizi/`.
+- Descrizioni progetti distinte; Fotovoltaico Pro descritto come piattaforma B2B di lead generation.
+- Meta description home e Magazine ampliate; link interni aggiunti nelle guide (AI, digitalizzazione, memoria).
+- URL invariati: sitemap da confrontare in build (17 URL). Digital signage: citato in home/servizi/progetti,
+  decisione pagina dedicata ancora aperta, nessuna promessa nuova aggiunta.

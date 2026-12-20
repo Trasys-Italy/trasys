@@ -25,4 +25,4 @@ Verifica se i software già presenti possono comunicare tra loro. Una piccola in
 
 Coinvolgi un gruppo ristretto, raccogli i problemi emersi durante l'utilizzo e correggi il processo prima di estenderlo a tutta l'impresa.
 
-Per definire un percorso di digitalizzazione puoi [confrontarti con Trasys](/contatti/).
+Per definire un percorso di digitalizzazione puoi partire dalle [soluzioni per la tua impresa](/servizi/) o [confrontarti con Trasys](/contatti/). Se il processo scelto si presta all'automazione, leggi anche [perché serve il controllo umano](/guide/automazione-ai-processi-controllo-umano/).

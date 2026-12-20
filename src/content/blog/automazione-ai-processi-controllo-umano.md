@@ -1,6 +1,6 @@
 ---
 title: "Automazione con AI: perché serve il controllo umano"
-description: "Come scegliere attività da automatizzare e definire verifiche, supervisione e responsabilità delle persone."
+description: "Come scegliere le attività da automatizzare con l'AI e definire verifiche, supervisione e responsabilità delle persone in azienda."
 published: 2026-12-19
 author: Redazione Trasys
 draft: false
@@ -25,4 +25,4 @@ Definisci cosa si considera corretto prima di avviare l'automazione. Prevedi con
 
 Per le azioni che hanno conseguenze sulla sicurezza, sui clienti o sui dati, stabilisci quando il sistema deve fermarsi per chiedere l'intervento umano.
 
-Questo è uno dei criteri che guida anche le attività di [Trasys Labs](/trasys-labs/).
+Questo è uno dei criteri che guida anche le attività di [Trasys Labs](/trasys-labs/) e i progetti di [AI e automazione](/ai-automazione/) per le imprese.
