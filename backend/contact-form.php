@@ -5,9 +5,11 @@ declare(strict_types=1);
 // configurazione SMTP del TPS Core (cifrata nella cartella privata, mai nel repo).
 // Provenienza lead: parametri UTM e ID campagna/inserzione catturati in sessione
 // (first-touch, public/tps-avviso.js) e inviati come campi nascosti; finiscono
-// nell'email in sezione «Provenienza» e sono la struttura dati per la futura
-// coda lead/dashboard SMM (chiavi: utm_source, utm_medium, utm_campaign,
-// utm_content, utm_term, campaign_id, adset_id, ad_id, landing_page).
+// nell'email in sezione «Provenienza» e nella coda lead della dashboard SMM
+// (plugin tps-smm, solo se attivo: backend/lead-queue.php; chiavi:
+// utm_source, utm_medium, utm_campaign, utm_content, utm_term,
+// campaign_id, adset_id, ad_id, landing_page). L'email resta il canale
+// garantito: un errore della coda non blocca mai la risposta del modulo.
 // Anti-spam: honeypot, controllo origine, rate-limit per IP (hash) e globale.
 // Nessun dato personale viene scritto in log o su disco: il rate-limit conserva solo
 // hash dell'IP e istanti di invio nella cartella privata.
@@ -263,6 +265,14 @@ if (realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
         $cfg = smtpLoad($dir);
         if ($cfg === null) throw new RuntimeException('smtp missing');
         smtpSendText($cfg, 'info@trasys.it', trsContactSubject($data), trsContactBody($data), $transcript, false, $data['email']);
+        // Coda lead dashboard SMM (best-effort): l'email è già partita, un
+        // errore qui si registra solo per classe e non cambia la risposta.
+        try {
+            require_once __DIR__ . '/lead-queue.php';
+            trsLeadQueueRecord($dir, $env, $data);
+        } catch (Throwable $queueError) {
+            error_log('TPS lead queue: ' . get_class($queueError));
+        }
         $send(200, ['ok' => true]);
     } catch (Throwable $e) {
         error_log('TPS contact form: ' . get_class($e));

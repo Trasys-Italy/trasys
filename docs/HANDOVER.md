@@ -82,3 +82,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 - Modulo contatti attivo in pagina: invio a info@trasys.it via SMTP Core, Reply-To mittente (D9 in `docs/divergenze-core-master.md`).
 - Redirect `trasys.it/backend/` corretto in `backend/.htaccess` (causa: RewriteEngine locale che escludeva le regole root).
 - Prossimo punto: merge autorizzato dal titolare, deploy, verifica live completa e invio di prova modulo con conferma arrivo in casella; chiarire provenienza/licenza foto corporate webp (crediti vuoti); decisione digital signage ancora aperta.
+
+## 20/12/2026 — Dashboard SMM ibrida (candidato)
+- PR unica da main `9a3446c` (PR #23 e #24 live): plugin `tps-smm` 0.1.0 spento di default, filtro brand `trasys-*` su account condiviso con FVP, coda lead dal modulo contatti (hook best-effort dopo email, solo a plugin attivo) e lead nativi Meta, KPI/CPL, stati lead, retention 24 mesi, scheda C12 divergenze, riferimenti master a `Trasys-Italy/upakk`.
+- Prossimo punto: CI verde e merge autorizzato dal titolare (deploy automatico su main, plugin resta spento, sitemap 18 URL); poi attivazione guidata: backup, attiva plugin da pannello tecnico, copia `meta-smm.json` privato, campagne `[trasys-…]`, lead di prova + confronto Gestione inserzioni. Fase 0 Meta (verifica azienda, pubblicazione app, accesso avanzato) resta bloccante per la sync reale.

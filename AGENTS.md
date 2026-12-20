@@ -1,9 +1,9 @@
 # AGENTS.md — regole per tutte le chat e i provider AI che lavorano sul sito Trasys
 
 ## 0. Ruolo nella piattaforma TPS
-- `Trasys-Italy/trasys` è un **Template TPS derivato** (Developer Contributor). Il **Developer Master** è `edomea/upakk`: lì stanno TPS Core, tema `@edomea/tps-theme` e plugin ufficiali.
-- Le regole comuni sono in `edomea/upakk` → `docs/tps/TPS-CORE-SHARED-DEVELOPMENT-RULES.md` e `AGENTS.md`: leggerle prima di toccare tema, Core o plugin.
-- **Nessuna variante permanente** del tema o del Core in questo repository. Una correzione comune si propone nel master (PR su `edomea/upakk`) e torna qui con una nuova versione del pacchetto o release.
+- `Trasys-Italy/trasys` è un **Template TPS derivato** (Developer Contributor). Il **Developer Master** è `Trasys-Italy/upakk`: lì stanno TPS Core, tema `@edomea/tps-theme` e plugin ufficiali.
+- Le regole comuni sono in `Trasys-Italy/upakk` → `docs/tps/TPS-CORE-SHARED-DEVELOPMENT-RULES.md` e `AGENTS.md`: leggerle prima di toccare tema, Core o plugin.
+- **Nessuna variante permanente** del tema o del Core in questo repository. Una correzione comune si propone nel master (PR su `Trasys-Italy/upakk`) e torna qui con una nuova versione del pacchetto o release.
 - Classificare ogni richiesta: Core / plugin esistente / nuovo plugin / personalizzazione locale. Contenuti, stile, testi e configurazione Trasys sono personalizzazione locale e restano qui.
 
 ## 1. Cosa si cambia qui

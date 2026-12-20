@@ -186,11 +186,11 @@ legato allo SHA esatto del candidato.
 ## Collaborazione Muse — aggiornamenti effettuati
 
 Registro delle modifiche realizzate da Muse su Trasys (PR #22 e PR #23, 20/12/2026),
-da riportare nel core master `edomea/upakk` secondo la classificazione di ogni scheda.
+da riportare nel core master `Trasys-Italy/upakk` secondo la classificazione di ogni scheda.
 Le personalizzazioni locali Trasys NON vanno portate nel master: sono schedate solo per
-tracciabilità, così non vengono copiate per errore. La PR su `edomea/upakk` resta bloccata
-finché manca un percorso di scrittura (collaboratore aggiunto da `edomea` o fork autorizzato):
-queste schede sono l'ordine di lavoro eseguibile dal Master.
+tracciabilità, così non vengono copiate per errore. Core trasferito a `Trasys-Italy/upakk`
+il 20/12/2026: la PR documentale sul master si apre appena verificata la scrittura
+con l'account `Trasys-Italy`; queste schede sono l'ordine di lavoro eseguibile dal Master.
 
 ### C1. Copertine e illustrazioni SVG, coerenza colori guide
 - Fatto: 14 illustrazioni SVG originali Bright Corporate (PR #22) e 13 nuove (PR #23);
@@ -283,3 +283,53 @@ queste schede sono l'ordine di lavoro eseguibile dal Master.
   script avviso a uno script tecnico dedicato caricato dal tema, con gli stessi campi.
 - Verifiche: test PHP in CI (conservazione, sanificazione, scarto valori sporchi,
   assenza sezione senza dati); build e sitemap invariata.
+
+### C12. Dashboard SMM ibrida: plugin `tps-smm` + coda lead (candidato plugin master)
+- Fatto (20/12/2026, PR dashboard SMM su Trasys, plugin installato **spento**):
+  plugin `tps-smm` 0.1.0 nel pannello operativo (sezione Social, login+2FA Core)
+  con KPI 7/30/90 giorni (spesa, clic, lead Meta, lead in coda, CPL, costo per
+  lead qualificato/appuntamento), elenco campagne e coda lead con stati
+  nuovo→contattato→qualificato→appuntamento→preventivo→contratto/perso;
+  sezione tecnica «SMM Meta» (`smm.configure`, sync con reauth); cron orario/
+  giornaliero del Core esistente (sync se configurata, retention), nessun
+  nuovo cron cPanel.
+- Filtro brand obbligatorio: account pubblicitario unico condiviso con
+  Fotovoltaico Pro — entrano solo campagne con codice `trasys-*` (in nome
+  `[trasys-…]`, prefisso nome, mappa ID o allowlist in configurazione privata);
+  codici di altri brand rifiutati anche in configurazione, campagne/metriche/
+  lead nativi non brand mai registrati.
+- Sync Meta in **sola lettura** (campagne, metriche giornaliere, lead moduli
+  nativi Pagina), token solo da file privato `meta-smm.json` (0600, cartella
+  privata o dati plugin, mai repo/chat/log), errori sanificati, import lead
+  idempotente `source+external_id`, notifica email senza dati personali.
+  Sync reale mai riuscita (come FVP): bloccata da Fase 0 Meta (verifica
+  azienda, pubblicazione app, accesso avanzato) — non dichiararla funzionante.
+- Coda lead fase 2: ogni invio del modulo contatti, dopo l'email a
+  info@trasys.it (canale garantito), viene registrato con provenienza
+  UTM/campaign/adset/ad ID + landing solo a plugin attivo
+  (`backend/lead-queue.php`, hook best-effort in `backend/contact-form.php`:
+  errore coda loggato solo per classe, risposta invariata). Payload personale
+  cifrato secretbox con chiave derivata istanza (`secretKey('lead-payload')`),
+  provenienza in chiaro, retention lead chiusi 24 mesi con cancellazione
+  automatica; informativa privacy aggiornata (registro interno, accesso
+  autorizzato, retention, moduli Meta).
+- Servizi `smm.lead.enqueue` / `smm.summary` come contratto stabile di
+  convergenza verso `tps-crm`/`tps-social-ads` del master (stessa chiave
+  `source+external_id`): nel master il plugin va assorbito/convergente, non
+  duplicato come copia FVP.
+- File: `tps/plugins/tps-smm/` (manifest, `src/plugin.php`, `src/Smm.php`,
+  `src/Meta.php`, `src/Panels.php`, `tests/SmmTest.php`, README/CHANGELOG),
+  `backend/lead-queue.php`, `backend/contact-form.php`, `tests/lead-queue.php`,
+  `src/i18n/locales/it.json`.
+- Classificazione: candidato plugin master (dashboard campagne/lead generica
+  con filtro brand configurabile) + hook coda nel modulo contatti Core;
+  valori Trasys (brand `trasys-*`, Pagina, account, email) restano
+  configurazione locale nel file privato.
+- Verifiche: test PHP locali e CI (filtro brand inclusa campagna FVP esclusa
+  da metriche e lead, idempotenza, cifratura a riposo, provenienza,
+  transizioni stato illegali rifiutate, sync simulata doppia senza doppioni,
+  KPI/CPL, retention; plugin spento = nessuna registrazione e nessun errore
+  modulo). Sitemap invariata 18 URL.
+- Attivazione (titolare, dopo merge): backup, attivazione plugin dal pannello
+  tecnico, copia `meta-smm.json` nella cartella privata, campagne nominate
+  `[trasys-…]`, collaudo con lead di prova e confronto Gestione inserzioni.
