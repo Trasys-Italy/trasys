@@ -19,6 +19,7 @@ function trsContactFields(): array
         'email' => [true, 254],
         'telefono' => [true, 24],
         'messaggio' => [true, 3000],
+        'servizio' => [false, 40],
     ];
 }
 
@@ -68,6 +69,13 @@ function trsContactValidate(array $in): array
             $errors[$name] = 'Raccontaci brevemente di cosa hai bisogno (almeno 10 caratteri).';
         }
     }
+    $servizi = ['google-maps', 'identita-digitale', 'siti-web-ecommerce', 'menu-digitali',
+        'delivery-pagamenti', 'comunicazione-marketing', 'software-portali', 'ai-automazione',
+        'cloud-backup', 'assistenza-it', 'videosorveglianza', 'digital-signage'];
+    if ($data['servizio'] !== '' && !in_array($data['servizio'], $servizi, true)) {
+        $errors['servizio'] = 'Servizio non valido.';
+        $data['servizio'] = '';
+    }
     if (($in['privacy'] ?? '') !== '1') {
         $errors['privacy'] = 'Per inviare la richiesta devi accettare l\'informativa privacy.';
     }
@@ -94,6 +102,7 @@ function trsContactBody(array $data): string
         'Città' => $data['citta'],
         'Email' => $data['email'],
         'Telefono' => $data['telefono'],
+        'Servizio di interesse' => $data['servizio'],
     ];
     $out = "Nuova richiesta dal modulo contatti di www.trasys.it\n\n";
     foreach ($rows as $label => $value) {

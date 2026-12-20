@@ -60,6 +60,10 @@ Per ristoranti, pizzerie e bar il digitale deve lavorare in sala e in cucina, no
 
 Sul fronte ordini, colleghiamo il sito alle **principali piattaforme di food delivery** e realizziamo **ordini e pagamenti direttamente dal sito del locale**: il cliente ordina e paga online, il locale riceve la richiesta già completa e riduce le telefonate negli orari di punta. Il delivery è un canale in crescita per la ristorazione: presidiarlo con strumenti propri, accanto alle piattaforme, significa non dipendere da un solo canale.
 
+## Il catalogo completo
+
+Schede dettagliate di ogni servizio — da Google Maps e identità digitale a menù digitali, delivery, software e assistenza — nella pagina [Servizi offerti](/servizi-offerti/).
+
 ## Costruiamo insieme la soluzione più adatta
 
 [Parliamo del tuo progetto](/contatti/#modulo).

@@ -1,0 +1,72 @@
+---
+// Catalogo dei servizi offerti da Trasys: base del futuro listino.
+// Schede da src/data/servizi-offerti.ts (prezzi in un punto solo, oggi su misura).
+import Base from '@edomea/tps-theme/layouts/Base.astro';
+import { render } from 'astro:content';
+import { type Lang, href, alternates } from '../i18n/config';
+import { serviziOfferti } from '../data/servizi-offerti';
+interface Props { lang: Lang; page: any }
+const { lang, page } = Astro.props;
+const { Content } = await render(page.entry);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Servizi offerti da Trasys',
+  itemListElement: serviziOfferti.map((s, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: { '@type': 'Service', name: s.nome, description: s.perChi, provider: { '@type': 'Organization', name: 'Trasys S.r.l.' } },
+  })),
+};
+---
+<Base lang={lang} title={`${page.title} | Trasys`} description={page.description} alternates={alternates('page', page.id, page.langs)} jsonLd={ld}>
+  <article class="section wrap tps-page catalog-page" data-tps-content="pages/servizi-offerti">
+    <h1>{page.h1}</h1>
+    <div class="tps-page-body" data-tps-md="body"><Content /></div>
+    <nav class="catalog-index" aria-label="Indice dei servizi offerti">
+      <ul>
+        {serviziOfferti.map((s) => <li><a href={`#${s.id}`}>{s.nome}</a></li>)}
+      </ul>
+    </nav>
+    <div class="catalog-grid">
+      {serviziOfferti.map((s) => (
+        <section class="service-offer" id={s.id} aria-labelledby={`${s.id}-titolo`}>
+          <span class="offer-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={s.icona} />
+          </span>
+          <h2 id={`${s.id}-titolo`}>{s.nome}</h2>
+          <p class="offer-for"><strong>Per chi:</strong> {s.perChi}</p>
+          <h3>Cosa include</h3>
+          <ul>{s.include.map((item) => <li>{item}</li>)}</ul>
+          <p class="offer-needs"><strong>Cosa serve da te:</strong> {s.serveDalCliente}</p>
+          <p class="offer-price">{s.prezzo ?? 'Preventivo su misura — listino in preparazione'}</p>
+          <a class="up-btn up-btn-primary offer-cta" href={`${href(lang, 'page', 'contatti')}?servizio=${s.id}#modulo`}>Richiedi un preventivo</a>
+        </section>
+      ))}
+    </div>
+    <p class="catalog-note">Non trovi quello che cerchi, o non sai da dove partire? <a href={`${href(lang, 'page', 'contatti')}#modulo`}>Raccontaci la tua esigenza dal modulo contatti</a>: ti indichiamo il percorso più semplice, anche se non è in questo catalogo.</p>
+  </article>
+</Base>
+<style>
+  .catalog-index { margin: 28px 0 36px; }
+  .catalog-index ul { display:flex; flex-wrap:wrap; gap:10px; padding:0; margin:0; list-style:none; }
+  .catalog-index a { display:inline-flex; min-height:44px; align-items:center; padding:9px 16px; border:1px solid #dfe5f5; border-radius:999px; background:#eef2ff; color:#1844c4; font-weight:650; text-decoration:none; }
+  .catalog-index a:hover { background:#dfe8ff; }
+  .catalog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+  .service-offer { min-width:0; padding:26px; border:1px solid var(--line); border-top:4px solid #2355ef; border-radius:20px; background:#fff; box-shadow:0 5px 16px #203a6b0a; scroll-margin-top:96px; display:flex; flex-direction:column; }
+  .service-offer:nth-child(3n+2) { border-top-color:#7847f2; }
+  .service-offer:nth-child(3n+3) { border-top-color:#008e91; }
+  .offer-icon { display:inline-grid; place-items:center; width:54px; height:54px; margin-bottom:16px; border-radius:16px; color:#fff; background:linear-gradient(130deg,#2355ef,#5e42d8); }
+  .service-offer:nth-child(3n+2) .offer-icon { background:linear-gradient(130deg,#7847f2,#b83a8c); }
+  .service-offer:nth-child(3n+3) .offer-icon { background:linear-gradient(130deg,#008e91,#00a99e); }
+  .offer-icon svg { width:28px; height:28px; }
+  .service-offer h2 { font-size:1.45rem; line-height:1.25; letter-spacing:-.02em; margin:0 0 10px; color:var(--ink); }
+  .service-offer h3 { font-size:1rem; margin:18px 0 8px; color:var(--ink); }
+  .service-offer p, .service-offer li { color:var(--ink-muted); line-height:1.65; }
+  .service-offer ul { margin:0; padding-left:20px; display:grid; gap:6px; }
+  .offer-for, .offer-needs { margin:0; }
+  .offer-needs { margin-top:16px; }
+  .offer-price { margin:20px 0 14px; font-weight:750; color:var(--ink); }
+  .offer-cta { margin-top:auto; align-self:flex-start; }
+  .catalog-note { margin-top:36px; color:var(--ink-muted); line-height:1.7; max-width:82ch; }
+  @media (max-width:900px) { .catalog-grid { grid-template-columns:1fr; } }
+</style>

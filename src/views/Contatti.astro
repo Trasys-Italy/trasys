@@ -70,6 +70,24 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
             <span class="field-error" id="err-telefono" hidden></span>
           </p>
           <p class="field field-wide">
+            <label for="cf-servizio">Servizio di interesse (facoltativo)</label>
+            <select id="cf-servizio" name="servizio">
+              <option value="">Non lo so ancora / altro</option>
+              <option value="google-maps">Pubblicazione su Google Maps e Profilo Google</option>
+              <option value="identita-digitale">Identità digitale</option>
+              <option value="siti-web-ecommerce">Siti web ed e-commerce</option>
+              <option value="menu-digitali">Menù digitali per la ristorazione</option>
+              <option value="delivery-pagamenti">Delivery, ordini e pagamenti dal sito</option>
+              <option value="comunicazione-marketing">Comunicazione e marketing locale</option>
+              <option value="software-portali">Software e portali su misura</option>
+              <option value="ai-automazione">AI e automazione dei processi</option>
+              <option value="cloud-backup">Cloud, backup e telecomunicazioni</option>
+              <option value="assistenza-it">Consulenza e assistenza IT</option>
+              <option value="videosorveglianza">Videosorveglianza</option>
+              <option value="digital-signage">Digital signage</option>
+            </select>
+          </p>
+          <p class="field field-wide">
             <label for="cf-messaggio">Indicaci brevemente come possiamo aiutarti *</label>
             <textarea id="cf-messaggio" name="messaggio" rows="5" maxlength="3000" required aria-describedby="err-messaggio"></textarea>
             <span class="field-error" id="err-messaggio" hidden></span>
@@ -98,6 +116,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
     if (!form) return;
     var status = document.getElementById('form-status');
     var button = form.querySelector('.submit-btn');
+    var wanted = new URLSearchParams(window.location.search).get('servizio');
+    var select = document.getElementById('cf-servizio');
+    if (wanted && select && select.querySelector('option[value="' + wanted + '"]')) select.value = wanted;
     function showStatus(text, ok) {
       status.hidden = false;
       status.textContent = text;
@@ -164,12 +185,12 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
   .field { margin:0; display:grid; gap:7px; align-content:start; }
   .field-wide { grid-column:1 / -1; }
   .field label { font-weight:650; color:var(--ink); }
-  .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field textarea {
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select, .field textarea {
     width:100%; min-height:48px; padding:11px 14px; font:inherit; color:var(--ink);
     background:#fff; border:1px solid var(--line-strong, #b9c4dd); border-radius:12px;
   }
   .field textarea { min-height:132px; resize:vertical; line-height:1.55; }
-  .field input:focus, .field textarea:focus { outline:3px solid #2355ef66; border-color:#2355ef; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline:3px solid #2355ef66; border-color:#2355ef; }
   .field [aria-invalid="true"] { border-color:#b42318; }
   .field-error { color:#b42318; font-size:.92rem; font-weight:600; }
   .honeypot { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
