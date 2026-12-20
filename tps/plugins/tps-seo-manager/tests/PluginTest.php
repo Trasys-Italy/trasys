@@ -223,6 +223,8 @@ sok(str_contains($m->job('log'), '1 visite della squadra') && $rep->trafficTotal
 sok($rep->httpTotals($today, $today)['requests'] === 22, 'HTTP include anche richieste della squadra');
 
 // ---------------------------------------------------------------- salute del sito
+sok($m->settings()['langs'] === 'it', 'sito monolingua: nessun hreflang en/pl atteso di default');
+$m->saveSettings(['langs' => 'it,en,pl']); // sito di prova multilingua: il controllo deve scattare
 $msg = $m->job('health');
 $h = $m->readJson('health.json');
 sok($h['pages'] === 4, 'pagine dalla sitemap: ' . $msg);
