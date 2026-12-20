@@ -164,3 +164,10 @@
 - Indicazione titolare (sera): la homepage non deve raccontare «una storiella, un negozio, un rappresentante»; enfatizzare il percorso professionale Trasys e la nuova divisione di sviluppo con AI per l'informatizzazione di piccole e microimprese. Sponsorizzazioni ferme fino a gennaio 2027 (pausa natalizia del mercato).
 - Sezione esperienza riscritta: «Un percorso professionale, una nuova divisione», timeline 4 tappe con icone SVG (gestione negozi in franchising Wind 3/Datamatic 2011–2019; laboratori tecnici IT e VoIP dal 2012; servizi e consulenza B2B dal 2020; divisione sviluppo software e AI oggi), link Chi siamo e Servizi offerti, micro-allineamento lead hero/meta, testi EN allineati. Fatti solo da `/chi-siamo/` live, nessun numero inventato.
 - Scheda C13 in `docs/divergenze-core-master.md`. URL/sitemap invariati (18 URL), PR draft #11 e #1 intatte. Merge solo dopo visione/approvazione del titolare.
+
+## 20/12/2026 — Foto di apertura pagine + WhatsApp topmenu (candidato, non mergiato)
+- Indicazione titolare (sera): prima immagine di ogni pagina = foto di richiamo coerente (tipo copertina Facebook), non illustrazione con icona; pulsante WhatsApp topmenu da rivedere (colori, icona, bordo arrotondato).
+- Foto apertura 1280×800 WebP distinte con alt: Chi siamo (ritaglio copertina Facebook approvata), Servizi, Servizi offerti (aggiunta), Siti web/e-commerce, Sviluppo software, AI/automazione, Progetti, Labs, Contatti, testata Magazine (generate fotorealistiche Bright Corporate, non foto reali Trasys). Homepage già fotografica; copertine guide invariate; Privacy senza immagine.
+- Blocco: connettore GitHub solo UTF-8, i 10 WebP `public/corporate/apertura-*.webp` non sono nella PR e vanno caricati prima del merge (titolare/pannello Foto/FTPS).
+- WhatsApp topmenu: verde #25d366, testo/icona #06351f AA, icona ufficiale via CSS, pillola 999px, hover/focus; allineati CTA homepage e Contatti. Scheda C14.
+- URL/sitemap invariati (18), draft #11/#1 intatte. Merge solo dopo visione titolare + upload foto.

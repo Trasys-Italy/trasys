@@ -6,7 +6,7 @@ published: 2026-12-17
 draft: false
 ---
 
-![Illustrazione: progetti realizzati da Trasys](/corporate/progetti.svg) Il nostro portfolio descrive applicazioni concrete delle competenze Trasys: commercio digitale, piattaforme per le imprese e comunicazione visiva. Ogni progetto nasce da un'esigenza operativa precisa e viene seguito nel tempo, non solo al lancio.
+![Presentazione di un progetto digitale a clienti di una piccola impresa](/corporate/apertura-progetti.webp) Il nostro portfolio descrive applicazioni concrete delle competenze Trasys: commercio digitale, piattaforme per le imprese e comunicazione visiva. Ogni progetto nasce da un'esigenza operativa precisa e viene seguito nel tempo, non solo al lancio.
 
 ## E-commerce e piattaforme
 

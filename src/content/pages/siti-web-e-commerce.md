@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-![Illustrazione: progettazione di siti ed e-commerce aziendali](/corporate/siti-web-hero.svg) Il sito istituzionale racconta l'identità di un'impresa. Un negozio online, invece, deve accompagnare il cliente dalla scoperta all'acquisto. Entrambi richiedono contenuti utili, un'architettura chiara e una tecnologia affidabile.
+![Preparazione di ordini e-commerce accanto a un laptop con il negozio online](/corporate/apertura-siti-web-e-commerce.webp) Il sito istituzionale racconta l'identità di un'impresa. Un negozio online, invece, deve accompagnare il cliente dalla scoperta all'acquisto. Entrambi richiedono contenuti utili, un'architettura chiara e una tecnologia affidabile.
 
 ## Progettazione e sviluppo
 

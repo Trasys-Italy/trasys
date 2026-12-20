@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-![Illustrazione: automazione dei processi con supervisione umana](/corporate/ai-hero.svg) L'intelligenza artificiale può aiutare un'impresa a ridurre attività ripetitive e organizzare informazioni. Non sostituisce la responsabilità delle persone né elimina la necessità di verificare i risultati.
+![Professionista che supervisiona un flusso di automazione con intelligenza artificiale](/corporate/apertura-ai-automazione.webp) L'intelligenza artificiale può aiutare un'impresa a ridurre attività ripetitive e organizzare informazioni. Non sostituisce la responsabilità delle persone né elimina la necessità di verificare i risultati.
 
 ## Applicazioni pratiche
 
