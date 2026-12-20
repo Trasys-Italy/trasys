@@ -1,8 +1,8 @@
-# Divergenze Core/plugin da riportare nel master `edomea/upakk`
+# Divergenze Core/plugin da riportare nel master `Trasys-Italy/upakk`
 
 Registro di lavoro preparato il 20/12/2026 su richiesta del titolare: le modifiche
 Core/plugin nate su Fotovoltaico Pro e Trasys rispetto al core originale vanno
-eseguite nel **core master** `edomea/upakk` (Developer Master), con gate di
+eseguite nel **core master** `Trasys-Italy/upakk` (Developer Master, trasferito da `edomea` il 20/12/2026), con gate di
 approvazione tecnica sullo SHA esatto del candidato (regole TPS v1.4 §14).
 Le versioni di Core e plugin si assegnano **solo nel master**: le versioni
 locali citate qui sono divergenze da rinumerare, non release.
@@ -10,13 +10,13 @@ locali citate qui sono divergenze da rinumerare, non release.
 Destinazione prevista nel master: `docs/tps/DIVERGENZE-DA-TEMPLATE.md`
 (registro unico permanente), con voce in `docs/DEVELOPMENT-LOG.md` e sezione
 "Divergenze aperte da Template" in `docs/HANDOVER.md` di entrambi i repository.
-Al 20/12/2026 non esiste un percorso di scrittura verificato verso
-`edomea/upakk` con gli account collegati (`trasys-adm`, `Trasys-Italy`):
-serve che il proprietario `edomea` aggiunga un collaboratore oppure autorizzi
-un fork. Finché manca, questo documento nel repository Trasys è l'ordine di
+Aggiornamento 20/12/2026 pomeriggio: il core è stato trasferito a
+`Trasys-Italy/upakk` (main `cebb4bb` invariata, lettura verificata con
+account `Trasys-Italy`); resta da verificare la selezione del repository
+nell'app Muse per la scrittura. Questo documento resta l'ordine di
 lavoro eseguibile dal Master.
 
-Basi verificate: master `edomea/upakk` main `e717e93`; base Trasys
+Basi verificate: master `Trasys-Italy/upakk` main `cebb4bb`; base Trasys
 `upakk@1776d07`; FVP branch operativo `feature/fvp-twc-cutover` (documento
 `docs/modifiche-claude-2026-12-19.md`, PR #82–#108); Trasys main con PR #18
 (IndexNow) e PR accorpata Analytics/SEO Autopilot del 20/12/2026.
@@ -119,16 +119,24 @@ Image Optimizer: FVP 0.1.0 con Fixer (divergenza non versionata) / master
 - Accettazione: test esistente verde; redirect 301 verificato live.
 - Stato gate: APERTA.
 
-### D7. Riallineamento SEO Manager Trasys alla linea master (divergenza versioni)
-- Trasys 0.5.8 contro master 0.6.1: OAuth Search Console, audit email e hits
-  sono nati su Trasys e già recepiti nel master, ma `Audit.php`,
-  `AccessLog.php`, `panels.php` Trasys differiscono ancora dal master.
-- Azione: riallineare Trasys alla 0.6.1+ conservando pannello chiave (D1),
-  OAuth e audit; FVP 0.5.3 è indietro e va aggiornato dal master, non il
-  contrario.
-- Accettazione: GSC OAuth resta collegata, audit 01:00 arriva, test verdi,
-  chiave API esistente funzionante.
-- Stato gate: APERTA.
+### D7. Riallineamento SEO Manager Trasys/FVP alla linea master — ESEGUITO 20/12/2026
+- Trasys 0.5.8 e FVP 0.5.3 riallineati al master 0.6.1 (audit email core
+  01:00 Europe/Rome via `$tps->mailAdmin()`, hits, OAuth Search Console),
+  conservando pannello chiave (D1), adozione IndexNow (D2), default `it` (D3).
+- Trasys: variante audit locale con toggle/destinatario da pannello sostituita
+  dal comportamento core senza toggle (destinatario Amministratore tecnico
+  letto dal Core); autorizzazione già data dal titolare resta valida come
+  decisione, ma non esiste più un interruttore di spegnimento nel pannello.
+  Runtime: aggiunto `mailAdmin()` (1.7); riga cron cPanel `--seo-audit`
+  mantenuta come compatibilità e rimappata sul lavoro cron `audit` del plugin.
+  Tabelle locali `http_daily/http_cursor` non più usate (totali core `hits`,
+  backfill dal log); `ensure3` eseguita a ogni avvio perché il marker
+  schema-3 locale precedeva le tabelle hits.
+- FVP: audit email applicato ex novo; runtime portato a mail 1.6 +
+  mailAdmin 1.7, smtp-core/core-crypto/seo-oauth-return allineati al core.
+- Accettazione: test verdi, sitemap invariata, chiave API esistente
+  funzionante; prima email 01:00 e pannello autenticato verificati dal titolare.
+- Stato gate: CHIUSA per l'allineamento; restano D1–D4 da recepire nel master.
 
 ### D8. `lastmod` in sitemap dal tema (opzionale, priorità bassa)
 - Origine: FVP PR #104 con file sitemap locale hardcoded: **non copiare**.

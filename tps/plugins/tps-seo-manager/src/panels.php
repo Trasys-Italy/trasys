@@ -1,6 +1,6 @@
 <?php
-declare(strict_types=1);
 if (!function_exists('tpsSeoSiteName')) { function tpsSeoSiteName(): string { return function_exists('webCoreSiteDefinition') ? (string)(webCoreSiteDefinition()['project'] ?? 'il sito') : 'il sito'; } }
+declare(strict_types=1);
 // TPS SEO Manager — sezioni del pannello: Analytics e SEO (operativo), SEO Manager (tecnico).
 
 const TPS_SEO_PERIODS = [7, 28, 90, 365];
@@ -25,6 +25,12 @@ function tpsSeoLastRun(TpsSeoReport $r, string $job): string
 
 // ====================================================================== ANALYTICS (traffico)
 
+const TPS_SEO_ANALYTICS_TABS = ['traffico' => 'Visite', 'accessi' => 'Accessi totali (log)'];
+
+/**
+ * Sezione Analytics. $section = indirizzo della sezione nel pannello che la mostra
+ * (operativo: "analytics"; tecnico: "p-tps-seo-manager-analytics").
+ */
 function tpsSeoAnalytics(TpsSeoManager $m, array $q, string $section = 'analytics'): string
 {
     $r = new TpsSeoReport($m->db);
@@ -32,9 +38,11 @@ function tpsSeoAnalytics(TpsSeoManager $m, array $q, string $section = 'analytic
     $p = TpsSeoReport::period($m->today(), $days);
     $base = $m->base();
     $u = 'TpsSeoUi';
-    $h = TpsSeoUi::css() . '<div class="seo">' . TpsSeoUi::header('Traffico del sito', 'Visite reali dai log del server: niente cookie, nessun dato personale. Aggiornato: ' . tpsSeoLastRun($r, 'log') . '.', TpsSeoUi::nav($section, [], 'traffico', $days, TPS_SEO_PERIODS));
+    $tab = isset(TPS_SEO_ANALYTICS_TABS[$q['tab'] ?? '']) ? (string)$q['tab'] : 'traffico';
+    $nav = TpsSeoUi::nav($section, TPS_SEO_ANALYTICS_TABS, $tab, $days, TPS_SEO_PERIODS);
+    if ($tab === 'accessi') return TpsSeoUi::css() . '<div class="seo">' . TpsSeoUi::header('Accessi totali al sito', 'Tutte le richieste registrate nel log del server: persone, file delle pagine, bot e pannello. Aggiornato: ' . tpsSeoLastRun($r, 'log') . '.', $nav) . tpsSeoAccessi($r, $p) . '</div>';
+    $h = TpsSeoUi::css() . '<div class="seo">' . TpsSeoUi::header('Traffico del sito', 'Visite reali dai log del server: niente cookie, nessun dato personale. Aggiornato: ' . tpsSeoLastRun($r, 'log') . '.', $nav);
     $now = $r->trafficTotals($p['from'], $p['to']); $prev = $r->trafficTotals($p['pfrom'], $p['pto']);
-    $h .= tpsSeoHttpPanel($r, $p);
     if ($now['views'] === 0 && $prev['views'] === 0) {
         return $h . '<section class="panel"><p class="empty">Nessuna visita registrata ancora. I dati arrivano con la lettura oraria del log del server (cron del Core): se resta vuoto, controlla il log nel pannello tecnico → SEO Manager.</p></section></div>';
     }
@@ -89,8 +97,8 @@ function tpsSeoAnalytics(TpsSeoManager $m, array $q, string $section = 'analytic
     $h .= tpsSeoAudience($r, $p);
 
     $h .= '<section class="panel"><h2>Andamento giornaliero</h2>' . TpsSeoUi::chart($daysList, [
-        ['label' => 'Visitatori', 'cls' => 's1', 'values' => $series('visitors')],
-        ['label' => 'Pagine viste', 'cls' => 's2', 'values' => $series('views')],
+        ['label' => 'Visitatori', 'cls' => 's1', 'values' => array_map(fn($d) => (float)$d['visitors'], $daily)],
+        ['label' => 'Pagine viste', 'cls' => 's2', 'values' => array_map(fn($d) => (float)$d['views'], $daily)],
     ]) . '</section>';
 
     // canali e fonti
@@ -130,20 +138,60 @@ function tpsSeoAnalytics(TpsSeoManager $m, array $q, string $section = 'analytic
     return $h . '</div>';
 }
 
-/** Totali grezzi HTTP: visibili anche in assenza di visite filtrate. */
-function tpsSeoHttpPanel(TpsSeoReport $r, array $p): string
+/** Byte in forma leggibile (kB, MB, GB). */
+function tpsSeoBytes(int $b): string
 {
-    $t = $r->httpTotals($p['from'], $p['to']);
-    $h = '<section class="panel"><h2>Accessi totali al server (richieste HTTP)</h2><p>Fonte: log del sito web. Include pagine, file statici, bot, accessi al backend e risposte di errore. Non equivale al numero di visitatori.</p>';
-    if (!$t['scanned_at']) return $h . '<p class="empty">Totali non ancora importati: saranno disponibili dopo la prossima lettura del log.</p></section>';
-    $h .= '<div class="seo-cockpit">'
-        . TpsSeoUi::tile('Richieste HTTP totali', TpsSeoUi::n($t['requests']), '', [], 'nel periodo selezionato', true, false, 'blue', 'eye')
-        . TpsSeoUi::tile('Di cui bot', TpsSeoUi::n($t['bots']), '', [], 'riconosciuti dal log', false, false, 'violet', 'bot')
-        . TpsSeoUi::tile('Di cui backend', TpsSeoUi::n($t['backend']), '', [], '', false, false, 'aqua', 'layers')
-        . TpsSeoUi::tile('Di cui errori 4xx/5xx', TpsSeoUi::n($t['errors']), '', [], '', false, false, 'orange', 'alert') . '</div>';
-    $h .= '<p class="seo-note">Le sottocategorie possono sovrapporsi. Prima richiesta importata: ' . TpsSeoUi::e($t['first'] ?? 'nessuna') . '. Ultima lettura: ' . TpsSeoUi::e($t['scanned_at']) . '. Sono inclusi solo i log disponibili; gli archivi non accessibili non sono conteggiati.' . ($t['pending'] ? ' Importazione ancora in corso.' : '') . '</p>';
-    $rows = array_map(fn($d) => [TpsSeoUi::e($d['day']), TpsSeoUi::n((int)$d['requests']), TpsSeoUi::n((int)$d['bots']), TpsSeoUi::n((int)$d['backend']), TpsSeoUi::n((int)$d['errors'])], $r->httpDaily($p['from'], $p['to']));
-    return $h . TpsSeoUi::table(['Giorno', 'Totale richieste', 'Bot', 'Backend', 'Errori'], $rows, 'Nessuna richiesta importata nel periodo.') . '</section>';
+    foreach (['GB' => 1 << 30, 'MB' => 1 << 20, 'kB' => 1 << 10] as $u => $d) if ($b >= $d) return TpsSeoUi::n($b / $d, $b >= 10 * $d ? 0 : 1) . ' ' . $u;
+    return TpsSeoUi::n($b) . ' B';
+}
+
+/** Scheda "Accessi totali (log)": ogni riga valida del log di Apache, senza filtri. */
+function tpsSeoAccessi(TpsSeoReport $r, array $p): string
+{
+    $now = $r->hitsByKind($p['from'], $p['to']); $prev = $r->hitsByKind($p['pfrom'], $p['pto']);
+    $first = $r->hitsFirstDay();
+    if (!$now && !$prev) return '<section class="panel"><p class="empty">Nessun accesso registrato ancora. I totali arrivano con la lettura oraria del log del server; al primo giro si recuperano anche le righe del log già lette.</p></section>';
+    $sum = static fn(array $k, string $c) => array_sum(array_map(fn($x) => (int)$x[$c], $k));
+    $tot = $sum($now, 'hits'); $ptot = $sum($prev, 'hits');
+    $daysList = TpsSeoReport::days($p['from'], $p['to']);
+    $daily = $r->hitsDaily($p['from'], $p['to']);
+    $series = fn(string $k) => array_map(fn($d) => (float)($daily[$d][$k] ?? 0), $daysList);
+    $clients = array_sum(array_map(fn($x) => $x['clients'], $daily));
+    $pclients = array_sum(array_map(fn($x) => $x['clients'], $r->hitsDaily($p['pfrom'], $p['pto'])));
+    $err5 = $sum($now, 's5xx'); $err4 = $sum($now, 's4xx');
+    $bytes = $sum($now, 'bytes');
+    $active = array_values(array_filter($daysList, fn($d) => isset($daily[$d])));
+    $avg = $active ? $tot / count($active) : 0;
+    $h = '<div class="seo-cockpit">'
+        . TpsSeoUi::tile('Richieste totali', TpsSeoUi::n($tot), TpsSeoUi::delta($tot, $ptot) . ' sul periodo precedente', $series('hits'), 'ogni riga del log: pagine, file, bot, pannello', true, false, 'blue', 'layers')
+        . TpsSeoUi::tile('Media al giorno', TpsSeoUi::n($avg), '', [], count($active) . ' giorni con dati', false, false, 'violet', 'arrow')
+        . TpsSeoUi::tile('Indirizzi diversi', TpsSeoUi::n($clients), TpsSeoUi::delta($clients, $pclients), $series('clients'), 'somma dei valori giornalieri, bot compresi', false, false, 'aqua', 'users')
+        . TpsSeoUi::tile('Dati trasferiti', tpsSeoBytes($bytes), '', [], 'byte inviati dal server', false, false, 'green', 'monitor')
+        . '<section class="panel seo-tile tile-red"><header>' . TpsSeoUi::icon('alert', $err5 ? 'red' : 'green') . '<h2>Errori del server (5xx)</h2></header><p class="seo-tile-value">' . TpsSeoUi::n($err5) . '</p><p class="seo-tile-meta">'
+        . ($err5 === 0 ? TpsSeoUi::status('good', 'nessun errore') : TpsSeoUi::status($err5 > 20 ? 'serious' : 'warning', 'risposte con errore del server')) . ' · ' . TpsSeoUi::n($err4) . ' richieste 4xx</p></section>'
+        . '</div>';
+    $tones = ['page' => 'blue', 'file' => 'violet', 'bot' => 'orange', 'staff' => 'aqua', 'panel' => 'yellow'];
+    $icons = ['page' => 'eye', 'file' => 'layers', 'bot' => 'bot', 'staff' => 'users', 'panel' => 'monitor'];
+    $parts = []; $rank = []; $rows = [];
+    foreach (TpsSeoAccessLog::KINDS as $k => $label) {
+        $x = $now[$k] ?? ['hits' => 0, 's2xx' => 0, 's3xx' => 0, 's4xx' => 0, 's5xx' => 0, 'bytes' => 0];
+        $parts[] = ['label' => $label, 'value' => (float)$x['hits'], 'cls' => 'tone-' . $tones[$k]];
+        $rank[] = ['label' => $label, 'value' => (float)$x['hits'], 'max' => (float)max(1, $tot), 'tone' => $tones[$k], 'icon' => $icons[$k], 'text' => '<strong>' . TpsSeoUi::pct($x['hits'] / max(1, $tot), 0) . '</strong> <span class="seo-muted">' . TpsSeoUi::n($x['hits']) . '</span>'];
+        $rows[] = ['<strong>' . TpsSeoUi::e($label) . '</strong>', TpsSeoUi::n($x['hits']), TpsSeoUi::pct($x['hits'] / max(1, $tot), 0), TpsSeoUi::n($x['s2xx']), TpsSeoUi::n($x['s3xx']),
+            $x['s4xx'] ? '<span class="seo-warn">' . TpsSeoUi::n($x['s4xx']) . '</span>' : '0', $x['s5xx'] ? '<span class="seo-err">' . TpsSeoUi::n($x['s5xx']) . '</span>' : '0', tpsSeoBytes($x['bytes'])];
+    }
+    $rows[] = ['<strong>Totale</strong>', '<strong>' . TpsSeoUi::n($tot) . '</strong>', '100%', TpsSeoUi::n($sum($now, 's2xx')), TpsSeoUi::n($sum($now, 's3xx')), TpsSeoUi::n($err4), TpsSeoUi::n($err5), tpsSeoBytes($bytes)];
+    usort($rank, fn($a, $b) => $b['value'] <=> $a['value']);
+    $h .= '<section class="panel"><h2>Di chi sono le richieste</h2>' . TpsSeoUi::segbar($parts, 'richieste', false) . TpsSeoUi::rankList($rank) . '</section>';
+    $h .= '<section class="panel"><h2>Andamento giornaliero</h2>' . TpsSeoUi::chart($daysList, [
+        ['label' => 'Richieste totali', 'cls' => 's1', 'values' => $series('hits')],
+        ['label' => 'Da persone (pagine e file)', 'cls' => 's2', 'values' => $series('people')],
+        ['label' => 'Da bot', 'cls' => 's3', 'values' => $series('bots')],
+    ]) . '</section>';
+    $h .= '<section class="panel"><h2>Dettaglio per tipo ed esito</h2>' . TpsSeoUi::table(['Tipo', 'Richieste', 'Quota', '2xx', '3xx', '4xx', '5xx', 'Dati'], $rows)
+        . '<p class="seo-note">Conta ogni riga valida del log di Apache, senza filtri. Le «Visite» della scheda accanto sono solo le pagine viste da persone (esito 200/304, squadra esclusa). «Squadra» sono le visite al sito di chi ha aperto il pannello lo stesso giorno. «Indirizzi diversi»: impronta di IP e browser con il sale del giorno, nessun IP salvato.'
+        . ($first ? ' Dati disponibili dal ' . TpsSeoUi::e(TpsSeoUi::date($first)) . '.' : '') . '</p></section>';
+    return $h;
 }
 
 /** Pubblico: iscritti alla newsletter (servizio del plugin Newsletter) e campagne UTM (newsletter e social). */
@@ -290,8 +338,8 @@ function tpsSeoOtherSources(TpsSeoManager $m, TpsSeoReport $r, array $p): string
             $hits = (int)array_sum(array_map(fn($b) => ($cat[$b['bot']] ?? '') === 'ai' ? (int)$b['hits'] : 0, $r->bots($p['from'], $p['to'])));
             return TpsSeoUi::tile('Arrivi dalle AI', TpsSeoUi::n($views), '', [], TpsSeoUi::n($hits) . ' letture dei crawler AI (ChatGPT, Claude, Perplexity…)', false, false, 'magenta', 'spark');
         })();
-    $h .= isset($bl['summary']['referring_domains']) ? TpsSeoUi::tile('Siti che linkano ' . tpsSeoSiteName(), TpsSeoUi::n((int)$bl['summary']['referring_domains']), '', [], TpsSeoUi::n((int)($bl['summary']['backlinks'] ?? 0)) . ' link · rapporto del ' . substr((string)($bl['generated_at'] ?? ''), 0, 10), false, false, 'orange', 'link')
-        : '<section class="panel seo-tile tile-orange"><header>' . TpsSeoUi::icon('link', 'orange') . '<h2>Siti che linkano ' . TpsSeoUi::e(tpsSeoSiteName()) . '</h2></header><p class="seo-muted">Primo rapporto mensile in arrivo.</p></section>';
+    $h .= isset($bl['summary']['referring_domains']) ? TpsSeoUi::tile('Siti che linkano uPakk', TpsSeoUi::n((int)$bl['summary']['referring_domains']), '', [], TpsSeoUi::n((int)($bl['summary']['backlinks'] ?? 0)) . ' link · rapporto del ' . substr((string)($bl['generated_at'] ?? ''), 0, 10), false, false, 'orange', 'link')
+        : '<section class="panel seo-tile tile-orange"><header>' . TpsSeoUi::icon('link', 'orange') . '<h2>Siti che linkano uPakk</h2></header><p class="seo-muted">Primo rapporto mensile in arrivo.</p></section>';
     return $h . '</div>';
 }
 
@@ -385,7 +433,7 @@ function tpsSeoTabAi(TpsSeoManager $m, TpsSeoReport $r, array $p, string $base, 
         . TpsSeoUi::rankList(array_map(fn($b) => ['label' => $b['bot'], 'value' => (float)$b['hits'], 'max' => (float)$maxB, 'tone' => $tones[$b['bot']] ?? 'blue', 'icon' => 'bot', 'text' => '<strong>' . TpsSeoUi::n((int)$b['hits']) . '</strong> <span class="seo-muted">richieste · ' . TpsSeoUi::n((int)$b['pages']) . ' pagine</span>'], $aiBots))
         . '</section><section class="panel seo-wide"><h2>Visite arrivate dalle AI</h2>'
         . TpsSeoUi::rankList(array_map(fn($x) => ['label' => $x['source'], 'value' => (float)$x['views'], 'max' => (float)max(1, ...array_map(fn($y) => (int)$y['views'], $refs)), 'tone' => 'aqua', 'icon' => 'spark', 'text' => '<strong>' . TpsSeoUi::n((int)$x['views']) . '</strong> <span class="seo-muted">ingressi</span>'], $refs))
-        . '<p class="seo-note">ChatGPT, Perplexity, Gemini, Copilot, Claude: persone che hanno cliccato un link a ' . TpsSeoUi::e(tpsSeoSiteName()) . ' dentro una risposta.</p></section></div>';
+        . '<p class="seo-note">ChatGPT, Perplexity, Gemini, Copilot, Claude: persone che hanno cliccato un link a uPakk dentro una risposta.</p></section></div>';
     // rapporto OpenSEO visibilità AI
     if ($ai) {
         $prompts = (array)($ai['prompts'] ?? []);
@@ -393,21 +441,21 @@ function tpsSeoTabAi(TpsSeoManager $m, TpsSeoReport $r, array $p, string $base, 
         foreach ($prompts as $pr) foreach ((array)($pr['engines'] ?? []) as $e => $v) $engines[$e] = true;
         $engines = array_keys($engines);
         $cell = fn($v) => !is_array($v) ? '<span class="seo-muted">—</span>' : (!empty($v['cited']) ? TpsSeoUi::status('good', 'citato') : (!empty($v['mentioned']) ? TpsSeoUi::status('warning', 'nominato') : '<span class="seo-muted">no</span>'));
-        $h .= '<section class="panel"><h2>Le AI citano ' . TpsSeoUi::e(tpsSeoSiteName()) . '? (rapporto del ' . TpsSeoUi::e(substr((string)($ai['generated_at'] ?? ''), 0, 10)) . ')</h2><p class="seo-note">Domande che un utente farebbe a un assistente AI; "citato" = link a upakk.com nella risposta, "nominato" = marchio senza link. Fonte: OpenSEO, una volta al mese.</p>'
+        $h .= '<section class="panel"><h2>Le AI citano uPakk? (rapporto del ' . TpsSeoUi::e(substr((string)($ai['generated_at'] ?? ''), 0, 10)) . ')</h2><p class="seo-note">Domande che un utente farebbe a un assistente AI; "citato" = link a upakk.com nella risposta, "nominato" = marchio senza link. Fonte: OpenSEO, una volta al mese.</p>'
             . TpsSeoUi::table(array_merge(['Domanda'], array_map('ucfirst', $engines)), array_map(fn($pr) => array_merge([TpsSeoUi::e((string)($pr['prompt'] ?? ''))], array_map(fn($e) => $cell($pr['engines'][$e] ?? null), $engines)), $prompts));
         if (!empty($ai['competitors'])) $h .= '<h3>Chi viene citato al posto nostro</h3>' . TpsSeoUi::table(['Sito', 'Citazioni'], array_map(fn($c) => [TpsSeoUi::e((string)($c['domain'] ?? '')), TpsSeoUi::n((int)($c['mentions'] ?? 0))], array_slice((array)$ai['competitors'], 0, 12)));
         $h .= '</section>';
-    } else $h .= '<section class="panel"><h2>Citazioni nelle risposte delle AI</h2><p>Gratis: <strong>Bing Webmaster Tools → AI Performance</strong> mostra quante volte le pagine di ' . TpsSeoUi::e(tpsSeoSiteName()) . ' sono citate nelle risposte di Copilot e di Bing. Il controllo su ChatGPT, Gemini, Perplexity e Claude con OpenSEO è a pagamento (circa 3.500 crediti per 12 domande): si attiva solo su decisione del titolare e compare qui.</p><p><a class="seo-url" href="https://www.bing.com/webmasters/aiperformance?siteUrl=' . TpsSeoUi::e(rawurlencode($m->settings()['bing_site'])) . '" target="_blank" rel="noopener noreferrer">Apri AI Performance su Bing ↗</a></p></section>';
+    } else $h .= '<section class="panel"><h2>Citazioni nelle risposte delle AI</h2><p>Gratis: <strong>Bing Webmaster Tools → AI Performance</strong> mostra quante volte le pagine di uPakk sono citate nelle risposte di Copilot e di Bing. Il controllo su ChatGPT, Gemini, Perplexity e Claude con OpenSEO è a pagamento (circa 3.500 crediti per 12 domande): si attiva solo su decisione del titolare e compare qui.</p><p><a class="seo-url" href="https://www.bing.com/webmasters/aiperformance?siteUrl=' . TpsSeoUi::e(rawurlencode($m->settings()['bing_site'])) . '" target="_blank" rel="noopener noreferrer">Apri AI Performance su Bing ↗</a></p></section>';
     // rapporto backlink
     if ($bl) {
         $s = (array)($bl['summary'] ?? []);
         $h .= '<div class="seo-cockpit">'
             . TpsSeoUi::tile('Siti che linkano', TpsSeoUi::n((int)($s['referring_domains'] ?? 0)), isset($s['prev_referring_domains']) ? TpsSeoUi::delta((float)$s['referring_domains'], (float)$s['prev_referring_domains']) : '', [], 'domini diversi', false, false, 'orange', 'link')
-            . TpsSeoUi::tile('Link totali', TpsSeoUi::n((int)($s['backlinks'] ?? 0)), '', [], 'verso ' . (function_exists('webCoreSiteDefinition') ? (string)webCoreSiteDefinition()['domain'] : 'il sito'), false, false, 'violet', 'share')
+            . TpsSeoUi::tile('Link totali', TpsSeoUi::n((int)($s['backlinks'] ?? 0)), '', [], 'verso upakk.com', false, false, 'violet', 'share')
             . TpsSeoUi::tile('Nuovi nel mese', TpsSeoUi::n(count((array)($bl['new'] ?? []))), '', [], '', false, false, 'green', 'spark')
             . TpsSeoUi::tile('Persi nel mese', TpsSeoUi::n(count((array)($bl['lost'] ?? []))), '', [], '', false, false, 'red', 'alert')
             . '</div>';
-        $h .= '<section class="panel"><h2>Siti che linkano ' . TpsSeoUi::e(tpsSeoSiteName()) . ' (rapporto del ' . TpsSeoUi::e(substr((string)($bl['generated_at'] ?? ''), 0, 10)) . ')</h2>'
+        $h .= '<section class="panel"><h2>Siti che linkano uPakk (rapporto del ' . TpsSeoUi::e(substr((string)($bl['generated_at'] ?? ''), 0, 10)) . ')</h2>'
             . TpsSeoUi::table(['Sito', 'Pagina che linka', 'Testo del link', 'Visto dal'], array_map(fn($x) => [TpsSeoUi::e((string)($x['domain'] ?? '')), isset($x['url']) ? '<a class="seo-url" href="' . TpsSeoUi::e((string)$x['url']) . '" target="_blank" rel="noopener noreferrer nofollow">' . TpsSeoUi::e(mb_substr((string)$x['url'], 0, 70)) . '</a>' : '—', TpsSeoUi::e((string)($x['anchor'] ?? '')), TpsSeoUi::e(substr((string)($x['first_seen'] ?? ''), 0, 10))], array_slice((array)($bl['top'] ?? []), 0, 50)), 'Ancora nessun link da altri siti: è il prossimo lavoro (consorzi, Pro Loco, associazioni, stampa locale).')
             . '</section>';
     }
@@ -665,6 +713,65 @@ function tpsSeoTechnical(TpsSeoManager $m): string
 
     $h = TpsSeoUi::css() . '<div class="seo"><h2>SEO Manager</h2><p>Raccoglie i dati per le sezioni <strong>Analytics</strong> e <strong>SEO</strong> del pannello operativo. Apri una fonte per vederne le impostazioni. Lavori automatici: log del server ogni ora, tutte le altre fonti ogni notte (PageSpeed una volta a settimana).</p><div class="seo-provs">';
 
+    // API di lettura per Muse: chiave Bearer gestita qui, senza terminale.
+    $apiKeys = tpsSeoAnalyticsKeys($m);
+    if ($apiKeys === null) {
+        $h .= tpsSeoProvider('analytics-api', 'API di lettura per Muse', 'err', 'non disponibile',
+            'endpoint backend/analytics-api.php non trovato',
+            '<p class="seo-steps">Il file del Core <code>backend/analytics-api-core.php</code> non è raggiungibile da questo pannello: pubblica di nuovo il sito o verifica l\'installazione.</p>',
+            true, null);
+    } else {
+        $apiBody = '<p class="seo-steps">Endpoint in sola lettura <code>/backend/analytics-api.php</code> sui dati Analytics/SEO già raccolti, per Muse. '
+            . 'La chiave si genera qui: compare in questo riquadro e va copiata subito nel flusso sicuro di Muse, mai in chat, email o repository. '
+            . 'Resta visibile per 10 minuti o finché non la chiudi; sul server resta solo l\'hash. Generarne una nuova ruota la chiave: la precedente resta valida come seconda chiave finché non revochi o ruoti di nuovo.</p>';
+        $onceKey = tpsSeoAnalyticsKeyOnce();
+        if ($onceKey !== null) {
+            // Campo a tutta larghezza con la chiave intera visibile (a capo, senza
+            // scorrimento orizzontale) e copia con fallback. Stili e script stanno
+            // negli asset del plugin (assets/seo.css, assets/seo-key.js): la CSP
+            // del pannello (style-src/script-src 'self') blocca inline, ed e' per
+            // questo che campo e pulsante copia non funzionavano (20/12/2026).
+            $keyJs = dirname(__DIR__) . '/assets/seo-key.js';
+            $keyJsV = is_file($keyJs) ? substr(hash_file('sha256', $keyJs), 0, 10) : '0';
+            $apiBody .= '<div class="seo-key-once" role="alert"><p><strong>Chiave API da copiare ora</strong> — incollala nel flusso sicuro di Muse, poi chiudi questo avviso. '
+                . 'Se ricarichi la pagina resta visibile per 10 minuti dalla generazione.</p>'
+                . '<label class="seo-key-label">Chiave API'
+                . '<textarea class="seo-key-value" readonly rows="3" spellcheck="false" autocomplete="off">'
+                . TpsSeoUi::e($onceKey) . '</textarea></label>'
+                . '<p class="seo-key-actions">'
+                . '<button type="button" class="seo-key-copy">Copia la chiave</button>'
+                . '<span class="seo-key-copy-status" role="status" aria-live="polite"></span></p>'
+                . '<script defer src="./?plugin_asset=tps-seo-manager/seo-key.js&amp;v=' . $keyJsV . '"></script>'
+                . tpsSeoTechForm('seo_analytics_key_dismiss', '', 'Ho copiato la chiave, chiudi', false)
+                . '</div>';
+        }
+        if ($apiKeys !== []) {
+            $apiBody .= '<ul class="seo-steps">' . implode('', array_map(
+                fn($k, $i) => '<li>Chiave ' . ($i === 0 ? 'corrente' : 'precedente') . ' · ID chiave (non è la chiave) <code>' . TpsSeoUi::e($k['id']) . '</code> · creata ' . TpsSeoUi::e($k['created_at']) . '</li>',
+                $apiKeys, array_keys($apiKeys))) . '</ul>';
+        }
+        $apiBody .= tpsSeoTechForm('seo_analytics_key_generate', '', $apiKeys === [] ? 'Genera la chiave API' : 'Ruota la chiave API', true);
+        if ($apiKeys !== []) {
+            $apiBody .= tpsSeoTechForm('seo_analytics_key_revoke',
+                '<label><input type="checkbox" name="confirm" value="yes" required> Confermo: revoca tutte le chiavi, Muse non potrà più leggere i dati finché non ne genero una nuova</label>',
+                'Revoca le chiavi API', true);
+        }
+        $h .= tpsSeoProvider('analytics-api', 'API di lettura per Muse', $apiKeys === [] ? 'warn' : 'ok',
+            $apiKeys === [] ? 'chiave non generata' : count($apiKeys) . ' chiave/i attiva/e',
+            $apiKeys === [] ? 'genera la chiave per collegare Muse ai dati' : 'ID chiave corrente (non è la chiave) ' . TpsSeoUi::e($apiKeys[0]['id']) . ' · creata ' . TpsSeoUi::e($apiKeys[0]['created_at']),
+            $apiBody, $apiKeys === [] || tpsSeoAnalyticsKeyOnce() !== null, null);
+    }
+
+
+    // Audit giornaliero (0.6.0)
+    $aud = $m->readJson('audit-state.json');
+    $audLast = $m->db->rows('SELECT started_at, ok, message FROM ' . $m->db->t('runs') . " WHERE job='audit' ORDER BY id DESC LIMIT 1")[0] ?? null;
+    $h .= tpsSeoProvider('audit', 'Audit giornaliero via email', $audLast && !(int)$audLast['ok'] ? 'err' : ($aud ? 'ok' : 'off'), $aud ? 'ultimo audit: ' . TpsSeoUi::date((string)$aud['day']) : 'non ancora inviato',
+        'all\'Amministratore tecnico, ogni giorno dalle 01:00 (ora italiana)',
+        '<p class="seo-steps">Ogni giorno, al primo passaggio del cron dopo le 01:00 ora italiana, l\'Amministratore tecnico riceve un\'email con i dati del giorno precedente: visite, accessi totali dal log, bot, pagine non trovate, Search Console, Bing, salute del sito, velocità ed eventuali errori dei lavori. Si usa l\'SMTP del Core; se l\'invio fallisce si riprova all\'ora successiva.</p>'
+        . ($audLast ? '<p class="seo-muted">Ultimo tentativo: ' . TpsSeoUi::e(substr((string)$audLast['started_at'], 0, 16)) . ' UTC · ' . TpsSeoUi::e(mb_substr((string)$audLast['message'], 0, 200)) . '</p>' : '')
+        . tpsSeoTechForm('seo_audit_send', '', 'Invia adesso l\'audit di ieri', false), false, null);
+
     // Log del server
     $logOk = $log !== null && is_readable($log);
     $h .= tpsSeoProvider('log', 'Log del server (Analytics)', $logOk ? 'ok' : 'err', $logOk ? 'collegato' : 'non trovato',
@@ -744,69 +851,6 @@ function tpsSeoTechnical(TpsSeoManager $m): string
         . $runs(['health' => 'Controlla salute del sito'])
         . $set('health', $in('Cartella del sito', 'docroot', $s['docroot'], ' maxlength="400"') . $in('Lingue del sito (hreflang attesi)', 'langs', $s['langs'], ' maxlength="40"')),
         !$sm || $recent($last('health')), $last('health'));
-
-    // API di lettura per Muse: chiave Bearer gestita qui, senza terminale.
-    $apiKeys = tpsSeoAnalyticsKeys($m);
-    if ($apiKeys === null) {
-        $h .= tpsSeoProvider('analytics-api', 'API di lettura per Muse', 'err', 'non disponibile',
-            'endpoint backend/analytics-api.php non trovato',
-            '<p class="seo-steps">Il file del Core <code>backend/analytics-api-core.php</code> non è raggiungibile da questo pannello: pubblica di nuovo il sito o verifica l\'installazione.</p>',
-            true, null);
-    } else {
-        $apiBody = '<p class="seo-steps">Endpoint in sola lettura <code>/backend/analytics-api.php</code> sui dati Analytics/SEO già raccolti, per Muse. '
-            . 'La chiave si genera qui: compare in questo riquadro e va copiata subito nel flusso sicuro di Muse, mai in chat, email o repository. '
-            . 'Resta visibile per 10 minuti o finché non la chiudi; sul server resta solo l\'hash. Generarne una nuova ruota la chiave: la precedente resta valida come seconda chiave finché non revochi o ruoti di nuovo.</p>';
-        $onceKey = tpsSeoAnalyticsKeyOnce();
-        if ($onceKey !== null) {
-            // Campo a tutta larghezza con la chiave intera visibile (a capo, senza
-            // scorrimento orizzontale) e copia con fallback. Stili e script stanno
-            // negli asset del plugin (assets/seo.css, assets/seo-key.js): la CSP
-            // del pannello (style-src/script-src 'self') blocca inline, ed e' per
-            // questo che campo e pulsante copia non funzionavano (20/12/2026).
-            $keyJs = dirname(__DIR__) . '/assets/seo-key.js';
-            $keyJsV = is_file($keyJs) ? substr(hash_file('sha256', $keyJs), 0, 10) : '0';
-            $apiBody .= '<div class="seo-key-once" role="alert"><p><strong>Chiave API da copiare ora</strong> — incollala nel flusso sicuro di Muse, poi chiudi questo avviso. '
-                . 'Se ricarichi la pagina resta visibile per 10 minuti dalla generazione.</p>'
-                . '<label class="seo-key-label">Chiave API'
-                . '<textarea class="seo-key-value" readonly rows="3" spellcheck="false" autocomplete="off">'
-                . TpsSeoUi::e($onceKey) . '</textarea></label>'
-                . '<p class="seo-key-actions">'
-                . '<button type="button" class="seo-key-copy">Copia la chiave</button>'
-                . '<span class="seo-key-copy-status" role="status" aria-live="polite"></span></p>'
-                . '<script defer src="./?plugin_asset=tps-seo-manager/seo-key.js&amp;v=' . $keyJsV . '"></script>'
-                . tpsSeoTechForm('seo_analytics_key_dismiss', '', 'Ho copiato la chiave, chiudi', false)
-                . '</div>';
-        }
-        if ($apiKeys !== []) {
-            $apiBody .= '<ul class="seo-steps">' . implode('', array_map(
-                fn($k, $i) => '<li>Chiave ' . ($i === 0 ? 'corrente' : 'precedente') . ' · ID chiave (non è la chiave) <code>' . TpsSeoUi::e($k['id']) . '</code> · creata ' . TpsSeoUi::e($k['created_at']) . '</li>',
-                $apiKeys, array_keys($apiKeys))) . '</ul>';
-        }
-        $apiBody .= tpsSeoTechForm('seo_analytics_key_generate', '', $apiKeys === [] ? 'Genera la chiave API' : 'Ruota la chiave API', true);
-        if ($apiKeys !== []) {
-            $apiBody .= tpsSeoTechForm('seo_analytics_key_revoke',
-                '<label><input type="checkbox" name="confirm" value="yes" required> Confermo: revoca tutte le chiavi, Muse non potrà più leggere i dati finché non ne genero una nuova</label>',
-                'Revoca le chiavi API', true);
-        }
-        $h .= tpsSeoProvider('analytics-api', 'API di lettura per Muse', $apiKeys === [] ? 'warn' : 'ok',
-            $apiKeys === [] ? 'chiave non generata' : count($apiKeys) . ' chiave/i attiva/e',
-            $apiKeys === [] ? 'genera la chiave per collegare Muse ai dati' : 'ID chiave corrente (non è la chiave) ' . TpsSeoUi::e($apiKeys[0]['id']) . ' · creata ' . TpsSeoUi::e($apiKeys[0]['created_at']),
-            $apiBody, $apiKeys === [] || tpsSeoAnalyticsKeyOnce() !== null, null);
-    }
-
-
-    $audit = new TpsSeoAudit($m);
-    $to = $audit->recipient();
-    $as = $m->readJson('audit-state.json');
-    $preview = $audit->report(TpsSeoAudit::day(new DateTimeImmutable('now')));
-    $h .= tpsSeoProvider('audit', 'Audit giornaliero via email', $audit->enabled() ? 'ok' : 'off', $audit->enabled() ? 'autorizzato' : 'da autorizzare',
-        '01:00 Europe/Rome · dati del giorno precedente',
-        '<p>Canale: SMTP del Core. Destinatario AT: ' . TpsSeoUi::e($to ?: 'non disponibile') . '. Nessun allegato. Ultimo esito: ' . TpsSeoUi::e(($as['day'] ?? 'mai') . ' ' . ($as['status'] ?? '')) . '.</p>'
-        . '<p>Anteprima completa con i dati oggi disponibili. Le cifre, i giorni e gli esiti si aggiornano a ogni invio; i dati SEO ritardati sono segnalati.</p><p><strong>Oggetto:</strong> ' . TpsSeoUi::e($preview['subject']) . '</p><pre>' . TpsSeoUi::e($preview['body']) . '</pre>'
-        . ($audit->enabled()
-            ? tpsSeoTechForm('seo_audit_config', '<input type="hidden" name="enable" value="0">', 'Disattiva invii ricorrenti', true)
-            : ($to !== '' ? tpsSeoTechForm('seo_audit_config', '<input type="hidden" name="enable" value="1"><input type="hidden" name="recipient" value="' . TpsSeoUi::e($to) . '"><p>Confermo gli invii automatici ricorrenti all’indirizzo indicato.</p>', 'Autorizza invii giornalieri', true) : '')),
-        !$audit->enabled(), null);
 
     $h .= '</div><details class="seo-prov seo-prov-off" open><summary><span class="seo-prov-name">Ultimi lavori</span></summary><div class="seo-prov-body">'
         . TpsSeoUi::table(['Quando (UTC)', 'Lavoro', 'Esito', 'Dettaglio'], array_map(fn($x) => [TpsSeoUi::e(substr((string)$x['started_at'], 0, 16)), TpsSeoUi::e($x['job']), (int)$x['ok'] ? '<span class="seo-ok">✓ OK</span>' : '<span class="seo-err">✕ Errore</span>', TpsSeoUi::e($x['message'])], $r->runs(20)), 'Nessun lavoro eseguito.')
@@ -922,7 +966,6 @@ function tpsSeoTechDo(TpsSeoManager $m, string $action, array $post): string
                 unset($_SESSION['seo_analytics_key_once']);
                 return 'Chiavi API revocate. L\'endpoint risponde 503 not_configured finché non generi una nuova chiave.';
             } catch (Throwable $e) { return 'Non riuscita: ' . mb_substr($e->getMessage(), 0, 300); }
-        case 'seo_settings':
         case 'seo_settings':
             try { $m->saveSettings(array_intersect_key($post, TpsSeoManager::DEFAULTS)); return 'Impostazioni salvate.'; }
             catch (Throwable $e) { return 'Non salvate: ' . $e->getMessage(); }

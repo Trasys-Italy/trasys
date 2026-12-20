@@ -1,126 +1,189 @@
 <?php
 declare(strict_types=1);
-/** Audit giornaliero: solo aggregati e destinatario AT verificato nel Core. */
+/**
+ * TPS SEO Manager — audit giornaliero per l'Amministratore tecnico (0.6.0).
+ * Ogni giorno dalle 01:00 (ora italiana), al primo passaggio del cron del Core, un'email di solo testo
+ * con i dati del giorno precedente: visite, accessi totali dal log, bot, 404, Search Console, Bing, salute del sito, velocità, lavori.
+ * Destinatario: l'Amministratore tecnico, indirizzo letto dal Core ($tps->mailAdmin, Runtime 1.7).
+ */
 final class TpsSeoAudit
 {
     public const TZ = 'Europe/Rome';
-    public function __construct(private readonly TpsSeoManager $m) {}
+    public const HOUR = 1;
+    private const MAX = 7900; // limite del Core per il testo: 8000 caratteri
 
-    public function recipient(): string
+    /** Giorno da riepilogare se l'audit è dovuto adesso, altrimenti null. */
+    public static function due(TpsSeoManager $m, ?DateTimeImmutable $now = null): ?string
     {
-        try { $to = trim((string)$this->m->db->one('SELECT email FROM twc_admin WHERE id=1')); }
-        catch (Throwable) { return ''; }
-        return filter_var($to, FILTER_VALIDATE_EMAIL) && !preg_match('/[\r\n]/', $to) ? $to : '';
+        $now = ($now ?? new DateTimeImmutable('now'))->setTimezone(new DateTimeZone(self::TZ));
+        if ((int)$now->format('G') < self::HOUR) return null;
+        $day = $now->modify('-1 day')->format('Y-m-d');
+        return (string)($m->readJson('audit-state.json')['day'] ?? '') >= $day ? null : $day;
     }
 
-    public static function day(DateTimeImmutable $now): string
+    /**
+     * Prepara i dati (log fino a ora, salute del sito se più vecchia di 12 ore) e invia con $send(oggetto, testo).
+     * Lo stato si scrive solo dopo un invio riuscito: se l'invio fallisce si riprova al passaggio successivo del cron.
+     */
+    public static function run(TpsSeoManager $m, string $day, callable $send): string
     {
-        return $now->setTimezone(new DateTimeZone(self::TZ))->modify('-1 day')->format('Y-m-d');
-    }
-
-    public function enabled(): bool
-    {
-        $to = $this->recipient();
-        return $to !== '' && ($this->m->readJson('audit-config.json')['recipient'] ?? '') === $to;
-    }
-
-    public function configure(bool $enabled, string $confirmed): void
-    {
-        $to = $this->recipient();
-        if ($enabled && ($to === '' || $confirmed !== $to)) throw new RuntimeException('Destinatario cambiato o non valido: verificare nuovamente l’anteprima.');
-        $this->m->writeJson('audit-config.json', $enabled ? ['recipient' => $to, 'confirmed_at' => gmdate('c')] : []);
-        if ($this->enabled() !== $enabled) throw new RuntimeException('Impossibile salvare la configurazione audit.');
-    }
-
-    /** Testo completo dell'email (il Core ha un limite di 8000 caratteri). */
-    public function report(string $day, array $refresh = []): array
-    {
-        $m = $this->m; $r = new TpsSeoReport($m->db); $host = $m->settings()['host'];
-        $t = $r->trafficTotals($day, $day); $http = $r->httpTotals($day, $day);
-        $subject = "$host - Audit SEO, Analytics e salute del sito - $day";
-        $lines = ["Audit giornaliero di $host", "Periodo: $day (00:00-23:59, Europe/Rome).", '', 'ANALYTICS — log del server'];
-        if ($m->settings()['timezone'] !== self::TZ) $lines[] = 'Attenzione: fuso dei dati Analytics diverso da Europe/Rome: verificare le impostazioni del log.';
-        $lines[] = "Visitatori unici: {$t['visitors']} | Pagine viste: {$t['views']} | Ingressi: {$t['entries']} | Da motori: {$t['search']}";
-        $lines[] = $http['scanned_at'] ? "Richieste HTTP totali: {$http['requests']} | Bot: {$http['bots']} | Backend: {$http['backend']} | Errori 4xx/5xx: {$http['errors']}" : 'Richieste HTTP totali: dati non ancora importati.';
-        $lines[] = 'Sottocategorie HTTP sovrapposte; non rappresentano visitatori. Copertura dal: ' . ($http['first'] ?? 'non disponibile') . '; ultima lettura: ' . ($http['scanned_at'] ?? 'mai') . ($http['pending'] ? ' (importazione incompleta)' : '') . '.';
-        if (!$http['scanned_at'] || !$http['first'] || $http['first'] > $day || $http['pending']) $lines[] = 'Attenzione: log parziali o non disponibili; zero non equivale necessariamente ad assenza di traffico.';
-        $small = static fn($v): string => mb_substr(trim(preg_replace('/\s+/u', ' ', (string)$v) ?? ''), 0, 130);
-        foreach (['Canali' => $r->channels($day, $day), 'Dispositivi' => $r->dims('device', $day, $day), 'Lingue' => $r->dims('lang', $day, $day)] as $label => $rows) {
-            $lines[] = $label . ': ' . (implode('; ', array_map(fn($x) => $small($x['channel'] ?? $x['val']) . ' ' . $x['views'], $rows)) ?: 'nessun dato');
+        $notes = [];
+        try { $m->job('log'); } catch (Throwable $e) { $notes[] = 'log del server: ' . $e->getMessage(); }
+        $lastHealth = $m->lastOk('health');
+        if ($lastHealth === null || $lastHealth < gmdate('Y-m-d H:i:s', time() - 12 * 3600)) {
+            try { $m->job('health'); } catch (Throwable $e) { $notes[] = 'salute del sito: ' . $e->getMessage(); }
         }
-        foreach (['Pagine più viste' => $r->topPages($day, $day, 5), 'Crawler' => array_slice($r->bots($day, $day), 0, 8), 'Pagine 404' => $r->notFound($day, $day, 5)] as $label => $rows) {
-            $lines[] = $label . ': ' . (implode('; ', array_map(fn($x) => $small($x['path'] ?? $x['bot']) . ' ' . ($x['views'] ?? $x['hits']), $rows)) ?: 'nessun dato');
+        [$subject, $text] = self::compose($m, $day, $notes);
+        try {
+            $send($subject, $text);
+        } catch (Throwable $e) {
+            $m->db->logRun('audit', false, 'audit del ' . $day . ' non inviato: ' . $e->getMessage(), $m->now());
+            throw $e;
         }
-        $lines[] = ''; $lines[] = 'SEO — visibilità nei motori';
-        $g = $r->gscDaily($day, $day)[$day] ?? null;
-        $lines[] = $g ? "Google Search Console ($day): clic {$g['clicks']}, impressioni {$g['impressions']}, posizione media " . round($g['position'], 1) . ($g['impressions'] ? ', CTR ' . round(100*$g['clicks']/$g['impressions'], 2) . '%' : '') : 'Google Search Console: dati del giorno non disponibili (ultimo giorno: ' . ($r->gscLastDay() ?? 'nessuno') . '). I dati Google possono arrivare in ritardo.';
-        $b = $r->bingDaily($day, $day)[$day] ?? null;
-        $lines[] = $b ? "Bing ($day): clic {$b['clicks']}, impressioni {$b['impressions']}." : 'Bing: dati del giorno non disponibili.';
-        $idx = $r->indexStatus();
-        $lines[] = $idx ? 'Indicizzazione (ultima fotografia disponibile): ' . count(array_filter($idx, fn($i) => $i['verdict'] === 'PASS')) . '/' . count($idx) . ' URL con esito PASS; ultimo controllo UTC ' . max(array_column($idx, 'checked_at')) . '.' : 'Indicizzazione: non disponibile.';
-        $in = $m->readJson('indexnow-state.json');
-        $lines[] = 'IndexNow: ultimo invio ' . ($in['sent_at'] ?? 'non disponibile') . '.';
-        foreach (['mobile','desktop'] as $device) {
-            $psi = array_values(array_filter($r->psiLatest($device), fn($p) => rtrim((string)$p['url'], '/') === rtrim($m->base(), '/')));
-            $p = $psi[0] ?? null;
-            $lines[] = $p ? "PageSpeed home $device (ultima misura UTC {$p['run_at']}): prestazioni {$p['perf']}/100, SEO {$p['seo']}/100, accessibilità {$p['a11y']}/100, LCP {$p['lcp']} ms, CLS {$p['cls']}." : "PageSpeed home $device: non disponibile.";
+        $m->writeJson('audit-state.json', ['day' => $day, 'sent_at' => $m->now()]);
+        $msg = 'audit del ' . $day . ' inviato all\'Amministratore tecnico (' . mb_strlen($text) . ' caratteri)';
+        $m->db->logRun('audit', true, $msg, $m->now());
+        return $msg;
+    }
+
+    /** @return array{0:string,1:string} oggetto e testo */
+    public static function compose(TpsSeoManager $m, string $day, array $notes = []): array
+    {
+        $r = new TpsSeoReport($m->db);
+        $n = static fn($v, int $d = 0): string => TpsSeoUi::n($v, $d);
+        $pct = static fn(float $v): string => TpsSeoUi::pct($v, 1);
+        $prevDay = (new DateTimeImmutable($day))->modify('-1 day')->format('Y-m-d');
+        $wFrom = (new DateTimeImmutable($day))->modify('-7 days')->format('Y-m-d');
+        $dLabel = (new DateTimeImmutable($day))->format('d/m/Y');
+        $host = (string)$m->settings()['host'];
+        $vs = static function (float $now, float $prev): string {
+            if ($prev == 0.0) return $now > 0 ? '(nuovo)' : '';
+            $d = ($now - $prev) / $prev * 100;
+            return '(' . ($d >= 0 ? '+' : '') . TpsSeoUi::n($d, 0) . '% sul giorno prima)';
+        };
+        $line = static fn(string $label, string $value, string $extra = ''): string => '- ' . $label . ': ' . $value . ($extra !== '' ? ' ' . $extra : '') . "\n";
+        $sec = static fn(string $t): string => "\n" . mb_strtoupper($t) . "\n" . str_repeat('-', mb_strlen($t)) . "\n";
+        $alerts = [];
+
+        // ------------------------------------------------ visite
+        $t = $r->trafficTotals($day, $day); $tp = $r->trafficTotals($prevDay, $prevDay);
+        $w = $r->trafficTotals($wFrom, $prevDay);
+        $v = $sec('Visite (persone, squadra esclusa)')
+            . $line('Visitatori unici', $n($t['visitors']), $vs($t['visitors'], $tp['visitors']))
+            . $line('Pagine viste', $n($t['views']), $vs($t['views'], $tp['views']))
+            . ($w['days'] ? $line('Media dei 7 giorni prima', $n($w['visitors'] / $w['days'], 1) . ' visitatori, ' . $n($w['views'] / $w['days'], 1) . ' pagine al giorno') : '')
+            . $line('Ingressi da fuori', $n($t['entries']), $t['entries'] ? '(' . $n($t['search']) . ' da motori di ricerca, ' . $pct($t['search'] / $t['entries']) . ')' : '');
+        $ch = $r->channels($day, $day);
+        if ($ch) $v .= '- Canali: ' . implode(', ', array_map(fn($x) => $x['channel'] . ' ' . $n((int)$x['views']), $ch)) . "\n";
+        $dev = $r->dims('device', $day, $day); $lang = $r->dims('lang', $day, $day);
+        if ($dev) $v .= '- Dispositivi: ' . implode(', ', array_map(fn($x) => (['mobile' => 'smartphone', 'desktop' => 'computer', 'tablet' => 'tablet'][$x['val']] ?? $x['val']) . ' ' . $n((int)$x['views']), $dev)) . "\n";
+        if ($lang) $v .= '- Lingue: ' . implode(', ', array_map(fn($x) => $x['val'] . ' ' . $n((int)$x['views']), $lang)) . "\n";
+        $src = $r->sources($day, $day, 8);
+        if ($src) $v .= "Fonti principali:\n" . implode('', array_map(fn($x) => '  ' . $x['source'] . ' (' . $x['channel'] . '): ' . $n((int)$x['views']) . "\n", $src));
+        $pages = $r->topPages($day, $day, 10);
+        if ($pages) $v .= "Pagine più viste:\n" . implode('', array_map(fn($x) => '  ' . $x['path'] . ': ' . $n((int)$x['views']) . ' viste, ' . $n((int)$x['entries']) . ' ingressi' . ((int)$x['search'] ? ', ' . $n((int)$x['search']) . ' da ricerca' : '') . "\n", $pages));
+        $camps = $r->campaigns($day, $day, 5);
+        if ($camps) $v .= "Campagne (UTM):\n" . implode('', array_map(fn($x) => '  ' . $x['source'] . ': ' . $n((int)$x['views']) . "\n", $camps));
+
+        // ------------------------------------------------ accessi totali
+        $hk = $r->hitsByKind($day, $day); $hkp = $r->hitsByKind($prevDay, $prevDay);
+        $sum = static fn(array $k, string $c) => array_sum(array_map(fn($x) => (int)$x[$c], $k));
+        $hd = $r->hitsDaily($day, $day)[$day] ?? ['clients' => 0];
+        $a = $sec('Accessi totali dal log del server')
+            . $line('Richieste totali', $n($sum($hk, 'hits')), $vs($sum($hk, 'hits'), $sum($hkp, 'hits')))
+            . $line('Indirizzi diversi', $n($hd['clients']))
+            . $line('Dati trasferiti', tpsSeoBytes($sum($hk, 'bytes')))
+            . $line('Esiti', '2xx ' . $n($sum($hk, 's2xx')) . ', 3xx ' . $n($sum($hk, 's3xx')) . ', 4xx ' . $n($sum($hk, 's4xx')) . ', 5xx ' . $n($sum($hk, 's5xx')));
+        foreach (TpsSeoAccessLog::KINDS as $k => $label) {
+            if (!isset($hk[$k])) continue;
+            $x = $hk[$k];
+            $a .= '  ' . $label . ': ' . $n($x['hits']) . ' (4xx ' . $n($x['s4xx']) . ', 5xx ' . $n($x['s5xx']) . ', ' . tpsSeoBytes($x['bytes']) . ")\n";
         }
-        $lines[] = ''; $lines[] = 'SALUTE DEL SITO — fotografia del controllo';
+        if (!$hk) $a .= "- Nessun accesso registrato: controllare la lettura del log nel pannello tecnico.\n";
+        if ($sum($hk, 's5xx') > 0) $alerts[] = $n($sum($hk, 's5xx')) . ' risposte con errore del server (5xx)';
+
+        // ------------------------------------------------ bot e 404
+        $bots = $r->bots($day, $day);
+        $cat = [];
+        foreach (TpsSeoAccessLog::BOTS as $name => [, $c]) $cat[$name] = $c;
+        $b = $sec('Bot e crawler');
+        $b .= $bots ? implode('', array_map(fn($x) => '- ' . $x['bot'] . ' [' . (['search' => 'motore', 'ai' => 'AI', 'other' => 'altro'][$cat[$x['bot']] ?? 'other']) . ']: ' . $n((int)$x['hits']) . ' richieste, ' . $n((int)$x['pages']) . ' pagine'
+            . ((int)$x['s4xx'] ? ', 4xx ' . $n((int)$x['s4xx']) : '') . ((int)$x['s5xx'] ? ', 5xx ' . $n((int)$x['s5xx']) : '') . "\n", array_slice($bots, 0, 12))) : "- Nessun passaggio registrato.\n";
+        if (!array_filter($bots, fn($x) => $x['bot'] === 'Google')) $alerts[] = 'Googlebot non è passato ieri';
+        $nf = $r->notFound($day, $day, 10);
+        $b .= $sec('Pagine non trovate (404)');
+        $b .= $nf ? implode('', array_map(fn($x) => '- ' . $x['path'] . ': ' . $n((int)$x['hits']) . ' richieste, ' . $n((int)$x['humans']) . ' da persone' . ($x['referer'] ? ', da ' . $x['referer'] : '') . "\n", $nf)) : "- Nessuna.\n";
+        $nfHumans = array_sum(array_map(fn($x) => (int)$x['humans'], $nf));
+        if ($nfHumans > 0) $alerts[] = $n($nfHumans) . ' visite di persone finite su un 404';
+
+        // ------------------------------------------------ SEO: Search Console, Bing, parole chiave
+        $s = $sec('SEO: Google Search Console');
+        if ($r->hasGsc()) {
+            $last = (string)$r->gscLastDay();
+            $lp = (new DateTimeImmutable($last))->modify('-1 day')->format('Y-m-d');
+            $g = $r->gscTotals($last, $last); $gp = $r->gscTotals($lp, $lp);
+            $g28 = $r->gscTotals((new DateTimeImmutable($last))->modify('-27 days')->format('Y-m-d'), $last);
+            $s .= '- Ultimo giorno disponibile: ' . (new DateTimeImmutable($last))->format('d/m/Y') . " (Google pubblica i dati con 2-3 giorni di ritardo)\n"
+                . $line('Clic', $n($g['clicks']), $vs($g['clicks'], $gp['clicks']))
+                . $line('Impressioni', $n($g['impressions']), $vs($g['impressions'], $gp['impressions']))
+                . $line('CTR', $pct($g['ctr']))
+                . $line('Posizione media', $n($g['position'], 1), $gp['impressions'] ? '(giorno prima ' . $n($gp['position'], 1) . ')' : '')
+                . $line('Ultimi 28 giorni', $n($g28['clicks']) . ' clic, ' . $n($g28['impressions']) . ' impressioni, posizione ' . $n($g28['position'], 1));
+            $q = $r->gscTop('query', $last, $last, $lp, $lp, 10);
+            if ($q) $s .= "Ricerche principali:\n" . implode('', array_map(fn($x) => '  "' . $x['key'] . '": ' . $n($x['clicks']) . ' clic, ' . $n($x['impressions']) . ' impr., pos. ' . $n($x['position'], 1) . "\n", $q));
+            $kw = $r->keywordRanks($last, 28);
+            if ($kw) $s .= "Parole chiave seguite (posizione media 7 giorni):\n" . implode('', array_map(fn($x) => '  ' . $x['keyword'] . ': ' . ($x['position'] !== null ? $n($x['position'], 1) : 'non presente') . ($x['prev'] !== null && $x['position'] !== null ? ' (settimana prima ' . $n($x['prev'], 1) . ')' : '') . "\n", array_slice($kw, 0, 12)));
+            $idx = $r->indexStatus();
+            if ($idx) {
+                $ok = count(array_filter($idx, fn($x) => $x['verdict'] === 'PASS'));
+                $s .= $line('Indicizzazione controllata', $n($ok) . ' pagine indicizzate su ' . $n(count($idx)) . ' verificate');
+            }
+        } else {
+            $s .= "- Search Console non collegato o senza dati (pannello tecnico -> SEO Manager).\n";
+        }
+        if ($r->hasBing()) {
+            $bt = $r->bingTotals($day, $day);
+            $s .= $sec('SEO: Bing e Copilot') . $line('Clic', $n((int)($bt['clicks'] ?? 0))) . $line('Impressioni', $n((int)($bt['impressions'] ?? 0)));
+        }
+
+        // ------------------------------------------------ salute del sito e velocità
         $h = $m->readJson('health.json');
+        $hs = $sec('Salute del sito');
         if ($h) {
             $score = TpsSeoReport::healthScore($h);
-            $lines[] = "Controllo UTC {$h['checked_at']} — punteggio {$score['score']}/100, pagine {$h['pages']}, errori {$score['errors']}, avvisi {$score['warnings']}.";
-            foreach ($h['counts'] ?? [] as $code => $n) $lines[] = '- ' . (TpsSeoHealth::LABELS[$code][0] ?? $code) . ": $n";
-        } else $lines[] = 'Nessun controllo disponibile.';
-        $lines[] = ''; $lines[] = 'STATO FONTI';
-        foreach (['log','health','gsc','bing','inspect','indexnow','psi'] as $j) {
-            $last = $r->runs(1,$j)[0] ?? null;
-            $lines[] = $j . ': ' . ($last ? ((int)$last['ok'] ? 'OK' : 'ERRORE') . ' (UTC ' . $last['started_at'] . ')' : 'mai eseguito') . (isset($refresh[$j]) ? ' — ' . $refresh[$j] : '');
+            $hs .= $line('Punteggio', $score['score'] . '/100 (' . $score['label'] . ')') . $line('Pagine controllate', $n((int)$h['pages']))
+                . $line('Problemi', $n($score['errors']) . ' errori, ' . $n($score['warnings']) . ' avvisi') . $line('Controllo del', (string)($h['checked_at'] ?? '') . ' UTC');
+            $counts = (array)($h['counts'] ?? []);
+            arsort($counts);
+            foreach ($counts as $code => $cnt) if ($cnt) $hs .= '  ' . (TpsSeoHealth::LABELS[$code][0] ?? $code) . ': ' . $n((int)$cnt) . "\n";
+            if ($score['errors'] > 0) $alerts[] = $n($score['errors']) . ' errori nella salute del sito';
+        } else {
+            $hs .= "- Nessun controllo disponibile.\n";
         }
-        $lines[] = ''; $lines[] = 'Dettagli completi: ' . $m->base() . '/backend/?section=p-tps-seo-manager-analytics';
-        $lines[] = 'SEO e salute: ' . $m->base() . '/backend/?section=p-tps-seo-manager-seo';
-        return ['subject' => $subject, 'body' => implode("\n", $lines)];
-    }
+        foreach (['mobile' => 'Velocità da smartphone', 'desktop' => 'Velocità da computer'] as $devName => $label) {
+            $psi = $r->psiLatest($devName);
+            if (!$psi) continue;
+            $perf = array_values(array_filter(array_map(fn($x) => $x['perf'], $psi), fn($x) => $x !== null));
+            $hs .= $line($label . ' (PageSpeed, ultima misura)', $perf ? $n(array_sum($perf) / count($perf), 0) . '/100 su ' . count($perf) . ' pagine, la più lenta ' . $psi[0]['url'] . ' (' . $n((int)$psi[0]['perf']) . ')' : 'n.d.');
+        }
 
-    /** Richiamato dal cron orario al minuto 00: invio solo alle 01 italiane, una volta per giorno. */
-    public function send(DateTimeImmutable $now, callable $mail, bool $refresh = true): string
-    {
-        $local = $now->setTimezone(new DateTimeZone(self::TZ));
-        if ($local->format('H') !== '01') return 'fuori orario';
-        $lock = fopen($this->m->dataDir . '/audit-mail.lock', 'c');
-        if (!$lock) throw new RuntimeException('lock audit non disponibile');
-        try {
-            if (!flock($lock, LOCK_EX | LOCK_NB)) return 'audit già in corso';
-            if (!$this->enabled()) return 'audit non autorizzato o destinatario cambiato';
-            $day = self::day($now);
-            if (($this->m->readJson('audit-state.json')['day'] ?? '') === $day) return 'audit già tentato per ' . $day;
-            $status = [];
-            if ($refresh) foreach (['log','health','gsc','bing'] as $job) {
-                try { $this->m->job($job); $status[$job] = 'aggiornato alle 01'; }
-                catch (Throwable) { $status[$job] = 'aggiornamento fallito: dati eventualmente precedenti'; }
-            }
-            $report = $this->report($day, $status);
-            $to = $this->recipient();
-            if (!$this->enabled() || $to === '') return 'audit non autorizzato o destinatario cambiato';
-            // Registrazione prima dell'invio: se SMTP ha accettato ma la risposta è persa, niente duplicati.
-            // Only boolean outcomes and dates for the private monitoring job; no credentials or report content.
-            $checks = [];
-            foreach ($status as $job => $outcome) $checks[$job] = $outcome === 'aggiornato alle 01';
-            try { $connected = $this->m->gsc() !== null; } catch (Throwable) { $connected = false; }
-            try { $lastGsc = (new TpsSeoReport($this->m->db))->gscLastDay(); } catch (Throwable) { $lastGsc = null; }
-            $state = ['day' => $day, 'status' => 'tentativo', 'at' => gmdate('c'),
-                'checks' => $checks, 'gsc_connected' => $connected, 'gsc_last_day' => $lastGsc];
-            $this->m->writeJson('audit-state.json', $state);
-            if (($this->m->readJson('audit-state.json')['day'] ?? '') !== $day) throw new RuntimeException('stato audit non salvato');
-            try { $mail($to, $report['subject'], $report['body']); }
-            catch (Throwable) {
-                $this->m->writeJson('audit-state.json', array_replace($state, ['status'=>'errore SMTP']));
-                $this->m->db->logRun('audit', false, 'Invio SMTP non riuscito; nessun reinvio automatico.', $this->m->now());
-                throw new RuntimeException('invio audit non riuscito');
-            }
-            $this->m->writeJson('audit-state.json', array_replace($state, ['status'=>'inviato']));
-            $this->m->db->logRun('audit', true, 'Audit giornaliero ' . $day . ' accettato da SMTP.', $this->m->now());
-            return 'audit inviato per ' . $day;
-        } finally { fclose($lock); }
+        // ------------------------------------------------ lavori
+        $since = (new DateTimeImmutable($day . ' 00:00:00', new DateTimeZone(self::TZ)))->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+        $errs = array_filter($r->runs(200), fn($x) => !(int)$x['ok'] && (string)$x['started_at'] >= $since);
+        $j = $sec('Lavori automatici');
+        $j .= $errs ? implode('', array_map(fn($x) => '- ' . $x['job'] . ' ' . substr((string)$x['started_at'], 0, 16) . ' UTC: ' . mb_substr((string)$x['message'], 0, 200) . "\n", array_slice(array_values($errs), 0, 8))) : "- Tutti i lavori riusciti.\n";
+        foreach ($notes as $note) $j .= '- Prima dell\'invio: ' . $note . "\n";
+        if ($errs) $alerts[] = count($errs) . ' lavori automatici con errore';
+
+        // ------------------------------------------------ composizione
+        $head = 'Audit giornaliero SEO, Analytics e salute del sito' . "\n" . $host . ' - ' . $dLabel . "\n\n"
+            . 'In sintesi: ' . $n($t['visitors']) . ' visitatori, ' . $n($t['views']) . ' pagine viste, ' . $n($sum($hk, 'hits')) . " richieste totali al server.\n"
+            . ($alerts ? "Da guardare:\n" . implode('', array_map(fn($x) => '! ' . $x . "\n", $alerts)) : "Nessun segnale da guardare.\n");
+        $foot = "\n--\nDashboard: " . $m->base() . "/backend/?section=p-tps-seo-manager-analytics\n"
+            . "Email automatica di TPS SEO Manager, ogni giorno dalle 01:00 (ora italiana) con i dati del giorno precedente.\n";
+        $text = $head . $v . $a . $b . $s . $hs . $j;
+        if (mb_strlen($text) + mb_strlen($foot) > self::MAX) $text = mb_substr($text, 0, self::MAX - mb_strlen($foot) - 60) . "\n[... testo accorciato: il resto è nella dashboard]\n";
+        $subject = 'Audit ' . $host . ' ' . $dLabel . ': ' . $t['visitors'] . ' visitatori, ' . $sum($hk, 'hits') . ' richieste' . ($alerts ? ', ' . count($alerts) . ' da guardare' : '');
+        return [$subject, $text . $foot];
     }
 }

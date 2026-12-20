@@ -12,7 +12,7 @@ declare(strict_types=1);
  */
 final class TpsSeoAccessLog
 {
-    public const LINE = '/^(\S+) \S+ \S+ \[([^\]]+)\] "([A-Z]{3,8}) (\S+)[^"]*" (\d{3}) \S+ "((?:[^"\\\\]|\\\\.)*)" "((?:[^"\\\\]|\\\\.)*)"/';
+    public const LINE = '/^(\S+) \S+ \S+ \[([^\]]+)\] "([A-Z]{3,8}) (\S+)[^"]*" (\d{3}) (\S+) "((?:[^"\\\\]|\\\\.)*)" "((?:[^"\\\\]|\\\\.)*)"/';
 
     /** Bot noti: nome => [regex sul user agent, categoria]. L'ordine conta. */
     public const BOTS = [
@@ -53,10 +53,11 @@ final class TpsSeoAccessLog
 
     /**
      * Legge le righe nuove del log e aggiorna gli aggregati.
+     * $totalsOnly: aggiorna solo gli accessi totali (recupero dei dati già letti prima della 0.6.0, senza contare due volte le visite).
      * @param array{path?:string,inode?:int,offset?:int} $state
      * @return array{state:array,lines:int,views:int,bots:int,skipped:int,rotated:bool}
      */
-    public function ingest(string $file, array $state, int $maxBytes = 60_000_000): array
+    public function ingest(string $file, array $state, int $maxBytes = 60_000_000, bool $totalsOnly = false): array
     {
         if (!is_file($file) || !is_readable($file)) throw new RuntimeException('log non leggibile: ' . basename($file));
         clearstatcache(true, $file);
@@ -94,6 +95,8 @@ final class TpsSeoAccessLog
         }
         $res['staff'] = 0;
         foreach ($hits as $hit) {
+            $this->total($hit, $acc);
+            if ($totalsOnly) continue;
             $kind = $this->record($hit, $acc);
             if ($kind === 'view') $res['views']++; elseif ($kind === 'bot') $res['bots']++; elseif ($kind === 'staff') $res['staff']++;
         }
@@ -101,54 +104,7 @@ final class TpsSeoAccessLog
         return $res + ['state' => ['path' => $file, 'inode' => $inode, 'offset' => $offset + $read], 'rotated' => $rotated];
     }
 
-    /**
-     * Rilettura indipendente del log disponibile: tutte le richieste HTTP valide, senza filtri
-     * per pagina, metodo, bot o squadra. Il cursore e i contatori avanzano nella stessa transazione.
-     * Il chiamante serializza le letture del log con il lock privato del plugin.
-     */
-    public function ingestHttpTotals(string $file, int $maxBytes = 60_000_000): int
-    {
-        $db = $this->db;
-        $cursor = $db->rows('SELECT * FROM ' . $db->t('http_cursor') . ' WHERE id=1')[0] ?? [];
-        $fh = @fopen($file, 'rb');
-        if (!$fh) throw new RuntimeException('log non apribile');
-        $daily = []; $count = 0; $read = 0;
-        try {
-            $st = fstat($fh);
-            $inode = (int)$st['ino'];
-            $pos = (int)($cursor['pos'] ?? 0);
-            if (($cursor['source'] ?? '') !== $file || (int)($cursor['inode'] ?? -1) !== $inode || $pos > (int)$st['size']) $pos = 0;
-            if (fseek($fh, $pos) !== 0) throw new RuntimeException('posizione del log non valida');
-            while ($read < $maxBytes && ($line = fgets($fh)) !== false) {
-                if (!str_ends_with($line, "\n")) break;
-                $read += strlen($line);
-                // Anche richieste con destinazione speciale (es. OPTIONS *) o URL non validi.
-                if (!preg_match(self::LINE, $line, $match)) continue;
-                $time = DateTimeImmutable::createFromFormat('d/M/Y:H:i:s O', $match[2]);
-                if (!$time) continue;
-                $day = $time->setTimezone(new DateTimeZone($this->timezone))->format('Y-m-d');
-                $row = &$daily[$day];
-                $row ??= ['requests' => 0, 'bots' => 0, 'backend' => 0, 'errors' => 0];
-                $row['requests']++; $count++;
-                if (self::bot(stripcslashes($match[7]) === '-' ? '' : stripcslashes($match[7])) !== null) $row['bots']++;
-                $path = $this->parse($line)['path'] ?? '';
-                if (preg_match('#^/backend(?:/|$)#i', $path)) $row['backend']++;
-                if ((int)$match[5] >= 400 && (int)$match[5] < 600) $row['errors']++;
-                unset($row);
-            }
-            $pos += $read;
-            $pending = $pos < (int)fstat($fh)['size'] ? 1 : 0;
-        } finally { fclose($fh); }
-        $db->pdo->beginTransaction();
-        try {
-            foreach ($daily as $day => $row) $db->add('http_daily', ['day' => $day], $row);
-            $db->put('http_cursor', ['id' => 1], ['source' => $file, 'inode' => $inode, 'pos' => $pos, 'pending' => $pending, 'scanned_at' => gmdate('c')]);
-            $db->pdo->commit();
-        } catch (Throwable $e) { $db->pdo->rollBack(); throw $e; }
-        return $count;
-    }
-
-    /** @return ?array{ip:string,day:string,method:string,path:string,query:string,status:int,ref:string,ua:string} */
+    /** @return ?array{ip:string,day:string,method:string,path:string,query:string,status:int,bytes:int,ref:string,ua:string} */
     public function parse(string $line): ?array
     {
         if (!preg_match(self::LINE, $line, $m)) return null;
@@ -163,7 +119,8 @@ final class TpsSeoAccessLog
         $path = rawurldecode($target);
         if ($path === '' || $path[0] !== '/' || !mb_check_encoding($path, 'UTF-8')) return null;
         return ['ip' => $m[1], 'day' => $day, 'method' => $m[3], 'path' => mb_substr($path, 0, 300), 'query' => $q, 'status' => (int)$m[5],
-            'ref' => stripcslashes($m[6]) === '-' ? '' : stripcslashes($m[6]), 'ua' => stripcslashes($m[7]) === '-' ? '' : stripcslashes($m[7])];
+            'bytes' => ctype_digit($m[6]) ? (int)$m[6] : 0,
+            'ref' => stripcslashes($m[7]) === '-' ? '' : stripcslashes($m[7]), 'ua' => stripcslashes($m[8]) === '-' ? '' : stripcslashes($m[8])];
     }
 
     /** È una pagina del sito (non un file statico, non il pannello)? */
@@ -223,6 +180,32 @@ final class TpsSeoAccessLog
         foreach (self::SEARCH as $k => $name) if (preg_match('/(^|\.)' . preg_quote($k, '/') . '(\.|$)/', $h)) return ['Ricerca', $name];
         foreach (self::SOCIAL as $k => $name) if (preg_match('/(^|\.)' . preg_quote($k, '/') . '(\.|$)/', $h)) return ['Social', $name];
         return ['Siti esterni', mb_substr($h, 0, 120)];
+    }
+
+    /** Tipi di richiesta degli accessi totali, nell'ordine in cui si mostrano. */
+    public const KINDS = ['page' => 'Pagine viste da persone', 'file' => 'File delle pagine (immagini, stili, script)', 'bot' => 'Bot e crawler', 'staff' => 'Squadra (visite al sito)', 'panel' => 'Pannello di gestione (/backend)'];
+
+    /** Tipo di richiesta per gli accessi totali: ogni riga valida del log conta, anche bot, file e pannello. */
+    public function kind(array $hit, array $staff): string
+    {
+        if (self::bot($hit['ua']) !== null) return 'bot';
+        if (str_starts_with(strtolower($hit['path']), '/backend')) return 'panel';
+        if (isset($staff[$hit['day']][$this->staffKey($hit['day'], $hit['ip'])])) return 'staff';
+        return self::isPage($hit['path']) ? 'page' : 'file';
+    }
+
+    /** Accessi totali: ogni richiesta del log, per tipo ed esito, più gli indirizzi diversi del giorno (impronta col sale, come i visitatori). */
+    private function total(array $hit, TpsSeoAccumulator $acc): void
+    {
+        $k = $this->kind($hit, $acc->staff);
+        $t = &$acc->totals[$hit['day']][$k];
+        $t ??= ['hits' => 0, 's2xx' => 0, 's3xx' => 0, 's4xx' => 0, 's5xx' => 0, 'bytes' => 0];
+        $t['hits']++;
+        $s = $hit['status'];
+        $t[$s >= 500 ? 's5xx' : ($s >= 400 ? 's4xx' : ($s >= 300 ? 's3xx' : 's2xx'))]++;
+        $t['bytes'] += $hit['bytes'] ?? 0;
+        unset($t);
+        $acc->clients[$hit['day']]['t' . substr(hash('sha256', $this->salt($hit['day']) . "\0all\0" . $hit['ip'] . "\0" . $hit['ua']), 0, 15)] = true;
     }
 
     /** Aggiunge una richiesta agli aggregati in memoria. @return string view|bot|other */
@@ -311,9 +294,14 @@ final class TpsSeoAccessLog
             foreach ($acc->visitors as $day => $set) foreach (array_keys($set) as $h) $db->insertNew('vis', ['day' => $day, 'h' => $h]);
             foreach ($acc->staff as $day => $set) foreach ($set as $h => $new) if ($new) $db->insertNew('vis', ['day' => $day, 'h' => $h]);
             foreach ($acc->views as $day => $v) {
-                $vis = (int)$db->one('SELECT COUNT(*) FROM ' . $db->t('vis') . " WHERE day=? AND h NOT LIKE 's%'", [$day]);
+                $vis = (int)$db->one('SELECT COUNT(*) FROM ' . $db->t('vis') . " WHERE day=? AND h NOT LIKE 's%' AND h NOT LIKE 't%'", [$day]);
                 $db->add('daily', ['day' => $day], ['views' => $v]);
                 $db->put('daily', ['day' => $day], ['visitors' => $vis]);
+            }
+            foreach ($acc->clients as $day => $set) foreach (array_keys($set) as $h) $db->insertNew('vis', ['day' => $day, 'h' => $h]);
+            foreach ($acc->totals as $day => $ks) {
+                foreach ($ks as $k => $t) $db->add('hits', ['day' => $day, 'kind' => $k], $t);
+                $db->put('hits_days', ['day' => $day], ['clients' => (int)$db->one('SELECT COUNT(*) FROM ' . $db->t('vis') . " WHERE day=? AND h LIKE 't%'", [$day])]);
             }
             foreach ($acc->pages as $day => $ps) foreach ($ps as $path => $p) $db->add('pages', ['day' => $day, 'path' => $path], $p);
             foreach ($acc->sources as $day => $ss) foreach ($ss as $k => $v) { [$c, $s] = explode("\0", $k, 2); $db->add('sources', ['day' => $day, 'channel' => $c, 'source' => $s], ['views' => $v]); }
@@ -364,5 +352,5 @@ final class TpsSeoAccessLog
 /** Aggregati in memoria di una lettura. */
 final class TpsSeoAccumulator
 {
-    public array $views = [], $visitors = [], $pages = [], $sources = [], $dims = [], $bots = [], $botPages = [], $notFound = [], $staff = [];
+    public array $views = [], $visitors = [], $pages = [], $sources = [], $dims = [], $bots = [], $botPages = [], $notFound = [], $staff = [], $totals = [], $clients = [];
 }

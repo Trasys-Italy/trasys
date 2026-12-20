@@ -69,13 +69,20 @@ final class TpsSeoDb
         catch (Throwable) { $db->exec('ALTER TABLE ' . $table('psi') . " ADD COLUMN device VARCHAR(8) NOT NULL DEFAULT 'mobile'"); }
     }
 
-    /** Schema 3: totali HTTP indipendenti dalle visite filtrate. */
+    /**
+     * Schema 3 (0.6.0: accessi totali dal log). Creato al bisogno con IF NOT EXISTS, come lo schema 2.
+     * hits: ogni richiesta del log per giorno e tipo (pagine, file, bot, squadra, pannello) con esito e byte; hits_days: indirizzi diversi del giorno.
+     */
     public static function ensure3(PDO $db, callable $table): void
     {
-        $end = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin' : '';
-        $n = 'BIGINT NOT NULL DEFAULT 0';
-        $db->exec('CREATE TABLE IF NOT EXISTS ' . $table('http_daily') . " (day DATE NOT NULL PRIMARY KEY, requests $n, bots $n, backend $n, errors $n)$end");
-        $db->exec('CREATE TABLE IF NOT EXISTS ' . $table('http_cursor') . " (id INT NOT NULL PRIMARY KEY, source VARCHAR(1024) NOT NULL, inode $n, pos $n, pending INT NOT NULL DEFAULT 0, scanned_at VARCHAR(30) NOT NULL)$end");
+        $my = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
+        $end = $my ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin' : '';
+        $n = 'INT NOT NULL DEFAULT 0';
+        $sql = [
+            'hits' => "day DATE NOT NULL, kind VARCHAR(10) NOT NULL, hits $n, s2xx $n, s3xx $n, s4xx $n, s5xx $n, bytes BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (day, kind)",
+            'hits_days' => "day DATE NOT NULL PRIMARY KEY, clients $n",
+        ];
+        foreach ($sql as $name => $cols) $db->exec('CREATE TABLE IF NOT EXISTS ' . $table($name) . " ($cols)$end");
     }
 
     /**
