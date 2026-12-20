@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-L'intelligenza artificiale può aiutare un'impresa a ridurre attività ripetitive e organizzare informazioni. Non sostituisce la responsabilità delle persone né elimina la necessità di verificare i risultati.
+![Automazione intelligente dei processi aziendali con supervisione umana](/corporate/ai.webp) L'intelligenza artificiale può aiutare un'impresa a ridurre attività ripetitive e organizzare informazioni. Non sostituisce la responsabilità delle persone né elimina la necessità di verificare i risultati.
 
 ## Applicazioni pratiche
 

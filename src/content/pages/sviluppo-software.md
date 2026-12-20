@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-Un'applicazione è utile quando risponde a un'esigenza concreta. Per questo partiamo dal processo aziendale, non dalla tecnologia.
+![Sviluppo di software personalizzato in un ambiente di lavoro digitale](/corporate/software.webp) Un'applicazione è utile quando risponde a un'esigenza concreta. Per questo partiamo dal processo aziendale, non dalla tecnologia.
 
 ## Cosa possiamo progettare
 
