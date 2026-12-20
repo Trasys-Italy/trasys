@@ -3,6 +3,11 @@ declare(strict_types=1);
 // Modulo contatti pubblico di www.trasys.it (pagina /contatti/): riceve il POST del
 // form, valida lato server e invia la richiesta via email a info@trasys.it usando la
 // configurazione SMTP del TPS Core (cifrata nella cartella privata, mai nel repo).
+// Provenienza lead: parametri UTM e ID campagna/inserzione catturati in sessione
+// (first-touch, public/tps-avviso.js) e inviati come campi nascosti; finiscono
+// nell'email in sezione «Provenienza» e sono la struttura dati per la futura
+// coda lead/dashboard SMM (chiavi: utm_source, utm_medium, utm_campaign,
+// utm_content, utm_term, campaign_id, adset_id, ad_id, landing_page).
 // Anti-spam: honeypot, controllo origine, rate-limit per IP (hash) e globale.
 // Nessun dato personale viene scritto in log o su disco: il rate-limit conserva solo
 // hash dell'IP e istanti di invio nella cartella privata.
@@ -76,10 +81,53 @@ function trsContactValidate(array $in): array
         $errors['servizio'] = 'Servizio non valido.';
         $data['servizio'] = '';
     }
+    $data['provenienza'] = trsContactProvenance($in);
     if (($in['privacy'] ?? '') !== '1') {
         $errors['privacy'] = 'Per inviare la richiesta devi accettare l\'informativa privacy.';
     }
     return [$data, $errors];
+}
+
+/** Campi di provenienza campagna: nome => lunghezza massima. */
+function trsContactProvenanceFields(): array
+{
+    return [
+        'utm_source' => 120,
+        'utm_medium' => 120,
+        'utm_campaign' => 160,
+        'utm_content' => 160,
+        'utm_term' => 160,
+        'campaign_id' => 32,
+        'adset_id' => 32,
+        'ad_id' => 32,
+        'landing_page' => 200,
+    ];
+}
+
+/**
+ * Sanifica la provenienza: mai un errore bloccante per il lead, i valori
+ * sporchi vengono ripuliti, troncati o scartati. Gli ID Meta devono essere
+ * numerici; la pagina di atterraggio deve essere un percorso interno.
+ * Ritorna solo le chiavi con valore, nell'ordine dei campi.
+ */
+function trsContactProvenance(array $in): array
+{
+    $out = [];
+    foreach (trsContactProvenanceFields() as $name => $max) {
+        $raw = $in[$name] ?? '';
+        if (!is_string($raw)) continue;
+        $value = trim((string)preg_replace('/\s+/u', ' ', (string)preg_replace('/[\x00-\x1f\x7f<>]/', '', $raw)));
+        if ($value === '') continue;
+        if (str_ends_with($name, '_id')) {
+            if (!preg_match('/^[0-9]{1,32}$/D', $value)) continue;
+        } elseif ($name === 'landing_page') {
+            if (!str_starts_with($value, '/') || str_contains($value, '//')) continue;
+            $value = (string)preg_replace('/[^A-Za-z0-9\/_\-\.]/', '', $value);
+            if ($value === '' || $value === '/') { if ($value === '') continue; }
+        }
+        $out[$name] = mb_substr($value, 0, $max);
+    }
+    return $out;
 }
 
 /** Oggetto email in ASCII (vincolo smtpSendText), senza dati non sanificati. */
@@ -109,6 +157,24 @@ function trsContactBody(array $data): string
         $out .= $label . ': ' . ($value !== '' ? $value : '-') . "\n";
     }
     $out .= "\nIndicaci brevemente come possiamo aiutarti:\n" . $data['messaggio'] . "\n";
+    $prov = $data['provenienza'] ?? [];
+    if (is_array($prov) && $prov !== []) {
+        $labels = [
+            'utm_source' => 'Sorgente (utm_source)',
+            'utm_medium' => 'Mezzo (utm_medium)',
+            'utm_campaign' => 'Campagna (utm_campaign)',
+            'utm_content' => 'Contenuto (utm_content)',
+            'utm_term' => 'Termine (utm_term)',
+            'campaign_id' => 'ID campagna',
+            'adset_id' => 'ID gruppo inserzioni',
+            'ad_id' => 'ID inserzione',
+            'landing_page' => 'Pagina di atterraggio',
+        ];
+        $out .= "\nProvenienza:\n";
+        foreach ($labels as $key => $label) {
+            if (!empty($prov[$key])) $out .= $label . ': ' . $prov[$key] . "\n";
+        }
+    }
     $out .= "\n--\nPuoi rispondere direttamente a questa email: Reply-To è l'indirizzo del mittente.\n";
     return $out;
 }

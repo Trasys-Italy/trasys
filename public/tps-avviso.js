@@ -17,3 +17,21 @@ ack?.addEventListener('click',close);
 document.querySelectorAll('#cookie-settings,[data-cookie-reopen]').forEach(button=>button.addEventListener('click',reopen));
 banner.addEventListener('keydown',event=>{if(event.key==='Escape')close();});
 })();
+// Provenienza lead first-touch: se l'URL di atterraggio porta parametri UTM o ID
+// campagna/inserzione (link sponsorizzati), li conserva nella sessione di
+// navigazione (sessionStorage, nessuno strumento di profilazione) così il modulo
+// contatti li allega alla richiesta anche se il visitatore cambia pagina prima
+// di inviarla. La prima provenienza vince: non viene sovrascritta.
+(()=>{ 'use strict';
+const key='trs_lead_provenance_v1';
+const fields=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id'];
+try{
+  if(window.sessionStorage.getItem(key))return;
+  const qs=new URLSearchParams(window.location.search);
+  const prov={};
+  fields.forEach(f=>{const v=qs.get(f);if(v)prov[f]=v.slice(0,200);});
+  if(!Object.keys(prov).length)return;
+  prov.landing_page=window.location.pathname.slice(0,200);
+  window.sessionStorage.setItem(key,JSON.stringify(prov));
+}catch{}
+})();

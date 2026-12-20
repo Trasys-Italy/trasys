@@ -119,3 +119,10 @@ pagine (solo logo), nessun alt vuoto, link interni esistenti. Render visivo loca
 nell'ambiente di lavoro: controllo desktop/mobile da fare sul live dopo il deploy.
 Residui/decisioni: digital signage (pagina dedicata), licenza foto corporate webp, rimozione file
 `guida-*.svg` non più referenziati, configurazione SMTP nel pannello da confermare con invio di prova.
+
+- Correzione pre-merge (audit SMM/social): il modulo contatti ora conserva la
+  provenienza del lead — parametri UTM e ID campagna/gruppo/inserzione catturati
+  first-touch in sessione su qualsiasi pagina di atterraggio (es. `/servizi-offerti/`
+  da sponsorizzazione), campi nascosti, sanificazione server, sezione «Provenienza»
+  nell'email a info@trasys.it e struttura dati pronta per la futura dashboard SMM.
+  Nessun cookie di profilazione o pixel introdotto; informativa privacy aggiornata.

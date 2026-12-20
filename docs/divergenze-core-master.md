@@ -259,3 +259,19 @@ queste schede sono l'ordine di lavoro eseguibile dal Master.
   pagina servizi, soluzioni personalizzate con lo stesso criterio.
 - File: `src/views/Home.astro`, `src/content/pages/servizi-offerti.md`, Chi siamo, Servizi.
 - Classificazione: personalizzazione locale Trasys (posizionamento del titolare). Non portare nel master.
+
+### C11. Provenienza lead nel modulo contatti (UTM + ID campagna/inserzione)
+- Fatto: cattura first-touch in sessione (`sessionStorage`, nessuno strumento di
+  profilazione/pixel) dei parametri UTM e degli ID campagna/gruppo/inserzione dai
+  link sponsorizzati, su qualsiasi pagina di atterraggio; campi nascosti nel modulo,
+  sanificazione server con limiti (ID solo numerici, landing solo percorso interno,
+  mai bloccante per il lead), sezione «Provenienza» nell'email e struttura dati
+  `provenienza` pronta per la futura coda lead/dashboard SMM. Informativa privacy
+  aggiornata in coerenza.
+- File: `public/tps-avviso.js`, `src/views/Contatti.astro`, `backend/contact-form.php`,
+  `tests/contact-form.php`, `src/i18n/locales/it.json`.
+- Classificazione: Core master (cattura provenienza + sanificazione + sezione email),
+  chiavi/etichette configurabili per progetto. Nel master: spostare la cattura dallo
+  script avviso a uno script tecnico dedicato caricato dal tema, con gli stessi campi.
+- Verifiche: test PHP in CI (conservazione, sanificazione, scarto valori sporchi,
+  assenza sezione senza dati); build e sitemap invariata.

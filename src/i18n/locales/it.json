@@ -124,13 +124,13 @@
       {
         "h": "Dati che ci invii",
         "p": [
-          "Se ci scrivi via email o tramite il modulo contatti del sito usiamo i tuoi dati solo per risponderti e, se lo chiedi, per preparare un preventivo. La base giuridica è la tua richiesta (art. 6, par. 1, lett. b, GDPR). Conserviamo la corrispondenza per il tempo necessario a gestire la richiesta e per gli obblighi di legge."
+          "Se ci scrivi via email o tramite il modulo contatti del sito usiamo i tuoi dati solo per risponderti e, se lo chiedi, per preparare un preventivo. Se arrivi al sito da una campagna pubblicitaria, il modulo allega alla richiesta i dati di provenienza della campagna (parametri UTM e identificativi di campagna e inserzione, pagina di atterraggio): li trattiamo per gestire la richiesta e misurare l'efficacia delle campagne. La base giuridica è la tua richiesta (art. 6, par. 1, lett. b, GDPR). Conserviamo la corrispondenza per il tempo necessario a gestire la richiesta e per gli obblighi di legge."
         ]
       },
       {
         "h": "Cookie",
         "p": [
-          "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo. Non usiamo cookie pubblicitari, di profilazione o di analisi di terze parti."
+          "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo e, per la durata della sessione di navigazione, dei dati di provenienza di un'eventuale campagna pubblicitaria da allegare a una richiesta inviata tramite il modulo contatti. Non usiamo cookie pubblicitari, di profilazione o di analisi di terze parti."
         ]
       },
       {
@@ -154,7 +154,7 @@
       {
         "h": "Aggiornamenti",
         "p": [
-          "Ultimo aggiornamento: 18 dicembre 2026."
+          "Ultimo aggiornamento: 20 dicembre 2026."
         ]
       }
     ]

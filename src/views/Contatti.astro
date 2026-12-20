@@ -94,6 +94,15 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
             <span class="field-error" id="err-messaggio" hidden></span>
           </p>
         </div>
+        <input type="hidden" name="utm_source" value="" />
+        <input type="hidden" name="utm_medium" value="" />
+        <input type="hidden" name="utm_campaign" value="" />
+        <input type="hidden" name="utm_content" value="" />
+        <input type="hidden" name="utm_term" value="" />
+        <input type="hidden" name="campaign_id" value="" />
+        <input type="hidden" name="adset_id" value="" />
+        <input type="hidden" name="ad_id" value="" />
+        <input type="hidden" name="landing_page" value="" />
         <p class="honeypot" aria-hidden="true">
           <label>Non compilare questo campo<input name="sito_web" type="text" tabindex="-1" autocomplete="off" /></label>
         </p>
@@ -117,6 +126,20 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
     if (!form) return;
     var status = document.getElementById('form-status');
     var button = form.querySelector('.submit-btn');
+    // Provenienza lead (first-touch in sessione, vedi tps-avviso.js): riempie i
+    // campi nascosti; in assenza usa i parametri della pagina corrente.
+    try {
+      var prov = JSON.parse(window.sessionStorage.getItem('trs_lead_provenance_v1') || '{}');
+      var qs = new URLSearchParams(window.location.search);
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id'].forEach(function (k) {
+        if (!prov[k] && qs.get(k)) prov[k] = qs.get(k);
+      });
+      if (!prov.landing_page && (prov.utm_source || prov.campaign_id)) prov.landing_page = window.location.pathname;
+      Object.keys(prov).forEach(function (k) {
+        var input = form.elements[k];
+        if (input && typeof prov[k] === 'string') input.value = prov[k].slice(0, 200);
+      });
+    } catch (e) { /* provenienza facoltativa: il modulo funziona comunque */ }
     var wanted = new URLSearchParams(window.location.search).get('servizio');
     var select = document.getElementById('cf-servizio');
     if (wanted && select && select.querySelector('option[value="' + wanted + '"]')) select.value = wanted;

@@ -62,6 +62,42 @@ $bad = $valid; $bad['azienda'] = ['array'];
 [, $e] = trsContactValidate($bad);
 okc(isset($e['azienda']), 'valore non stringa rifiutato');
 
+// Provenienza lead: UTM + ID campagna/inserzione conservati e in email.
+$lead = $valid + [
+    'utm_source' => 'facebook', 'utm_medium' => 'cpc',
+    'utm_campaign' => 'servizi-listino-2026', 'utm_content' => 'menu-digitali-a',
+    'utm_term' => 'menu digitale ristorante',
+    'campaign_id' => '120210000000001', 'adset_id' => '120210000000002',
+    'ad_id' => '120210000000003', 'landing_page' => '/servizi-offerti/',
+];
+[$data3, $errors3] = trsContactValidate($lead);
+okc($errors3 === [], 'lead con provenienza accettato');
+okc(($data3['provenienza']['campaign_id'] ?? '') === '120210000000001', 'ID campagna conservato');
+okc(($data3['provenienza']['ad_id'] ?? '') === '120210000000003', 'ID inserzione conservato');
+$body3 = trsContactBody($data3);
+foreach (['Provenienza:', 'facebook', 'servizi-listino-2026', '120210000000001', '120210000000003', '/servizi-offerti/'] as $bit) {
+    okc(str_contains($body3, $bit), 'email provenienza contiene: ' . $bit);
+}
+okc(strlen($body3) <= 8192, 'corpo con provenienza entro il limite SMTP');
+// Senza provenienza: nessuna sezione, struttura vuota per la futura coda lead.
+okc(($data['provenienza'] ?? null) === [], 'senza parametri provenienza vuota');
+okc(!str_contains($body, 'Provenienza:'), 'nessuna sezione provenienza senza dati');
+// Provenienza sporca: sanificata/scartata, mai bloccante per il lead.
+$dirty = $valid + [
+    'utm_source' => "face\r\nbook<script>",
+    'utm_campaign' => str_repeat('x', 500),
+    'campaign_id' => 'non-numerico', 'ad_id' => ['array'],
+    'landing_page' => 'https://evil.example/phish',
+];
+[$data4, $errors4] = trsContactValidate($dirty);
+okc($errors4 === [], 'provenienza sporca non blocca il lead');
+okc(!isset($data4['provenienza']['campaign_id']), 'ID campagna non numerico scartato');
+okc(!isset($data4['provenienza']['ad_id']), 'ID inserzione non stringa scartato');
+okc(!isset($data4['provenienza']['landing_page']), 'landing esterna scartata');
+okc(mb_strlen($data4['provenienza']['utm_campaign'] ?? '') === 160, 'utm_campaign troncata a 160');
+$body4 = trsContactBody($data4);
+okc(!str_contains($body4, '<script>') && !str_contains($body4, "\r"), 'niente markup o ritorni a capo in email');
+
 // Origine: stesso host o assente ok, altro host rifiutato.
 okc(trsContactOriginOk([], 'www.trasys.it'), 'origine assente accettata');
 okc(trsContactOriginOk(['HTTP_ORIGIN' => 'https://www.trasys.it'], 'www.trasys.it'), 'origine stessa accettata');
