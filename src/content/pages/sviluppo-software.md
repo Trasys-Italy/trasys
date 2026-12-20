@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-![Illustrazione: sviluppo software su misura per le imprese](/corporate/software-hero.svg) Un'applicazione è utile quando risponde a un'esigenza concreta. Per questo partiamo dal processo aziendale, non dalla tecnologia.
+![Sviluppatori al lavoro in coppia su monitor con codice](/corporate/apertura-sviluppo-software.webp) Un'applicazione è utile quando risponde a un'esigenza concreta. Per questo partiamo dal processo aziendale, non dalla tecnologia.
 
 ## Cosa possiamo progettare
 

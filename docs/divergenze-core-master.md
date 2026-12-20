@@ -356,3 +356,32 @@ con l'account `Trasys-Italy`; queste schede sono l'ordine di lavoro eseguibile d
   con card e icone come pattern riusabile dei template.
 - Stato: in attesa di visione/approvazione del titolare; nessun merge,
   nessuna sponsorizzazione (ripartenza gennaio 2027).
+
+### C14. Foto di apertura su tutte le pagine + pulsante WhatsApp topmenu
+- Fatto (20/12/2026 sera, PR da approvare, non mergiata): regola del
+  titolare — la prima immagine di ogni pagina è una foto di richiamo
+  coerente col tema, non un'illustrazione generica con icona. Sostituite
+  le illustrazioni di apertura con foto 1280×800 WebP distinte per pagina
+  (alt descrittivi): Chi siamo (ritaglio della copertina Facebook
+  approvata, tablet nel verso giusto), Servizi, Servizi offerti (foto
+  aggiunta, prima assente), Siti web e e-commerce, Sviluppo software,
+  AI e automazione, Progetti, Trasys Labs, Contatti (generate
+  fotorealistiche, stile Bright Corporate; non sono foto reali di
+  persone/sede Trasys) e testata Magazine `/guide/` (sfondo CSS).
+  Homepage invariata (hero fotografica già presente); copertine guide
+  invariate; Privacy senza immagine decorativa (pulita).
+- **Blocco binari**: il connettore GitHub Muse carica solo file UTF-8,
+  i WebP non passano nella PR. Le 10 foto `public/corporate/apertura-*.webp`
+  sono pronte in locale e vanno caricate nel repository/server prima del
+  merge (upload titolare, pannello Foto TPS o FTPS), altrimenti le pagine
+  referenziano file assenti.
+- Pulsante WhatsApp topmenu (`src/styles/theme.css`): verde WhatsApp
+  `#25d366` con testo/icona verde scuro `#06351f` (contrasto AA), icona
+  WhatsApp ufficiale sostituita via CSS a quella generica del tema TPS
+  (markup nel pacchetto tema), bordo a pillola `border-radius:999px`,
+  hover/focus visibili; stesso trattamento per CTA homepage e Contatti.
+  Link `wa.me/393510009000` invariato.
+- Classificazione: personalizzazione locale Trasys; nel master vanno il
+  principio foto-di-apertura e il pattern pulsante WhatsApp a pillola.
+- Stato: in attesa di visione/approvazione del titolare e upload foto;
+  nessun merge.

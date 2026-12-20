@@ -17,8 +17,17 @@ body .up-footer nav li a, body .up-footer nav .upk-info-footer { overflow-wrap: 
 @media (max-width: 420px) {
   body .up-footer nav ul { column-gap: 18px; }
 }
-body .up-nav-wa { background: #176b48; color: #fff; border-color: #176b48; }
-body .up-nav-wa:hover { background: #12583b; }
+/* Pulsante WhatsApp topmenu: verde WhatsApp, icona ufficiale, pillola arrotondata.
+ * L'icona generica del tema TPS viene sostituita via CSS (il markup è nel pacchetto tema). */
+body .up-nav-wa { background:#25d366; color:#06351f; border:1px solid #1ebe5b; border-radius:999px; padding-inline:18px; gap:8px; font-weight:700; box-shadow:0 2px 10px #25d36640; }
+body .up-nav-wa:hover { background:#1ebe5b; color:#06351f; }
+body .up-nav-wa:focus-visible { outline:3px solid #075e54; outline-offset:3px; }
+body .up-nav-wa svg { display:none; }
+body .up-nav-wa::before { content:""; width:20px; height:20px; flex:none; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27%2306351f%27%20d%3D%27M12.04%202C6.58%202%202.13%206.45%202.13%2011.91c0%201.75.46%203.45%201.32%204.95L2%2022l5.25-1.38a9.9%209.9%200%200%200%204.79%201.22h.01c5.46%200%209.9-4.45%209.9-9.91%200-2.65-1.03-5.14-2.9-7.01A9.83%209.83%200%200%200%2012.04%202m0%2018.13h-.01a8.2%208.2%200%200%201-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2%208.2%200%200%201-1.26-4.38c0-4.54%203.7-8.23%208.25-8.23%202.2%200%204.27.86%205.82%202.42a8.18%208.18%200%200%201%202.41%205.83c0%204.54-3.7%208.22-8.23%208.22m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17%200-.43.06-.66.31-.22.25-.86.85-.86%202.07%200%201.22.89%202.4%201.01%202.56.12.17%201.75%202.67%204.23%203.74.59.26%201.05.41%201.41.52.6.19%201.13.16%201.56.1.48-.07%201.47-.6%201.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat; }
+/* Stesso trattamento per gli altri pulsanti WhatsApp (homepage CTA, Contatti). */
+body .wa-btn { background:#25d366 !important; color:#06351f !important; border:1px solid #1ebe5b; border-radius:999px !important; box-shadow:0 2px 10px #25d36640; }
+body .wa-btn:hover { background:#1ebe5b !important; }
+body .wa-btn:focus-visible { outline:3px solid #075e54 !important; outline-offset:3px; }
 body .up-btn { min-height: 44px; border-radius: 12px; transition: background-color .18s ease, box-shadow .18s ease; }
 body .up-btn:focus-visible, body a:focus-visible, body button:focus-visible { outline: 3px solid #2355ef; outline-offset: 3px; }
 body .up-footer a:focus-visible, body .up-footer button:focus-visible { outline-color: #7dd3fc; }
@@ -91,13 +100,13 @@ body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul {gr
 body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul > li a {
   padding:10px 16px; border-radius:12px; background:#eef2ff; text-decoration:none; overflow-wrap:anywhere;
 }
-body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul > li a[href^="https://wa.me/"] {background:#176b48;color:#fff}
+body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul > li a[href^="https://wa.me/"] {background:#25d366;color:#06351f;border-radius:999px;font-weight:700}
 body main > section:has(> ul.posts) {position:relative;padding-block:clamp(32px,5vw,64px)}
 body main > section:has(> ul.posts) > h1, body main > section:has(> ul.posts) > p.lead {max-width:60%}
 body main > section:has(> ul.posts) > p.lead {min-height:110px; color:var(--ink-muted); font-size:1.15rem; line-height:1.55; margin:0 0 30px}
 body main > section:has(> ul.posts)::before {
   content:""; position:absolute; top:clamp(32px,5vw,64px); right:var(--gutter); width:32%; height:180px; border-radius:20px;
-  background:#e9efff url('/corporate/magazine.svg') center/cover no-repeat; 
+  background:#e9efff url('/corporate/apertura-guide.webp') center/cover no-repeat; 
 }
 body main > section > ul.posts {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0; margin:16px 0 0; list-style:none;

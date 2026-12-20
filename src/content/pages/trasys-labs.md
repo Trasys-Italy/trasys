@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-![Illustrazione: ricerca e sperimentazione in Trasys Labs](/corporate/labs.svg) Trasys Labs è lo spazio dedicato alla ricerca, alla sperimentazione e allo sviluppo di nuovi prodotti digitali. L'obiettivo è trasformare idee in soluzioni verificabili, semplici da usare e documentate.
+![Laboratorio tecnico: assistenza e test su smartphone e laptop](/corporate/apertura-trasys-labs.webp) Trasys Labs è lo spazio dedicato alla ricerca, alla sperimentazione e allo sviluppo di nuovi prodotti digitali. L'obiettivo è trasformare idee in soluzioni verificabili, semplici da usare e documentate.
 
 ## Aree di ricerca
 

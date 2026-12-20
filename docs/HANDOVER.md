@@ -90,3 +90,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ## 20/12/2026 — Homepage percorso professionale (candidato)
 - PR aperta e non mergiata: sezione homepage «Un percorso professionale, una nuova divisione» (franchising, laboratori IT, B2B, divisione sviluppo AI), scheda C13.
 - Prossimo punto: visione/approvazione del titolare, poi merge autorizzato, deploy e verifica live desktop/mobile; sponsorizzazioni social solo da gennaio 2027.
+
+## 20/12/2026 — Foto apertura + WhatsApp topmenu (candidato)
+- PR aperta e non mergiata: foto di apertura distinte per pagina (Chi siamo da copertina Facebook, altre generate fotorealistiche), testata Magazine fotografica, pulsante WhatsApp topmenu verde ufficiale a pillola con icona corretta; scheda C14.
+- **Prima del merge**: caricare i 10 file `public/corporate/apertura-*.webp` (connettore GitHub solo UTF-8, binari esclusi dalla PR), poi visione/approvazione titolare, merge, deploy e verifica live desktop/mobile.
