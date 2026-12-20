@@ -333,3 +333,26 @@ con l'account `Trasys-Italy`; queste schede sono l'ordine di lavoro eseguibile d
 - Attivazione (titolare, dopo merge): backup, attivazione plugin dal pannello
   tecnico, copia `meta-smm.json` nella cartella privata, campagne nominate
   `[trasys-…]`, collaudo con lead di prova e confronto Gestione inserzioni.
+
+### C13. Homepage: percorso professionale e nuova divisione AI
+- Fatto (20/12/2026 sera, PR da approvare, non mergiata): sezione homepage
+  «Esperienza sul campo, visione digitale» riscritta su indicazione del
+  titolare come «Un percorso professionale, una nuova divisione», con
+  timeline in 4 tappe e icone SVG: gestione negozi in franchising
+  (Wind 3, franchising IT Datamatic, 2011–2019), laboratori tecnici IT
+  (riparazioni in/fuori garanzia smartphone/tablet/PC; VoIP/centralini IP
+  dal 2012, snom ONE), servizi e consulenza B2B dal 2020 (agenzia di
+  telecomunicazioni, formulazione professionale senza ridurre il percorso
+  a «rappresentante»), nuova divisione di sviluppo software con AI per
+  l'informatizzazione di piccole e microimprese, liberi professionisti e
+  ristorazione (motto «I piccoli meritano gli stessi servizi dei grandi»).
+  Fatti e anni solo quelli già pubblicati in `/chi-siamo/`; link a
+  `/chi-siamo/` e `/servizi-offerti/`; micro-allineamento lead hero e meta
+  description; testi EN allineati. URL e sitemap invariati (18 URL).
+- File: `src/views/Home.astro`, `src/i18n/locales/it.json`,
+  `src/i18n/locales/en.json`.
+- Classificazione: personalizzazione locale Trasys (contenuti e layout
+  homepage). Nel master va solo il principio: sezione percorso/timeline
+  con card e icone come pattern riusabile dei template.
+- Stato: in attesa di visione/approvazione del titolare; nessun merge,
+  nessuna sponsorizzazione (ripartenza gennaio 2027).

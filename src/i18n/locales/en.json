@@ -160,9 +160,32 @@
     "guidesTitle": "Latest guides",
     "guidesLead": "New fixes for common IT problems every day (in Italian).",
     "guidesMore": "All guides",
-    "storyTitle": "Over 15 years in technology",
-    "story": "Founded in 2011, Trasys has worked in technology retail, technical support, telephony and B2B. That field experience now powers our software projects.",
-    "storyMore": "Our story",
+    "storyTitle": "A professional track record, a new division",
+    "story": "Trasys S.r.l. was founded in Milan in February 2011 and is now based in Bergamo. Not a story to tell, but a track record in retail management, technical services and B2B work: our software and AI development division grows out of that field experience.",
+    "storySteps": [
+      [
+        "2011–2019 · Retail management",
+        "Franchise stores",
+        "Operational management of Wind 3 franchise stores and of the Datamatic IT franchise for hardware and software distribution: customers, sales processes, store organisation and direct responsibility for results."
+      ],
+      [
+        "IT technical labs",
+        "Support and repairs",
+        "Management of technical labs for in- and out-of-warranty repairs of smartphones, tablets and PCs. Since 2012, also IP telephony and VoIP, with advanced technical training on the snom ONE platform and IP PBX projects for companies."
+      ],
+      [
+        "Since 2020 · B2B services",
+        "Consulting for businesses",
+        "B2B services and consulting for companies as a telecommunications agency: needs analysis, solution selection and ongoing support, grounded in first-hand knowledge of how businesses work."
+      ],
+      [
+        "Today · Development and AI",
+        "The new Trasys division",
+        "We have recently added a software development division powered by artificial intelligence, to support the digitalisation of small and micro businesses, freelancers and restaurants. Because small businesses deserve the same services as large ones."
+      ]
+    ],
+    "storyMore": "Our full story",
+    "storyServices": "Services we offer today",
     "projectsTitle": "Selected projects",
     "projects": [
       "Edomea",

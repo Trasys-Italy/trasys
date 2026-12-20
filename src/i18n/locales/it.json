@@ -167,10 +167,10 @@
   },
   "home": {
     "title": "Trasys | Partner tecnologico per le PMI",
-    "description": "Trasys S.r.l. sviluppa software, siti web, e-commerce, menù digitali e soluzioni su misura per PMI, liberi professionisti e ristorazione, da Bergamo.",
+    "description": "Trasys S.r.l., dal 2011: dal retail in franchising e dai laboratori tecnici IT ai servizi B2B, oggi sviluppa software, siti web, e-commerce e menù digitali con l'AI per PMI, liberi professionisti e ristorazione, da Bergamo.",
     "eyebrow": "Il partner tecnologico per le PMI",
     "h1": "Soluzioni personalizzate per il tuo futuro digitale.",
-    "lead": "Affianchiamo aziende e professionisti nella trasformazione digitale. Progettiamo siti, software e applicazioni su misura, integrando tecnologia ed esperienza sul campo.",
+    "lead": "Un percorso professionale dal retail in franchising e dai laboratori tecnici IT ai servizi B2B: oggi affianchiamo aziende e professionisti nella trasformazione digitale, progettando siti, software e applicazioni su misura con l'intelligenza artificiale.",
     "cta": [
       {
         "label": "Parliamo del tuo progetto",
@@ -212,9 +212,32 @@
     "guidesTitle": "Magazine e guide",
     "guidesLead": "Approfondimenti, idee e soluzioni pratiche per vivere e lavorare meglio con la tecnologia.",
     "guidesMore": "Tutto il Magazine",
-    "storyTitle": "Esperienza sul campo, visione digitale",
-    "story": "Dal 2011 Trasys opera nel mondo della tecnologia. Oggi mettiamo l'esperienza maturata nell'assistenza tecnica, nelle telecomunicazioni e nel B2B al servizio dello sviluppo software.",
-    "storyMore": "La nostra storia",
+    "storyTitle": "Un percorso professionale, una nuova divisione",
+    "story": "Trasys S.r.l. nasce a Milano nel febbraio 2011 e oggi ha sede a Bergamo. Non una storia da raccontare, ma un percorso di gestione, tecnica e servizi alle imprese: è da questa esperienza sul campo che nasce la nostra divisione di sviluppo software e AI.",
+    "storySteps": [
+      [
+        "2011–2019 · Gestione retail",
+        "Negozi in franchising",
+        "Gestione operativa di punti vendita in franchising Wind 3 e del franchising IT Datamatic per la distribuzione di hardware e software: clienti, processi commerciali, organizzazione del punto vendita e responsabilità diretta dei risultati."
+      ],
+      [
+        "Laboratori tecnici IT",
+        "Assistenza e riparazioni",
+        "Gestione di laboratori di assistenza per riparazioni in e fuori garanzia di smartphone, tablet e PC. Dal 2012 anche telefonia IP e VoIP, con formazione tecnica avanzata sulla piattaforma snom ONE e progetti di centralini IP per aziende."
+      ],
+      [
+        "Dal 2020 · Servizi B2B",
+        "Consulenza per le imprese",
+        "Servizi e consulenza B2B per le imprese come agenzia di telecomunicazioni: analisi delle esigenze, scelta delle soluzioni e affiancamento continuativo, con la conoscenza concreta di come lavorano le aziende."
+      ],
+      [
+        "Oggi · Sviluppo e AI",
+        "La nuova divisione Trasys",
+        "Di recente abbiamo affiancato a questo percorso una divisione di sviluppo software con l'intelligenza artificiale, per favorire l'informatizzazione di piccole e microimprese, liberi professionisti e ristorazione. Perché i piccoli meritano gli stessi servizi dei grandi."
+      ]
+    ],
+    "storyMore": "La nostra storia completa",
+    "storyServices": "I servizi offerti oggi",
     "projectsTitle": "Alcuni progetti",
     "projects": [
       "Edomea",
