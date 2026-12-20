@@ -59,3 +59,12 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ## 20/12/2026 — Revisione grafica e contenuti
 - Documento in `docs/revisione-grafica-contenuti-2026-12-20.md`: prossimi passi P1 (coerenza grafica pagine dettaglio servizio, copertine guide B2B, alt text, foto duplicate), P2 (ampliamento contenuti sulle stesse URL), P3 (form contatti, screenshot progetti, decisione digital signage).
 - Regola permanente: URL congelati, sitemap confrontata prima/dopo ogni PR, verifica LIVE dopo deploy.
+
+## 20/12/2026 — Analytics e SEO Autopilot (candidato)
+- PR draft `feature/analytics-seo-autopilot`: endpoint di lettura `backend/analytics-api.php` + chiave dal pannello SEO Manager + file IndexNow, come su Fotovoltaico Pro. Merge solo su approvazione del titolare (pubblica su www).
+- Dopo merge/deploy: verifica endpoint 503 senza chiave, generazione chiave dal pannello da parte del titolare, inserimento nel flusso sicuro Muse, confronto `status`/`gsc-*` con dashboard SEO/Analytics e baseline 28/90 giorni. GA4 non collegata: decisione separata.
+
+## 20/12/2026 — Operativo Analytics/SEO + divergenze core master (PR accorpata)
+- PR #18 IndexNow mergiata (`b7857f1`) ma deploy fallito allo step backup pre-aggiornamento: sito rimasto a `f81da61`, file IndexNow non ancora live. La PR #19 è confluita nella PR unica del 20/12 (endpoint analytics, adozione IndexNow, default lingue `it`, plugin Foto con `auto_fix` spento, `docs/divergenze-core-master.md`): un solo merge/deploy per rendere tutto operativo. Se il backup pre-aggiornamento fallisce di nuovo, leggere il log backup nel pannello/cPanel prima di ritentare: la causa non è visibile dai log Actions pubblici.
+- Prossimo punto di ripartenza: dopo deploy verde verificare `version.txt`, endpoint 503 senza chiave, file IndexNow 200, sitemap 17 URL, sezione Foto e lingue SEO Manager = `it`; poi il titolare genera la chiave API nel pannello SEO Manager e la inserisce nel flusso sicuro Muse (connettore `custom.trasys-analytics`), baseline 28/90 giorni e confronto con dashboard SEO/Analytics.
+- Divergenze aperte verso il master `edomea/upakk`: registro in `docs/divergenze-core-master.md` (D1–D8). Blocco: nessun percorso di scrittura verificato verso upakk con gli account collegati; serve collaboratore aggiunto da `edomea` o fork autorizzato, poi una sola PR documentale nel master. PR #11 bilingue e #1 homepage restano draft editoriali non approvate, fuori da questo lavoro.

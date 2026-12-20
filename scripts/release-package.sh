@@ -26,6 +26,14 @@ python3 scripts/plugin-files-manifest.py release/public/backend/plugins
 printf '# Cartella dei plugin TPS: codice incluso dal Core, mai raggiungibile dal web.\n# Per escludere un plugin che blocca il pannello: cancella o rinomina la sua cartella (FTP o File Manager di cPanel).\nRequire all denied\n' > release/public/backend/plugins/.htaccess
 for p in release/public/backend/plugins/*/; do test -f "$p.htaccess"; done
 test -f release/public/backend/tools/.htaccess
+# API di lettura Analytics/SEO per Muse: endpoint, passthrough Authorization e riquadro chiave devono arrivare in produzione
+test -f release/public/backend/analytics-api.php
+test -f release/public/backend/analytics-api-core.php
+grep -q 'Authorization passthrough' release/public/backend/.htaccess
+grep -q 'Copia la chiave' release/public/backend/plugins/tps-seo-manager/src/panels.php
+grep -q 'seo_analytics_key_generate' release/public/backend/plugins/tps-seo-manager/src/plugin.php
+test -f release/public/backend/plugins/tps-image-optimizer/src/Fixer.php
+grep -q 'Correggi errore' release/public/backend/plugins/tps-image-optimizer/src/panels.php
 echo "$SHA" > release/public/version.txt
 PHP=/opt/cpanel/ea-php84/root/usr/bin/php
 cat > release/.cpanel.yml <<YML

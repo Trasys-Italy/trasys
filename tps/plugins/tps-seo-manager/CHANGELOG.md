@@ -1,5 +1,9 @@
 # Changelog — TPS SEO Manager
 
+## 0.5.8 — 20/12/2026
+- **API di lettura per Muse**: riquadro nel pannello tecnico per generare/ruotare/revocare la chiave Bearer dell'endpoint `backend/analytics-api.php` (sola lettura sui dati già raccolti; chiave mostrata una volta nel riquadro con pulsante copia, sul server solo hash).
+- **IndexNow**: se la chiave configurata nel pannello non ha un file valido nella radice, viene adottata la chiave del file `<32 esadecimali>.txt` pubblicato con il sito (prova di proprietà). Chiave configurata con file valido invariata.
+
 ## 0.5.3 — 05/12/2026
 - **PageSpeed anche da desktop**: ogni pagina viene misurata da mobile e da desktop.
 - Scheda *Velocità*:

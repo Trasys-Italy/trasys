@@ -2,7 +2,7 @@
 
 Il pannello TPS (login con Authenticator, ruoli, backup, editor dei contenuti, plugin) gira su `https://www.trasys.it/backend/`.
 Copia del Core dal master `edomea/upakk@1776d07` senza i moduli e-commerce (commerce, shop, pudo, catalog, social, shipping).
-Plugin: **TPS Security** e **TPS SEO Manager** (dashboard Analytics dai log del server e SEO con Search Console, Bing, PageSpeed).
+Plugin: **TPS Security**, **TPS SEO Manager** (dashboard Analytics dai log del server e SEO con Search Console, Bing, PageSpeed) e **TPS Image Optimizer** (plugin Foto da Fotovoltaico Pro, correzione automatica spenta finché il titolare non la attiva).
 
 ## Prima installazione (una volta)
 1. Repository **pubblico** (Git di cPanel clona solo repository pubblici). Nessun segreto nel codice.
@@ -17,5 +17,5 @@ Prima di ogni aggiornamento: backup TPS (se configurato).
 
 ## Regole
 - Correzioni al Core o ai plugin si propongono nel master `edomea/upakk`, poi si ricopiano qui.
-- Modifiche locali fatte qui (da riportare al master): attivazione con `activation-key.txt` (`activationKeyImport` in `backend/index.php`, regola in `public/.htaccess`, esclusione dal deploy); etichette "uPakk" scritte nel codice sostituite con il nome del sito (`backend/index.php`, `backend/tools/backup-run.php`, `tps/plugins/tps-seo-manager/src/{Ui,panels}.php`).
+- Modifiche locali fatte qui (da riportare al master): registro completo in `docs/divergenze-core-master.md` (schede D1–D8: API lettura Analytics/SEO e chiave pannello, adozione IndexNow, default lingue `it`, plugin Foto con Fixer, attivazione `activation-key.txt` già in PR #148 su upakk, host canonico, riallineamento SEO Manager 0.5.8→linea master 0.6.1, lastmod opzionale). Al 20/12/2026 manca un percorso di scrittura verificato verso `edomea/upakk`: serve collaboratore aggiunto dal proprietario `edomea` o fork autorizzato.
 - L'account cPanel ospita anche altri siti: i workflow controllano sempre che la cartella sia `~/trasys.it` e cercano solo le righe cron di Trasys.
