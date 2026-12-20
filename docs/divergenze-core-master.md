@@ -38,12 +38,30 @@ Image Optimizer: FVP 0.1.0 con Fixer (divergenza non versionata) / master
   opportunities/keywords/ga4-summary (`not_configured` se GA4 assente);
   genera/ruota/revoca chiave dal pannello con riautenticazione, chiave mostrata
   una volta con pulsante copia, ID etichettato "non è la chiave".
+  Aggiornamento 20/12/2026 (segnalazione titolare su Trasys: campo piccolo con
+  chiave nascosta a scorrimento, pulsante copia non funzionante, 401 con chiave
+  corretta): campo chiave = textarea readonly a tutta larghezza, monospace,
+  `word-break:break-all`, selezione totale a click/focus, chiave intera
+  visibile senza scorrimento; copia con `navigator.clipboard` + fallback
+  selezione/`execCommand('copy')`, feedback «Copiata» solo a copia riuscita e
+  messaggio d'errore altrimenti. Causa accertata del difetto: la CSP del
+  pannello (`style-src 'self'; script-src 'self'`) bloccava stile e `onclick`
+  inline del campo/pulsante: stili in `assets/seo.css` e logica in
+  `assets/seo-key.js` serviti via `plugin_asset`, mai inline nel pannello. Passthrough Authorization rafforzato:
+  `SetEnvIfNoCase`, RewriteRule con `E=HTTP_AUTHORIZATION` ed
+  `E=REDIRECT_HTTP_AUTHORIZATION`, endpoint che legge anche
+  `REDIRECT_REDIRECT_HTTP_AUTHORIZATION`, `Authorization` grezza e
+  `apache_getenv`; pubblicazione con rsync esplicito di `backend/.htaccess`
+  nel `.cpanel.yml` generato (oltre alla copia di `backend/`), con marker che
+  fa fallire il pacchetto se manca. Mai chiavi in query string.
 - Nel master: assente. Da integrare su base SEO Manager 0.6.1 (OAuth, audit,
   hits già presenti), versione assegnata dal master; prefisso chiave e host
   da configurazione, mai hardcoded per sito.
 - Accettazione: test analytics-api + PluginTest verdi; senza chiave 503
   `not_configured`; chiave esistente continua a funzionare dopo riallineamento;
-  `status` riporta proprietà Search Console, freschezza e messaggio ultimo job.
+  `status` riporta proprietà Search Console, freschezza e messaggio ultimo job;
+  chiave intera visibile nel campo senza scorrimento e pulsante copia che copia
+  davvero (verifica visiva del titolare nel pannello autenticato).
 - Stato gate: APERTA — in attesa di gate Master.
 
 ### D2. Adozione file chiave IndexNow (plugin esistente)

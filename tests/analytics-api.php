@@ -183,12 +183,12 @@ $panelKey = (string)($_SESSION['seo_analytics_key_once']['key'] ?? '');
 apiCheck(preg_match('/^trasys_[A-Za-z0-9_-]{40,}$/D', $panelKey) === 1, 'pannello: chiave nello slot di sessione');
 // GET dopo redirect: chiave visibile nel riquadro, campo readonly, ID distinto.
 $html = tpsSeoTechnical($manager);
-apiCheck(str_contains($html, 'Chiave API da copiare ora') && str_contains($html, 'value="' . $panelKey . '"')
+apiCheck(str_contains($html, 'Chiave API da copiare ora') && str_contains($html, '>' . $panelKey . '</textarea>')
     && str_contains($html, 'readonly') && str_contains($html, 'ID chiave (non è la chiave)'),
     'pannello: chiave visibile nel riquadro dopo redirect');
 // Refresh accidentale entro TTL: la chiave è ancora visibile.
 $html = tpsSeoTechnical($manager);
-apiCheck(str_contains($html, 'value="' . $panelKey . '"'), 'pannello: chiave visibile dopo refresh');
+apiCheck(str_contains($html, '>' . $panelKey . '</textarea>'), 'pannello: chiave visibile dopo refresh');
 // Scadenza TTL: slot rimosso, chiave non più in pagina.
 $_SESSION['seo_analytics_key_once']['expires'] = time() - 1;
 $html = tpsSeoTechnical($manager);
@@ -222,8 +222,8 @@ $panelKey2 = (string)($_SESSION['seo_analytics_key_once']['key'] ?? '');
 apiCheck(preg_match('/^trasys_[A-Za-z0-9_-]{40,}$/D', $panelKey2) === 1
     && count(TpsAnalyticsApi::loadKeys($private)) === 1, 'pannello: prima generazione dopo revoca');
 $html = tpsSeoTechnical($manager);
-apiCheck(str_contains($html, '1 chiave/i attiva/e') && str_contains($html, 'value="' . $panelKey2 . '"'),
-    'pannello: chiave visibile nel riquadro dopo generazione');
+apiCheck(str_contains($html, '1 chiave/i attiva/e') && str_contains($html, '>' . $panelKey2 . '</textarea>'),
+    'pannello: chiave intera visibile nel riquadro dopo generazione');
 $msg = tpsSeoTechAction($manager, 'seo_analytics_key_dismiss', []);
 $html = tpsSeoTechnical($manager);
 apiCheck(!isset($_SESSION['seo_analytics_key_once']) && !str_contains($html, $panelKey2),
@@ -248,7 +248,8 @@ apiCheck(TpsAnalyticsApi::authorizationHeader([]) === '' && TpsAnalyticsApi::aut
 // Il blocco .htaccess di passthrough deve esistere nel repository ed essere
 // incluso nell'overlay di pubblicazione workspaces.
 $htaccess = (string)file_get_contents(__DIR__ . '/../backend/.htaccess');
-apiCheck(str_contains($htaccess, 'SetEnvIf Authorization') && str_contains($htaccess, 'E=HTTP_AUTHORIZATION'),
+apiCheck(str_contains($htaccess, 'SetEnvIfNoCase Authorization') && str_contains($htaccess, 'E=HTTP_AUTHORIZATION')
+    && str_contains($htaccess, 'E=REDIRECT_HTTP_AUTHORIZATION'),
     'htaccess: blocco Authorization passthrough presente');
 // Il pacchetto di pubblicazione Trasys copia backend/ per intero e i plugin
 // tps/plugins/* in backend/plugins/: endpoint, .htaccess e riquadro chiave
@@ -256,7 +257,8 @@ apiCheck(str_contains($htaccess, 'SetEnvIf Authorization') && str_contains($htac
 // pacchetto se mancano (controllo marker).
 $publish = (string)file_get_contents(__DIR__ . '/../scripts/release-package.sh');
 apiCheck(str_contains($publish, 'cp -a backend release/public/backend')
-    && str_contains($publish, 'Authorization passthrough'),
+    && str_contains($publish, 'Authorization passthrough')
+    && str_contains($publish, 'rsync -a public/backend/.htaccess'),
     'pubblicazione: backend copiato con controllo blocco Authorization');
 apiCheck(str_contains($publish, 'backend/plugins/tps-seo-manager/src/panels.php')
     && str_contains($publish, 'Copia la chiave')
@@ -266,5 +268,21 @@ $panels = (string)file_get_contents(__DIR__ . '/../tps/plugins/tps-seo-manager/s
 apiCheck(str_contains($panels, 'Chiave API da copiare ora') && str_contains($panels, 'Copia la chiave')
     && !str_contains($panels, 'Copiala ORA'),
     'pannello: campo copia nel riquadro, chiave fuori dal notice generico');
+// Grafica campo chiave (segnalazione 20/12/2026: campo piccolo, copia non
+// funzionante): textarea a tutta larghezza con a capo, copia con fallback
+// execCommand e feedback solo a copia riuscita.
+$keyJs = (string)file_get_contents(__DIR__ . '/../tps/plugins/tps-seo-manager/assets/seo-key.js');
+$seoCss = (string)file_get_contents(__DIR__ . '/../tps/plugins/tps-seo-manager/assets/seo.css');
+apiCheck(str_contains($panels, '<textarea class="seo-key-value" readonly')
+    && str_contains($panels, 'plugin_asset=tps-seo-manager/seo-key.js')
+    && !str_contains($panels, 'onclick=')
+    && str_contains($seoCss, '.seo-key-value') && str_contains($seoCss, 'word-break:break-all')
+    && str_contains($keyJs, 'navigator.clipboard.writeText')
+    && str_contains($keyJs, "document.execCommand('copy')")
+    && str_contains($keyJs, 'Copia non riuscita'),
+    'pannello: chiave intera visibile e copia con fallback (asset, CSP-safe)');
+apiCheck(TpsAnalyticsApi::authorizationHeader(['REDIRECT_REDIRECT_HTTP_AUTHORIZATION' => 'Bearer <redacted>']) === 'Bearer <redacted>'
+    && TpsAnalyticsApi::authorizationHeader(['Authorization' => 'Bearer <redacted>']) === 'Bearer <redacted>',
+    'header: varianti REDIRECT doppia e Authorization grezza');
 
 echo "analytics-api: ok\n";

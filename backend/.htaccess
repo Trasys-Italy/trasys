@@ -10,12 +10,12 @@ Options -Indexes
 # Il pacchetto di pubblicazione copia backend/ per intero: il blocco
 # arriva in produzione insieme alle regole gia' presenti in questo file.
 <IfModule mod_setenvif.c>
-SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+SetEnvIfNoCase Authorization "(.+)" HTTP_AUTHORIZATION=$1
 </IfModule>
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTP:Authorization} (.+)
-RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1,E=REDIRECT_HTTP_AUTHORIZATION:%1]
 </IfModule>
 <IfModule mod_proxy_fcgi.c>
 CGIPassAuth On

@@ -31,6 +31,7 @@ test -f release/public/backend/analytics-api.php
 test -f release/public/backend/analytics-api-core.php
 grep -q 'Authorization passthrough' release/public/backend/.htaccess
 grep -q 'Copia la chiave' release/public/backend/plugins/tps-seo-manager/src/panels.php
+grep -q 'seo-key-value' release/public/backend/plugins/tps-seo-manager/src/panels.php
 grep -q 'seo_analytics_key_generate' release/public/backend/plugins/tps-seo-manager/src/plugin.php
 test -f release/public/backend/plugins/tps-image-optimizer/src/Fixer.php
 grep -q 'Correggi errore' release/public/backend/plugins/tps-image-optimizer/src/panels.php
@@ -43,9 +44,11 @@ deployment:
     - export DEPLOYPATH=\$HOME/${DOCROOT_DIR}/
     - /usr/bin/rsync -a --delete --exclude=.well-known --exclude=/.htaccess --exclude=error_log --exclude=/backend/plugins/ --exclude=/media/ --exclude=/cgi-bin/ --exclude=/activation-key.txt public/ \$DEPLOYPATH
     - /bin/mkdir -p \$DEPLOYPATH/backend/plugins
+    - /usr/bin/rsync -a public/backend/.htaccess \$DEPLOYPATH/backend/.htaccess
     - /usr/bin/rsync -a public/backend/plugins/.htaccess \$DEPLOYPATH/backend/plugins/.htaccess
     - $PHP \$DEPLOYPATH/backend/tools/canonical-host.php \$DEPLOYPATH
     - $PHP \$DEPLOYPATH/backend/tools/content-run.php search >> \$HOME/${PRIVATE_ENV}/search.log 2>&1 || true
 YML
+grep -q 'public/backend/.htaccess' release/.cpanel.yml
 for d in release/public/backend/plugins/*/; do id=$(basename "$d"); printf '    - /usr/bin/rsync -a --delete public/backend/plugins/%s/ $DEPLOYPATH/backend/plugins/%s/\n' "$id" "$id" >> release/.cpanel.yml; done
 echo "Branch generato dal workflow 'Pubblica sito (cPanel)' a partire da $SHA. Non modificare a mano." > release/README.md
