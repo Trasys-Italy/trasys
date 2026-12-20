@@ -446,7 +446,8 @@ final class TpsAnalyticsApi
         $runs = [];
         try {
             foreach ($r->runs(10) as $run) {
-                $runs[] = ['job' => (string)$run['job'], 'started_at' => (string)$run['started_at'], 'ok' => (bool)(int)$run['ok']];
+                $runs[] = ['job' => (string)$run['job'], 'started_at' => (string)$run['started_at'], 'ok' => (bool)(int)$run['ok'],
+                    'message' => mb_substr((string)($run['message'] ?? ''), 0, 300)];
             }
         } catch (Throwable) {
         }

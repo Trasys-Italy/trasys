@@ -45,7 +45,7 @@ $db->put('gsc_index', ['uh' => sha1('https://www.trasys.it/')], [
 $db->put('bing_days', ['day' => '2026-12-17'], ['clicks' => 3, 'impressions' => 40]);
 $pdo->exec("INSERT INTO twc_p_tps_seo_manager_psi (url,run_at,perf,seo,a11y,bp,lcp,cls,tbt,fcp,device)
     VALUES ('https://www.trasys.it/','2026-12-15 03:00:00',88,95,90,92,2.1,0.01,120,1.4,'mobile')");
-$db->logRun('gsc', true, 'ok', '2026-12-18 03:10:00');
+$db->logRun('gsc', true, 'Search Console 2026-12-13 → 2026-12-18: 2 giorni, 3 righe ricerca/pagina', '2026-12-18 03:10:00');
 
 $now = (new DateTimeImmutable('2026-12-19 10:30:00', new DateTimeZone('Europe/Rome')))->getTimestamp();
 $api = new TpsAnalyticsApi($pdo, $private, $pluginData);
@@ -87,7 +87,7 @@ apiCheck($res['code'] === 200 && $res['body']['data_status'] === 'complete', 'st
 $sources = $res['body']['rows']['sources'];
 apiCheck($sources['search_console']['configured'] === true && $sources['search_console']['last_data_date'] === '2026-12-17' && $sources['search_console']['property'] === 'sc-domain:trasys.it', 'status GSC proprietà e freschezza');
 apiCheck($sources['google_analytics_4']['configured'] === false, 'status GA4 non configurato');
-apiCheck($res['body']['rows']['last_runs'][0]['job'] === 'gsc', 'status ultimo run');
+apiCheck($res['body']['rows']['last_runs'][0]['job'] === 'gsc' && str_contains($res['body']['rows']['last_runs'][0]['message'], 'righe'), 'status ultimo run con dettaglio job');
 
 // Traffico con confronto periodo precedente.
 $res = $api->handle('GET', ['route' => 'traffic', 'from' => '2026-12-17', 'to' => '2026-12-18', 'compare' => 'previous'], $auth, '203.0.113.3', $now);
