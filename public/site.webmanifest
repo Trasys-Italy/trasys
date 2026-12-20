@@ -1,1 +1,1 @@
-{"name": "Trasys", "short_name": "Trasys", "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}], "theme_color": "#FFFFFF", "background_color": "#FFFFFF", "display": "browser"}
+{"name": "Trasys", "short_name": "Trasys", "icons": [{"src": "/favicon-96.png", "sizes": "96x96", "type": "image/png"}, {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}], "theme_color": "#FFFFFF", "background_color": "#FFFFFF", "display": "browser"}
