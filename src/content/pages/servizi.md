@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-![Illustrazione: soluzioni digitali per le imprese](/corporate/servizi-hero.svg) Trasys è il partner tecnologico per aziende e professionisti che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro.
+![Illustrazione: soluzioni digitali per le imprese](/corporate/servizi-hero.svg) Trasys è il partner tecnologico per aziende, liberi professionisti e attività locali che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro. L'uso estensivo dell'AI nei nostri processi, con supervisione umana, riduce i costi di realizzazione e rende la qualità accessibile anche ai piccoli.
 
 - ![Illustrazione: siti web ed e-commerce aziendali](/corporate/servizio-web.svg)
 
