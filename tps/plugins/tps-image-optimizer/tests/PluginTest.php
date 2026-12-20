@@ -2,6 +2,7 @@
 declare(strict_types=1);
 // TPS Image Optimizer: runtime, varianti (editor ed e-commerce), contratto images.variants del Core, servizio subito dopo
 // il caricamento, varianti orfane, scadenze, regole Google sulle pagine, pannello e azioni.
+if (!extension_loaded('gd') || !extension_loaded('pdo_sqlite')) { echo "SKIP PluginTest Foto: estensioni gd/pdo_sqlite assenti (aggiungerle alla CI come nel master upakk)\n"; return; }
 $repo = dirname(__DIR__, 4);
 require $repo . '/backend/plugin-runtime.php';
 require $repo . '/backend/image-variants.php';
