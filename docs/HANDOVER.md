@@ -86,3 +86,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ## 20/12/2026 — Dashboard SMM ibrida (candidato)
 - PR unica da main `9a3446c` (PR #23 e #24 live): plugin `tps-smm` 0.1.0 spento di default, filtro brand `trasys-*` su account condiviso con FVP, coda lead dal modulo contatti (hook best-effort dopo email, solo a plugin attivo) e lead nativi Meta, KPI/CPL, stati lead, retention 24 mesi, scheda C12 divergenze, riferimenti master a `Trasys-Italy/upakk`.
 - Prossimo punto: CI verde e merge autorizzato dal titolare (deploy automatico su main, plugin resta spento, sitemap 18 URL); poi attivazione guidata: backup, attiva plugin da pannello tecnico, copia `meta-smm.json` privato, campagne `[trasys-…]`, lead di prova + confronto Gestione inserzioni. Fase 0 Meta (verifica azienda, pubblicazione app, accesso avanzato) resta bloccante per la sync reale.
+
+## 20/12/2026 — Homepage percorso professionale (candidato)
+- PR aperta e non mergiata: sezione homepage «Un percorso professionale, una nuova divisione» (franchising, laboratori IT, B2B, divisione sviluppo AI), scheda C13.
+- Prossimo punto: visione/approvazione del titolare, poi merge autorizzato, deploy e verifica live desktop/mobile; sponsorizzazioni social solo da gennaio 2027.
