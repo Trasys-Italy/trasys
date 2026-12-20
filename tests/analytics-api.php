@@ -183,12 +183,12 @@ $panelKey = (string)($_SESSION['seo_analytics_key_once']['key'] ?? '');
 apiCheck(preg_match('/^trasys_[A-Za-z0-9_-]{40,}$/D', $panelKey) === 1, 'pannello: chiave nello slot di sessione');
 // GET dopo redirect: chiave visibile nel riquadro, campo readonly, ID distinto.
 $html = tpsSeoTechnical($manager);
-apiCheck(str_contains($html, 'Chiave API da copiare ora') && str_contains($html, 'value="' . $panelKey . '"')
+apiCheck(str_contains($html, 'Chiave API da copiare ora') && str_contains($html, '>' . $panelKey . '</textarea>')
     && str_contains($html, 'readonly') && str_contains($html, 'ID chiave (non è la chiave)'),
     'pannello: chiave visibile nel riquadro dopo redirect');
 // Refresh accidentale entro TTL: la chiave è ancora visibile.
 $html = tpsSeoTechnical($manager);
-apiCheck(str_contains($html, 'value="' . $panelKey . '"'), 'pannello: chiave visibile dopo refresh');
+apiCheck(str_contains($html, '>' . $panelKey . '</textarea>'), 'pannello: chiave visibile dopo refresh');
 // Scadenza TTL: slot rimosso, chiave non più in pagina.
 $_SESSION['seo_analytics_key_once']['expires'] = time() - 1;
 $html = tpsSeoTechnical($manager);
