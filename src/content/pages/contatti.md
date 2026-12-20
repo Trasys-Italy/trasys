@@ -6,7 +6,7 @@ published: 2026-12-17
 draft: false
 ---
 
-![Conversazione con Trasys: scrivici o chiamaci](/corporate/contatti.svg) Raccontaci il tuo progetto: ascoltiamo le tue esigenze e ti rispondiamo con una proposta chiara su tempi e costi. Puoi usare il modulo qui sotto, scriverci via email o WhatsApp, oppure chiamarci.
+![Conversazione con Trasys: scrivici o chiamaci](/corporate/contatti.svg) Che tu guidi un'azienda, uno studio professionale o un locale, raccontaci il tuo progetto: ascoltiamo le tue esigenze e ti rispondiamo con una proposta chiara su tempi e costi. Puoi usare il modulo qui sotto, scriverci via email o WhatsApp, oppure chiamarci.
 
 ## Sede aziendale
 

@@ -18,7 +18,7 @@ draft: false
 
 ## Per chi è pensato
 
-Per imprese che devono presentarsi in modo credibile, raccogliere richieste qualificate o vendere online senza dipendere da strumenti generici difficili da governare. Il lavoro parte dai contenuti e dai processi reali dell'azienda: chi aggiorna le pagine, come arrivano le richieste, come si gestiscono ordini, catalogo e assistenza.
+Per imprese e liberi professionisti che devono presentarsi in modo credibile, raccogliere richieste qualificate o vendere online senza dipendere da strumenti generici difficili da governare. Per la ristorazione realizziamo anche menù digitali con QR code, ordini e pagamenti dal sito e collegamenti alle principali piattaforme di delivery: il dettaglio è nella pagina [Servizi](/servizi/#ristorazione-e-locali). Il lavoro parte dai contenuti e dai processi reali dell'azienda: chi aggiorna le pagine, come arrivano le richieste, come si gestiscono ordini, catalogo e assistenza.
 
 ## Come lavoriamo
 

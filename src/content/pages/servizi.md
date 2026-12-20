@@ -1,6 +1,6 @@
 ---
 title: "Soluzioni digitali per le PMI"
-description: "Software, app, siti web, e-commerce, automazione, telecomunicazioni, digital signage e assistenza IT per le PMI."
+description: "Software, siti, e-commerce, menù digitali e automazione per PMI, liberi professionisti e ristorazione: soluzioni digitali su misura da Bergamo."
 h1: "Soluzioni per la tua impresa"
 published: 2026-12-19
 draft: false
@@ -49,6 +49,16 @@ draft: false
   ## Consulenza & assistenza IT
 
   Analisi dei bisogni tecnologici, supporto informatico, reti e posta elettronica. Progettiamo il percorso in base alle priorità e alle risorse dell'impresa.
+
+## Liberi professionisti
+
+Anche senza un'azienda strutturata, uno studio professionale ha bisogno di essere trovato, contattato e pagato senza attriti. Realizziamo siti vetrina professionali con i servizi e i contatti in evidenza, moduli per richieste e prenotazione di appuntamenti, aree riservate per scambiare documenti con i clienti e pagamenti online dal sito. L'obiettivo è ridurre telefonate e passaggi manuali, lasciando al professionista il tempo per il proprio lavoro.
+
+## Ristorazione e locali
+
+Per ristoranti, pizzerie e bar il digitale deve lavorare in sala e in cucina, non solo in vetrina. Realizziamo **menù digitali con QR code al tavolo**, aggiornabili in autonomia senza ristampare — piatti, prezzi, allergeni e traduzioni sempre allineati — insieme a sito web e comunicazione locale per farsi trovare dai clienti della zona.
+
+Sul fronte ordini, colleghiamo il sito alle **principali piattaforme di food delivery** e realizziamo **ordini e pagamenti direttamente dal sito del locale**: il cliente ordina e paga online, il locale riceve la richiesta già completa e riduce le telefonate negli orari di punta. Il delivery è un canale in crescita per la ristorazione: presidiarlo con strumenti propri, accanto alle piattaforme, significa non dipendere da un solo canale.
 
 ## Costruiamo insieme la soluzione più adatta
 

@@ -88,7 +88,7 @@ function trsContactSubject(array $data): string
 function trsContactBody(array $data): string
 {
     $rows = [
-        'Azienda' => $data['azienda'],
+        'Azienda / Studio' => $data['azienda'],
         'Nome e cognome' => $data['nome_cognome'],
         'Indirizzo' => $data['indirizzo'],
         'Città' => $data['citta'],
