@@ -144,6 +144,17 @@ Image Optimizer: FVP 0.1.0 con Fixer (divergenza non versionata) / master
   articolo/pagina), sitemap e URL invariati.
 - Stato gate: APERTA (opzionale).
 
+### D9. Reply-To per singolo messaggio SMTP + modulo contatti (Core)
+- Origine: Trasys 20/12/2026, modulo contatti pubblico con invio a
+  info@trasys.it e Reply-To del mittente.
+- File: `backend/smtp-core.php` (parametro opzionale `replyTo` in
+  `smtpSendText`/`smtpCurl`, validato come indirizzo), `backend/contact-form.php`
+  (endpoint pubblico: validazione, honeypot, origine, rate-limit),
+  `tests/contact-form.php`, `tests/smtp.php`.
+- Nel master: portare parametro e pattern endpoint; destinatario e testi
+  restano configurazione locale del sito.
+- Stato gate: APERTA.
+
 ## Già allineati / nessuna azione
 - Classificazione salute SEO (severità e punteggio): identica in FVP, master,
   Trasys.
@@ -171,3 +182,104 @@ SHA di merge nel master, versione assegnata nel master, commit di
 riallineamento del sito di origine. La scheda si marca CHIUSA, non si cancella.
 Nessuna approvazione presunta: esito del gate solo dal Developer Master,
 legato allo SHA esatto del candidato.
+
+## Collaborazione Muse — aggiornamenti effettuati
+
+Registro delle modifiche realizzate da Muse su Trasys (PR #22 e PR #23, 20/12/2026),
+da riportare nel core master `edomea/upakk` secondo la classificazione di ogni scheda.
+Le personalizzazioni locali Trasys NON vanno portate nel master: sono schedate solo per
+tracciabilità, così non vengono copiate per errore. La PR su `edomea/upakk` resta bloccata
+finché manca un percorso di scrittura (collaboratore aggiunto da `edomea` o fork autorizzato):
+queste schede sono l'ordine di lavoro eseguibile dal Master.
+
+### C1. Copertine e illustrazioni SVG, coerenza colori guide
+- Fatto: 14 illustrazioni SVG originali Bright Corporate (PR #22) e 13 nuove (PR #23);
+  stessa copertina in homepage e indice Magazine; nessuna immagine di contenuto duplicata tra pagine.
+- File: `public/corporate/*.svg`, `src/styles/theme.css`, `src/views/Home.astro`, contenuti pagine.
+- Classificazione: personalizzazione locale Trasys (asset e testi). Nel master va solo il
+  principio: copertine come SVG testuali versionabili, stessa immagine per la stessa guida ovunque.
+- Verifiche: build, inventario duplicati prima/dopo, alt descrittivi.
+
+### C2. Icone nelle card testuali
+- Fatto: chip gradiente + icona SVG decorativa nelle card a cascata (dettaglio servizio,
+  Chi siamo, Progetti, Labs, Metodo e pubblici in homepage).
+- File: `src/styles/theme.css` (data-URI SVG per nth-child), `src/views/Home.astro`.
+- Classificazione: candidato tema master (pattern card con icona), icone specifiche locali.
+- Nel master: aggiungere al tema un componente/blocco card con icona opzionale, invece di
+  selettori nth-child locali.
+
+### C3. WhatsApp professionale
+- Fatto: via numero/link grezzi dall'hero; pulsante con icona ufficiale e messaggio
+  precompilato in CTA home e card Contatti; nessun pulsante flottante (già in navigazione).
+- File: `src/views/Home.astro`, `src/views/Contatti.astro`, `src/tps.config.ts` (numero locale).
+- Classificazione: candidato tema master (pulsante WhatsApp con icona nel tema); numero locale.
+- Nel master: sostituire l'icona generica `up-nav-wa` con il glifo WhatsApp e riusarlo nelle CTA.
+
+### C4. Form contatti con invio email
+- Fatto: modulo completo (Azienda/Studio, nome e cognome, indirizzo, città, email, telefono,
+  messaggio, servizio di interesse preselezionabile, consenso privacy), endpoint con validazione
+  server, honeypot, controllo origine, rate-limit, invio SMTP Core con Reply-To mittente (D9).
+- File: `src/views/Contatti.astro`, `backend/contact-form.php`, `backend/smtp-core.php`,
+  `tests/contact-form.php`, `tests/smtp.php`, marker in `scripts/release-package.sh`.
+- Classificazione: Core master (endpoint + Reply-To) con testi/destinatario locali.
+- Nel master: portare endpoint e parametro `replyTo`, rendere destinatario e campi
+  configurabili da `site.php`/pannello; test inclusi.
+
+### C5. Pagina servizi offerti / base listino
+- Fatto: `/servizi-offerti/`, catalogo 12 schede ancorabili da dati strutturati
+  (`src/data/servizi-offerti.ts`, campo `prezzo` null finché il titolare non fissa il listino),
+  politica commerciale, sezione soluzioni personalizzate, schema ItemList/Service senza prezzi.
+- File: `src/data/servizi-offerti.ts`, `src/views/ServiziOfferti.astro`,
+  `src/content/pages/servizi-offerti.md`, rotta in `src/pages/[...path].astro`.
+- Classificazione: candidato tema/Core (vista catalogo servizi riutilizzabile); contenuti locali.
+- Nel master: vista generica alimentata da file dati del progetto, prezzi opzionali.
+
+### C6. Revisione pagine: foto, alt, meta, contenuti
+- Fatto: audit 17 pagine, immagini distinte, alt descrittivi, meta ricerca/crediti,
+  Progetti e pagine servizio riscritte/ampliate, pubblici e settori espliciti.
+- File: `src/content/pages/*.md`, `src/i18n/locales/it.json`, `docs/revisione-grafica-contenuti-2026-12-20.md`.
+- Classificazione: personalizzazione locale Trasys. Nel master: solo la checklist di revisione.
+- Residuo locale: provenienza/licenza foto corporate webp da registrare nei crediti.
+
+### C7. Guide Magazine informative
+- Fatto: 6 guide riscritte secondo skill `blog_editorial`, fonti primarie citate, una CTA discreta,
+  quality gate 91–93/100; titoli/description entro i limiti schema (70/160 caratteri).
+- File: `src/content/blog/*.md`.
+- Classificazione: contenuto locale. Nel master: schema frontmatter con limiti già presenti;
+  valutare messaggio d'errore build più chiaro quando titolo/description superano i limiti.
+
+### C8. Redirect backend senza www
+- Fatto: causa regressione individuata (RewriteEngine locale in `backend/.htaccess` esclude le
+  regole root in Apache); blocco 301 aggiunto in `backend/.htaccess`, marker e test.
+- File: `backend/.htaccess`, `scripts/release-package.sh`, `tests/canonical-host.php`.
+- Classificazione: Core master (ogni sito con host canonico e passthrough Authorization ha lo
+  stesso rischio). Nel master: generare il blocco dal dominio configurato, non hardcoded,
+  e aggiungere il test di regressione.
+
+### C9. Placeholder ricerca header mobile
+- Fatto: header mobile su una riga (logo, ricerca leggibile, menu icona), placeholder «Cerca…» intero.
+- File: `src/styles/theme.css` (override locale), testi ricerca in `src/i18n/locales/it.json`.
+- Classificazione: candidato tema master (CSS header responsive del tema 0.6.1).
+- Nel master: correggere breakpoint header nel tema e rimuovere l'override locale.
+
+### C10. Messaggio AI / qualità accessibile e politica commerciale
+- Fatto: sezione «I piccoli meritano gli stessi servizi dei grandi», politica commerciale in
+  pagina servizi, soluzioni personalizzate con lo stesso criterio.
+- File: `src/views/Home.astro`, `src/content/pages/servizi-offerti.md`, Chi siamo, Servizi.
+- Classificazione: personalizzazione locale Trasys (posizionamento del titolare). Non portare nel master.
+
+### C11. Provenienza lead nel modulo contatti (UTM + ID campagna/inserzione)
+- Fatto: cattura first-touch in sessione (`sessionStorage`, nessuno strumento di
+  profilazione/pixel) dei parametri UTM e degli ID campagna/gruppo/inserzione dai
+  link sponsorizzati, su qualsiasi pagina di atterraggio; campi nascosti nel modulo,
+  sanificazione server con limiti (ID solo numerici, landing solo percorso interno,
+  mai bloccante per il lead), sezione «Provenienza» nell'email e struttura dati
+  `provenienza` pronta per la futura coda lead/dashboard SMM. Informativa privacy
+  aggiornata in coerenza.
+- File: `public/tps-avviso.js`, `src/views/Contatti.astro`, `backend/contact-form.php`,
+  `tests/contact-form.php`, `src/i18n/locales/it.json`.
+- Classificazione: Core master (cattura provenienza + sanificazione + sezione email),
+  chiavi/etichette configurabili per progetto. Nel master: spostare la cattura dallo
+  script avviso a uno script tecnico dedicato caricato dal tema, con gli stessi campi.
+- Verifiche: test PHP in CI (conservazione, sanificazione, scarto valori sporchi,
+  assenza sezione senza dati); build e sitemap invariata.
