@@ -14,7 +14,7 @@ final class TpsSeoManager
     /** Versione delle regole di conteggio del traffico: se cambia, i conteggi si ricalcolano dal log. */
     public const TRAFFIC_VERSION = 2;
 
-    public const DEFAULTS = ['host' => '', 'log_path' => '', 'timezone' => 'Europe/Rome', 'docroot' => '', 'property' => '', 'langs' => 'it,en,pl', 'inspect_per_day' => 40,
+    public const DEFAULTS = ['host' => '', 'log_path' => '', 'timezone' => 'Europe/Rome', 'docroot' => '', 'property' => '', 'langs' => 'it', 'inspect_per_day' => 40,
         'bing_site' => '', 'indexnow_key' => '', 'psi_pages' => 8];
 
     /** Fonti con chiave segreta (file cifrati nella cartella privata). */
@@ -47,8 +47,11 @@ final class TpsSeoManager
         if ($s['docroot'] === '') $s['docroot'] = dirname($this->pluginDir, 3); // backend/plugins/<id> → cartella del sito
         if ($s['property'] === '' && $s['host'] !== '') $s['property'] = 'sc-domain:' . preg_replace('/^www\./', '', $s['host']);
         if ($s['bing_site'] === '' && $s['host'] !== '') $s['bing_site'] = 'https://' . $s['host'] . '/';
-        if ($s['indexnow_key'] === '' && is_dir($s['docroot'])) {
-            // chiave IndexNow pubblicata con il sito: file <32 esadecimali>.txt che contiene il proprio nome
+        if (is_dir($s['docroot']) && !TpsSeoIndexNow::keyFileOk($s['docroot'], (string)$s['indexnow_key'])) {
+            // Chiave IndexNow pubblicata con il sito: file <32 esadecimali>.txt che contiene il proprio nome.
+            // Il file pubblicato è la prova di proprietà: si adotta anche se nel pannello resta una chiave
+            // precedente il cui file manca o non è valido. Se la chiave configurata ha il suo file valido,
+            // resta quella (comportamento invariato).
             foreach (glob(rtrim($s['docroot'], '/') . '/*.txt') ?: [] as $f) {
                 $k = basename($f, '.txt');
                 if (preg_match('/^[a-f0-9]{32}$/D', $k) && trim((string)file_get_contents($f)) === $k) { $s['indexnow_key'] = $k; break; }

@@ -223,6 +223,8 @@ sok(str_contains($m->job('log'), '1 visite della squadra') && $rep->trafficTotal
 sok($rep->httpTotals($today, $today)['requests'] === 22, 'HTTP include anche richieste della squadra');
 
 // ---------------------------------------------------------------- salute del sito
+sok($m->settings()['langs'] === 'it', 'sito monolingua: nessun hreflang en/pl atteso di default');
+$m->saveSettings(['langs' => 'it,en,pl']); // sito di prova multilingua: il controllo deve scattare
 $msg = $m->job('health');
 $h = $m->readJson('health.json');
 sok($h['pages'] === 4, 'pagine dalla sitemap: ' . $msg);
@@ -297,6 +299,15 @@ $GLOBALS['indexnow429'] = true;
 try { $m->job('indexnow'); sok(false, 'IndexNow 429'); } catch (RuntimeException $e) { sok(str_contains($e->getMessage(), 'rallentare'), 'IndexNow 429 spiegato'); }
 $GLOBALS['indexnow429'] = false;
 sok(str_contains($m->job('indexnow'), '1 indirizzi'), 'dopo il 429 la pagina resta in coda e riparte');
+// Adozione file chiave pubblicato: chiave configurata senza file valido -> vince il file in radice (prova di proprietà)
+$pubKey = '0123456789abcdef0123456789abcdef';
+file_put_contents($site . '/' . $pubKey . '.txt', $pubKey . "\n");
+$m->saveSettings(['indexnow_key' => 'chiavevecchia123']);
+sok($m->settings()['indexnow_key'] === $pubKey, 'IndexNow: file pubblicato adottato se la chiave configurata non ha file valido');
+// Chiave configurata con file valido: resta quella anche se esiste un altro file valido
+$m->saveSettings(['indexnow_key' => 'testkey12345']);
+sok($m->settings()['indexnow_key'] === 'testkey12345', 'IndexNow: chiave configurata con file valido invariata');
+unlink($site . '/' . $pubKey . '.txt');
 // rapporti importati (OpenSEO)
 @mkdir($priv . '/plugin-data/tps-seo-manager/imports', 0700, true);
 file_put_contents($priv . '/plugin-data/tps-seo-manager/imports/ai-visibility.json', json_encode(['generated_at' => '2026-12-07', 'summary' => ['mention_rate' => 0.25], 'prompts' => [['prompt' => 'dove comprare nduja', 'engines' => ['chatgpt' => ['mentioned' => true, 'cited' => true], 'perplexity' => ['mentioned' => false]]]], 'competitors' => [['domain' => 'giuincalabria.com', 'mentions' => 3]]]));
