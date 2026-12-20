@@ -98,6 +98,10 @@
 ## 20/12/2026 — Copertine guide consumer (completamento P1)
 - Verifica LIVE post PR #16: pagine dettaglio servizio, Contatti e Servizi corrette; indice guide con copertina solo sulle tre guide B2B. Aggiunte copertine anche alle tre guide consumer (memoria smartphone, PC lento, Wi-Fi) con lo stesso meccanismo CSS locale. Sitemap invariata da verificare in build.
 
+## 20/12/2026 — IndexNow: file della chiave (candidato)
+- Verifica pannello SEO Manager: log, Search Console, Bing, PageSpeed, salute e audit email collegati; IndexNow con chiave impostata ma file `<chiave>.txt` mancante nella radice, lavoro notturno in errore il 19/12.
+- Aggiunto `public/4263fbbe4d5d65bda3f32e9fa8750b53.txt` contenente la chiave pubblica già configurata nel pannello: dopo il deploy il SEO Manager lo riconosce e IndexNow passa ad attivo.
+
 ## 20/12/2026 — Analytics e SEO Autopilot: endpoint di lettura + IndexNow (candidato)
 - Endpoint `backend/analytics-api.php` in sola lettura (solo GET, chiave Bearer con hash lato server, lockout) sui dati già raccolti dal TPS SEO Manager: status, traffico log, Search Console (proprietà, freschezza e `data_status` su status e rotte `gsc-*`), indicizzazione, salute, crawler, Bing, PageSpeed, opportunità, parole chiave; `ga4-summary` dichiara `not_configured` (GA4 non collegata). Replica del modello Fotovoltaico Pro, chiave con prefisso `trasys_`.
 - Gestione chiave nel pannello tecnico SEO Manager (riquadro «API di lettura per Muse»: genera/ruota/revoca con riautenticazione, chiave mostrata una volta nel riquadro con pulsante copia, ID etichettato «non è la chiave»); `backend/.htaccess` con passthrough Authorization per cPanel PHP-FPM/CGI; controlli marker in `scripts/release-package.sh` perché endpoint e riquadro arrivino davvero in produzione.
