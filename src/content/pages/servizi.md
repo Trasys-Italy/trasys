@@ -6,9 +6,9 @@ published: 2026-12-19
 draft: false
 ---
 
-![Infrastrutture digitali e servizi cloud per le imprese](/corporate/cloud.webp) Trasys è il partner tecnologico per aziende e professionisti che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro.
+![Illustrazione: soluzioni digitali per le imprese](/corporate/servizi-hero.svg) Trasys è il partner tecnologico per aziende e professionisti che desiderano costruire o migliorare la propria presenza digitale, integrare strumenti e semplificare il lavoro.
 
-- ![Siti web ed e-commerce aziendali](/corporate/web.webp)
+- ![Illustrazione: siti web ed e-commerce aziendali](/corporate/servizio-web.svg)
 
   ## Web & e-commerce
 
@@ -16,7 +16,7 @@ draft: false
 
   [Scopri web ed e-commerce](/siti-web-e-commerce/).
 
-- ![Software e applicazioni personalizzate](/corporate/software.webp)
+- ![Illustrazione: software e applicazioni personalizzate](/corporate/servizio-software.svg)
 
   ## Software & app
 
@@ -24,7 +24,7 @@ draft: false
 
   [Scopri lo sviluppo software](/sviluppo-software/).
 
-- ![Intelligenza artificiale e automazione dei processi](/corporate/ai.webp)
+- ![Illustrazione: intelligenza artificiale e automazione dei processi](/corporate/servizio-ai.svg)
 
   ## AI & automazione
 
@@ -32,19 +32,19 @@ draft: false
 
   [Scopri AI e automazione](/ai-automazione/).
 
-- ![Cloud, IoT e telecomunicazioni aziendali](/corporate/cloud.webp)
+- ![Illustrazione: cloud, IoT e telecomunicazioni aziendali](/corporate/servizio-cloud.svg)
 
   ## Cloud, IoT & telecomunicazioni
 
   Connettività, telefonia IP e VoIP, dispositivi connessi e integrazioni. Definiamo insieme i requisiti dell'infrastruttura, della protezione dei dati e della continuità operativa.
 
-- ![Digital signage e schermi per spazi aziendali](/corporate/signage.webp)
+- ![Illustrazione: digital signage e schermi per spazi aziendali](/corporate/servizio-signage.svg)
 
   ## Digital signage
 
   LED wall e schermi digitali per punti vendita e spazi aziendali: configurazione degli impianti, gestione dei contenuti e comunicazione visiva.
 
-- ![Consulenza e assistenza IT per le imprese](/corporate/consulting.webp)
+- ![Illustrazione: consulenza e assistenza IT per le imprese](/corporate/servizio-consulenza.svg)
 
   ## Consulenza & assistenza IT
 
@@ -52,4 +52,4 @@ draft: false
 
 ## Costruiamo insieme la soluzione più adatta
 
-[Parliamo del tuo progetto](/contatti/).
+[Parliamo del tuo progetto](/contatti/#modulo).

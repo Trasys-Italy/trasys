@@ -6,26 +6,12 @@ published: 2026-12-17
 draft: false
 ---
 
-![Conversazione con Trasys: scrivici o chiamaci](/corporate/contatti.svg) Raccontaci il tuo progetto: ascoltiamo le tue esigenze e ti rispondiamo con una proposta chiara su tempi e costi.
-
-## Come contattarci
-
-- **Email**
-
-  [info@trasys.it](mailto:info@trasys.it)
-
-- **Telefono**
-
-  [+39 351 000 9000](tel:+393510009000)
-
-- **WhatsApp**
-
-  [Avvia una conversazione](https://wa.me/393510009000)
+![Conversazione con Trasys: scrivici o chiamaci](/corporate/contatti.svg) Raccontaci il tuo progetto: ascoltiamo le tue esigenze e ti rispondiamo con una proposta chiara su tempi e costi. Puoi usare il modulo qui sotto, scriverci via email o WhatsApp, oppure chiamarci.
 
 ## Sede aziendale
 
-**Trasys S.r.l.**  
-Via San Sisto 34, 24126 Bergamo (BG), Italia  
+**Trasys S.r.l.**
+Via San Sisto 34, 24126 Bergamo (BG), Italia
 P. IVA IT07255860962
 
 Per i piccoli problemi informatici di tutti i giorni consulta le nostre [guide](/guide/).

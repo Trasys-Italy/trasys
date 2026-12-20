@@ -136,6 +136,17 @@ Image Optimizer: FVP 0.1.0 con Fixer (divergenza non versionata) / master
   articolo/pagina), sitemap e URL invariati.
 - Stato gate: APERTA (opzionale).
 
+### D9. Reply-To per singolo messaggio SMTP + modulo contatti (Core)
+- Origine: Trasys 20/12/2026, modulo contatti pubblico con invio a
+  info@trasys.it e Reply-To del mittente.
+- File: `backend/smtp-core.php` (parametro opzionale `replyTo` in
+  `smtpSendText`/`smtpCurl`, validato come indirizzo), `backend/contact-form.php`
+  (endpoint pubblico: validazione, honeypot, origine, rate-limit),
+  `tests/contact-form.php`, `tests/smtp.php`.
+- Nel master: portare parametro e pattern endpoint; destinatario e testi
+  restano configurazione locale del sito.
+- Stato gate: APERTA.
+
 ## Già allineati / nessuna azione
 - Classificazione salute SEO (severità e punteggio): identica in FVP, master,
   Trasys.

@@ -89,3 +89,33 @@ Intervento (branch `fix/home-magazine-foto`, una PR, merge solo su approvazione 
 - Meta description home e Magazine ampliate; link interni aggiunti nelle guide (AI, digitalizzazione, memoria).
 - URL invariati: sitemap da confrontare in build (17 URL). Digital signage: citato in home/servizi/progetti,
   decisione pagina dedicata ancora aperta, nessuna promessa nuova aggiunta.
+
+## Aggiornamento 20/12/2026 — Revisione completa 17 pagine + modulo contatti + guide informative
+
+Richiesta del titolare: rivedere tutte le pagine con gli stessi criteri segnalati una a una
+(foto duplicate, card senza icone, contatti grezzi, contenuti elementari), aggiungere il modulo
+contatti con invio a info@trasys.it e riscrivere le guide in chiave informativa.
+
+| Pagina | Trovato | Corretto |
+| --- | --- | --- |
+| Home | numero/WhatsApp grezzi in hero, copertine diverse dal Magazine, card Metodo senza icone | via riferimenti grezzi, pulsante WhatsApp con icona in CTA, copertine allineate, icone Metodo |
+| Servizi | hero = card Cloud, card con foto riusate da home/dettaglio | hero e 6 card con illustrazioni distinte, CTA al modulo |
+| Siti web ed e-commerce | 105 parole, card testuali senza icone, foto riusata | ampliata (~214 parole), icone pertinenti, hero distinto |
+| Sviluppo software | 124 parole, card senza icone, foto riusata | ampliata (~214 parole), icone, hero distinto |
+| AI & automazione | 98 parole, foto riusata | ampliata (~207 parole) con applicazioni a card con icone, hero distinto |
+| Chi siamo | foto hero riusata (home), card storia senza icone | illustrazione dedicata, icone percorso |
+| Progetti | FVP «sito vetrina», descrizioni una riga, foto riusata | riscritta: FVP piattaforma B2B lead generation, descrizioni accurate, icone, hero distinto |
+| Trasys Labs | foto riusata, card senza icone | illustrazione dedicata, icone, CTA modulo |
+| Contatti | nessun form, contatti come lista | modulo completo verso info@trasys.it, card Email/Telefono/WhatsApp |
+| Magazine /guide/ | copertine gradiente diverso dalla home | stessa copertina home/indice, 6 distinte |
+| 6 guide | contenuti elementari, taglio catalogo, nessuna copertina nel testo | riscritte informative con fonti primarie, copertina in testa, una CTA discreta |
+| Privacy | non citava il modulo contatti | sezione «Dati che ci invii» estesa al modulo |
+| Cerca | meta description generica | testi ricerca locali con meta descrittiva |
+| Crediti foto | meta breve; registro foto vuoto ma foto webp in home | meta ampliata; provenienza/licenza foto da chiarire (decisione titolare) |
+| Header (tutte) | placeholder ricerca troncato e menu a capo a mobile | una riga: logo, ricerca leggibile, menu icona |
+
+Verifiche locali: build produzione, sitemap 17 URL, nessuna immagine di contenuto duplicata tra
+pagine (solo logo), nessun alt vuoto, link interni esistenti. Render visivo locale non possibile
+nell'ambiente di lavoro: controllo desktop/mobile da fare sul live dopo il deploy.
+Residui/decisioni: digital signage (pagina dedicata), licenza foto corporate webp, rimozione file
+`guida-*.svg` non più referenziati, configurazione SMTP nel pannello da confermare con invio di prova.

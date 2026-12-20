@@ -1,6 +1,7 @@
 ---
 // Pagine del sito per ogni lingua. Per un nuovo tipo di pagina: chiave in src/i18n/config.ts + riga qui.
 import Home from '../views/Home.astro';
+import Contatti from '../views/Contatti.astro';
 import Blog from '@edomea/tps-theme/views/Blog.astro';
 import Post from '@edomea/tps-theme/views/Post.astro';
 import Newsletter from '@edomea/tps-theme/views/Newsletter.astro';
@@ -40,7 +41,8 @@ const vars = { owner: site.owner, address: site.ownerAddress, email: site.email 
 {view === 'home' && <Home lang={lang} />}
 {view === 'blog' && <Blog lang={lang} />}
 {view === 'post' && <Post lang={lang} post={post} />}
-{view === 'page' && <PageView lang={lang} page={page} />}
+{view === 'page' && page.id === 'contatti' && <Contatti lang={lang} page={page} />}
+{view === 'page' && page.id !== 'contatti' && <PageView lang={lang} page={page} />}
 {view === 'newsletter' && <Newsletter lang={lang} />}
 {view === 'credits' && <Credits lang={lang} />}
 {view === 'search' && <Search lang={lang} />}

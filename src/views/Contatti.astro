@@ -1,0 +1,186 @@
+---
+// Pagina Contatti di Trasys: testo dal Content Editor (pages/contatti) + modulo
+// di richiesta che invia via email a info@trasys.it (backend/contact-form.php).
+import Base from '@edomea/tps-theme/layouts/Base.astro';
+import { render } from 'astro:content';
+import { type Lang, href, alternates } from '../i18n/config';
+interface Props { lang: Lang; page: any }
+const { lang, page } = Astro.props;
+const { Content } = await render(page.entry);
+const waText = encodeURIComponent('Buongiorno, vorrei informazioni sui servizi Trasys.');
+const wa = `https://wa.me/393510009000?text=${waText}`;
+const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: page.title, description: page.description, inLanguage: 'it' };
+---
+<Base lang={lang} title={`${page.title} | Trasys`} description={page.description} alternates={alternates('page', page.id, page.langs)} jsonLd={ld}>
+  <article class="section wrap tps-page contact-page" data-tps-content="pages/contatti">
+    <h1>{page.h1}</h1>
+    <div class="tps-page-body" data-tps-md="body"><Content /></div>
+
+    <ul class="contact-cards">
+      <li>
+        <strong>Email</strong>
+        <p>Per richieste e preventivi, anche con allegati.</p>
+        <a href="mailto:info@trasys.it">info@trasys.it</a>
+      </li>
+      <li>
+        <strong>Telefono</strong>
+        <p>Per parlare direttamente con noi.</p>
+        <a href="tel:+393510009000">+39 351 000 9000</a>
+      </li>
+      <li class="wa-card">
+        <strong>WhatsApp</strong>
+        <p>Preferisci scriverci su WhatsApp? Rispondiamo in orario di lavoro.</p>
+        <a class="wa-btn" href={wa} target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp al numero +39 351 000 9000 (si apre in una nuova scheda)">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.23 8.22m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
+          Scrivici su WhatsApp
+        </a>
+      </li>
+    </ul>
+
+    <section class="contact-form-box" id="modulo" aria-labelledby="modulo-titolo">
+      <h2 id="modulo-titolo">Inviaci la tua richiesta</h2>
+      <p class="muted">Compila il modulo: la richiesta arriva a <strong>info@trasys.it</strong> e ti ricontattiamo noi. I campi con * sono obbligatori.</p>
+      <form id="contact-form" method="post" action="/backend/contact-form.php" novalidate>
+        <div class="form-grid">
+          <p class="field">
+            <label for="cf-azienda">Azienda</label>
+            <input id="cf-azienda" name="azienda" type="text" autocomplete="organization" maxlength="160" />
+          </p>
+          <p class="field">
+            <label for="cf-nome">Nome e cognome *</label>
+            <input id="cf-nome" name="nome_cognome" type="text" autocomplete="name" maxlength="120" required aria-describedby="err-nome_cognome" />
+            <span class="field-error" id="err-nome_cognome" hidden></span>
+          </p>
+          <p class="field">
+            <label for="cf-indirizzo">Indirizzo</label>
+            <input id="cf-indirizzo" name="indirizzo" type="text" autocomplete="street-address" maxlength="200" />
+          </p>
+          <p class="field">
+            <label for="cf-citta">Città</label>
+            <input id="cf-citta" name="citta" type="text" autocomplete="address-level2" maxlength="100" />
+          </p>
+          <p class="field">
+            <label for="cf-email">Email *</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="err-email" />
+            <span class="field-error" id="err-email" hidden></span>
+          </p>
+          <p class="field">
+            <label for="cf-telefono">Telefono *</label>
+            <input id="cf-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required aria-describedby="err-telefono" />
+            <span class="field-error" id="err-telefono" hidden></span>
+          </p>
+          <p class="field field-wide">
+            <label for="cf-messaggio">Indicaci brevemente come possiamo aiutarti *</label>
+            <textarea id="cf-messaggio" name="messaggio" rows="5" maxlength="3000" required aria-describedby="err-messaggio"></textarea>
+            <span class="field-error" id="err-messaggio" hidden></span>
+          </p>
+        </div>
+        <p class="honeypot" aria-hidden="true">
+          <label>Non compilare questo campo<input name="sito_web" type="text" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <p class="field privacy-field">
+          <label class="privacy-label">
+            <input id="cf-privacy" name="privacy" type="checkbox" value="1" required aria-describedby="err-privacy" />
+            <span>Ho letto l'<a href={href(lang, 'privacy')} target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. *</span>
+          </label>
+          <span class="field-error" id="err-privacy" hidden></span>
+        </p>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+        <button class="up-btn up-btn-primary submit-btn" type="submit">Invia la richiesta</button>
+        <noscript><p class="muted">Per inviare il modulo serve JavaScript attivo; in alternativa scrivici a <a href="mailto:info@trasys.it">info@trasys.it</a> o chiamaci al <a href="tel:+393510009000">+39 351 000 9000</a>.</p></noscript>
+      </form>
+    </section>
+  </article>
+</Base>
+<script is:inline>
+  (function () {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var status = document.getElementById('form-status');
+    var button = form.querySelector('.submit-btn');
+    function showStatus(text, ok) {
+      status.hidden = false;
+      status.textContent = text;
+      status.className = 'form-status ' + (ok ? 'is-ok' : 'is-error');
+    }
+    function clearErrors() {
+      form.querySelectorAll('.field-error').forEach(function (el) { el.hidden = true; el.textContent = ''; });
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      clearErrors();
+      status.hidden = true;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Invio in corso…';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (res) { return res.json().catch(function () { return { ok: false }; }).then(function (body) { return { res: res, body: body }; }); })
+        .then(function (out) {
+          if (out.body.ok) {
+            form.reset();
+            showStatus('Richiesta inviata, grazie. Ti ricontattiamo al più presto.', true);
+            return;
+          }
+          var fields = out.body.fields || {};
+          var first = null;
+          Object.keys(fields).forEach(function (name) {
+            var err = document.getElementById('err-' + name);
+            var input = form.elements[name];
+            if (err) { err.textContent = fields[name]; err.hidden = false; }
+            if (input) { input.setAttribute('aria-invalid', 'true'); if (!first) first = input; }
+          });
+          showStatus(out.body.error || 'Invio non riuscito. Riprova fra poco oppure scrivici a info@trasys.it.', false);
+          if (first) first.focus();
+        })
+        .catch(function () {
+          showStatus('Invio non riuscito. Controlla la connessione e riprova, oppure scrivici a info@trasys.it.', false);
+        })
+        .finally(function () {
+          button.disabled = false;
+          button.textContent = 'Invia la richiesta';
+        });
+    });
+  })();
+</script>
+<style>
+  .contact-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; padding:0; margin:32px 0; list-style:none; }
+  .contact-cards li { min-width:0; padding:22px; border:1px solid var(--line); border-top:4px solid #2355ef; border-radius:18px; background:#fff; box-shadow:0 5px 16px #203a6b0a; }
+  .contact-cards li:nth-child(2) { border-top-color:#7847f2; }
+  .contact-cards li.wa-card { border-top-color:#128c4a; }
+  .contact-cards strong { display:block; font-family:var(--font-heading); font-size:1.25rem; color:var(--ink); margin-bottom:8px; }
+  .contact-cards p { color:var(--ink-muted); margin:0 0 14px; line-height:1.55; }
+  .contact-cards a:not(.wa-btn) { display:inline-flex; min-height:44px; align-items:center; padding:10px 16px; border-radius:12px; background:#eef2ff; color:#1844c4; font-weight:650; text-decoration:none; overflow-wrap:anywhere; }
+  .wa-btn { display:inline-flex; min-height:48px; align-items:center; gap:10px; padding:12px 20px; border-radius:999px; background:#128c4a; color:#fff; font-weight:700; text-decoration:none; }
+  .wa-btn:hover { background:#0d7039; }
+  .wa-btn:focus-visible, .contact-cards a:focus-visible { outline:3px solid #2355ef; outline-offset:2px; }
+  .contact-form-box { padding:clamp(22px,4vw,40px); border:1px solid #dfe5f5; border-radius:24px; background:radial-gradient(ellipse at 100% 0%,#00d9ed1a,transparent 55%),linear-gradient(120deg,#eef2ff,#fff 55%); scroll-margin-top:96px; }
+  .contact-form-box h2 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:-.025em; color:var(--ink); }
+  .contact-form-box .muted { color:var(--ink-muted); margin:0 0 24px; line-height:1.6; }
+  .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 20px; }
+  .field { margin:0; display:grid; gap:7px; align-content:start; }
+  .field-wide { grid-column:1 / -1; }
+  .field label { font-weight:650; color:var(--ink); }
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field textarea {
+    width:100%; min-height:48px; padding:11px 14px; font:inherit; color:var(--ink);
+    background:#fff; border:1px solid var(--line-strong, #b9c4dd); border-radius:12px;
+  }
+  .field textarea { min-height:132px; resize:vertical; line-height:1.55; }
+  .field input:focus, .field textarea:focus { outline:3px solid #2355ef66; border-color:#2355ef; }
+  .field [aria-invalid="true"] { border-color:#b42318; }
+  .field-error { color:#b42318; font-size:.92rem; font-weight:600; }
+  .honeypot { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .privacy-field { margin-top:20px; }
+  .privacy-label { display:flex; gap:12px; align-items:flex-start; font-weight:500; line-height:1.55; cursor:pointer; }
+  .privacy-label input { width:22px; height:22px; margin-top:2px; flex:none; accent-color:#2355ef; }
+  .form-status { margin:20px 0 0; padding:14px 18px; border-radius:14px; font-weight:650; line-height:1.55; }
+  .form-status.is-ok { background:#e7f6ee; color:#0d5c31; border:1px solid #128c4a55; }
+  .form-status.is-error { background:#fdecea; color:#8f1d14; border:1px solid #b4231855; }
+  .submit-btn { margin-top:24px; min-height:52px; padding-inline:30px; font-size:1.05rem; cursor:pointer; }
+  .submit-btn:disabled { opacity:.65; cursor:wait; }
+  @media (max-width:900px) { .contact-cards { grid-template-columns:1fr; } }
+  @media (max-width:680px) { .form-grid { grid-template-columns:1fr; } .submit-btn { width:100%; } }
+</style>

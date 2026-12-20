@@ -6,7 +6,7 @@ published: 2026-12-17
 draft: false
 ---
 
-![Professionisti in un ufficio durante un confronto di lavoro](/corporate/consulting.webp) **Trasys S.r.l.** (Trade System) è un'azienda italiana fondata a Milano nel febbraio 2011, oggi con sede a Bergamo. In oltre quindici anni abbiamo attraversato il mondo della tecnologia da più punti di vista: dal negozio al laboratorio tecnico, dalle telecomunicazioni allo sviluppo software.
+![Illustrazione: il team Trasys al lavoro](/corporate/chi-siamo.svg) **Trasys S.r.l.** (Trade System) è un'azienda italiana fondata a Milano nel febbraio 2011, oggi con sede a Bergamo. In oltre quindici anni abbiamo attraversato il mondo della tecnologia da più punti di vista: dal negozio al laboratorio tecnico, dalle telecomunicazioni allo sviluppo software.
 
 ## La nostra storia
 

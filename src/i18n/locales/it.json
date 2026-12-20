@@ -95,7 +95,7 @@
   },
   "credits": {
     "title": "Crediti fotografici | Trasys",
-    "description": "Autori e licenze delle fotografie.",
+    "description": "Autori e licenze delle fotografie e delle illustrazioni usate sul sito Trasys.",
     "h1": "Crediti fotografici",
     "lead": "Autori e licenze delle foto di terzi usate sul sito.",
     "author": "Autore",
@@ -124,7 +124,7 @@
       {
         "h": "Dati che ci invii",
         "p": [
-          "Se ci scrivi via email usiamo i tuoi dati solo per risponderti e, se lo chiedi, per preparare un preventivo. La base giuridica è la tua richiesta (art. 6, par. 1, lett. b, GDPR). Conserviamo la corrispondenza per il tempo necessario a gestire la richiesta e per gli obblighi di legge."
+          "Se ci scrivi via email o tramite il modulo contatti del sito usiamo i tuoi dati solo per risponderti e, se lo chiedi, per preparare un preventivo. La base giuridica è la tua richiesta (art. 6, par. 1, lett. b, GDPR). Conserviamo la corrispondenza per il tempo necessario a gestire la richiesta e per gli obblighi di legge."
         ]
       },
       {
@@ -225,5 +225,19 @@
     "ctaTitle": "Costruiamo il tuo prossimo passo.",
     "ctaText": "Raccontaci le tue esigenze: analizziamo insieme il progetto, gli obiettivi e le soluzioni possibili.",
     "ctaButton": "Contattaci"
+  },
+  "search": {
+    "label": "Cerca nel sito",
+    "placeholder": "Cerca…",
+    "submit": "Cerca",
+    "title": "Cerca nel sito | Trasys",
+    "h1": "Cerca nel sito",
+    "description": "Cerca tra servizi, progetti e guide del sito Trasys: software, siti web, e-commerce, automazione e assistenza IT.",
+    "empty": "Scrivi una o più parole: trovi le pagine che le contengono tutte.",
+    "none": "Nessun risultato per «{q}». Prova con meno parole o con parole diverse.",
+    "one": "1 risultato per «{q}»",
+    "many": "{n} risultati per «{q}»",
+    "error": "La ricerca non è disponibile in questo momento. Riprova fra poco.",
+    "short": "Scrivi almeno 2 lettere."
   }
 }

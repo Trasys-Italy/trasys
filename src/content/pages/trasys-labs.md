@@ -6,7 +6,7 @@ published: 2026-12-19
 draft: false
 ---
 
-![Ambiente tecnologico dedicato alla ricerca sull'intelligenza artificiale](/corporate/ai.webp) Trasys Labs è lo spazio dedicato alla ricerca, alla sperimentazione e allo sviluppo di nuovi prodotti digitali. L'obiettivo è trasformare idee in soluzioni verificabili, semplici da usare e documentate.
+![Illustrazione: ricerca e sperimentazione in Trasys Labs](/corporate/labs.svg) Trasys Labs è lo spazio dedicato alla ricerca, alla sperimentazione e allo sviluppo di nuovi prodotti digitali. L'obiettivo è trasformare idee in soluzioni verificabili, semplici da usare e documentate.
 
 ## Aree di ricerca
 
@@ -27,4 +27,4 @@ draft: false
 
 Le funzionalità e le date di disponibilità saranno comunicate quando validate. I progetti in sviluppo non sono presentati come prodotti già disponibili in produzione.
 
-[Scopri i progetti Trasys](/progetti/).
+[Scopri i progetti Trasys](/progetti/) oppure [scrivici dal modulo contatti](/contatti/#modulo).

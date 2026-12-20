@@ -4,6 +4,18 @@
 </IfModule>
 Options -Indexes
 
+# BEGIN Trasys host canonico backend
+# Le regole Rewrite della root non si applicano dentro /backend/ (questa cartella
+# ha il proprio RewriteEngine per il passthrough Authorization): senza questo
+# blocco trasys.it/backend/ risponde 403 invece di redirigere a www.
+# Il file viene sincronizzato a ogni deploy (scripts/release-package.sh).
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^trasys\.it$ [NC]
+RewriteRule ^ https://www.trasys.it%{REQUEST_URI} [R=301,L]
+</IfModule>
+# END Trasys host canonico backend
+
 # BEGIN Trasys analytics Authorization passthrough
 # Apache con PHP-FPM/CGI (cPanel) scarta l'header Authorization prima di
 # PHP: senza questo blocco backend/analytics-api.php riceve sempre 401.
