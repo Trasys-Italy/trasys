@@ -44,7 +44,7 @@
   },
   "landing": {
     "title": "Trasys | Partner tecnologico per le PMI",
-    "description": "Trasys S.r.l. sviluppa software, app, siti web, e-commerce e soluzioni digitali personalizzate per le piccole e medie imprese.",
+    "description": "Trasys S.r.l. sviluppa software, app, siti web, e-commerce e soluzioni digitali personalizzate per le piccole e medie imprese, da Bergamo.",
     "h1": "Soluzioni personalizzate per il tuo futuro digitale.",
     "lead": "Affianchiamo aziende e professionisti nella trasformazione digitale. Progettiamo siti, software e applicazioni su misura, integrando tecnologia ed esperienza sul campo.",
     "latest": "Ultimi racconti",
@@ -61,7 +61,7 @@
   },
   "blog": {
     "title": "Magazine e guide informatiche | Trasys",
-    "description": "Approfondimenti su innovazione digitale, software, web, automazione e guide informatiche pratiche.",
+    "description": "Magazine Trasys: guide pratiche su software, siti web, automazione con AI e problemi informatici quotidiani, per aziende e professionisti.",
     "h1": "Magazine e guide",
     "lead": "Tecnologia, innovazione e soluzioni pratiche per aziende e professionisti.",
     "empty": "Le prime guide sono in arrivo.",
@@ -166,7 +166,7 @@
   },
   "home": {
     "title": "Trasys | Partner tecnologico per le PMI",
-    "description": "Trasys S.r.l. sviluppa software, app, siti web, e-commerce e soluzioni digitali personalizzate per le piccole e medie imprese.",
+    "description": "Trasys S.r.l. sviluppa software, app, siti web, e-commerce e soluzioni digitali personalizzate per le piccole e medie imprese, da Bergamo.",
     "eyebrow": "Il partner tecnologico per le PMI",
     "h1": "Soluzioni personalizzate per il tuo futuro digitale.",
     "lead": "Affianchiamo aziende e professionisti nella trasformazione digitale. Progettiamo siti, software e applicazioni su misura, integrando tecnologia ed esperienza sul campo.",
@@ -210,7 +210,7 @@
     "servicesMore": "Tutti i servizi",
     "guidesTitle": "Magazine e guide",
     "guidesLead": "Approfondimenti, idee e soluzioni pratiche per vivere e lavorare meglio con la tecnologia.",
-    "guidesMore": "Tutte le guide",
+    "guidesMore": "Tutto il Magazine",
     "storyTitle": "Esperienza sul campo, visione digitale",
     "story": "Dal 2011 Trasys opera nel mondo della tecnologia. Oggi mettiamo l'esperienza maturata nell'assistenza tecnica, nelle telecomunicazioni e nel B2B al servizio dello sviluppo software.",
     "storyMore": "La nostra storia",

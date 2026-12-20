@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Consulenza e assistenza IT per le imprese">
+  <!-- Illustrazione originale Trasys (Bright Corporate), nessun contenuto fotografico. -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#2355ef"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/><circle cx="700" cy="60" r="150" fill="#93c5fd" opacity=".28"/><circle cx="80" cy="410" r="170" fill="#2355ef" opacity=".25"/><circle cx="640" cy="360" r="46" fill="none" stroke="#fff" stroke-width="10" opacity=".5"/><rect x="225" y="72" width="350" height="306" rx="36" fill="#ffffff" opacity=".14"/><path d="M310 250v-35a90 90 0 0 1 180 0v35" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><rect x="282" y="240" width="52" height="86" rx="24" fill="#fff"/><rect x="466" y="240" width="52" height="86" rx="24" fill="#fff"/><path d="M492 326v18a34 34 0 0 1-34 34h-38" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="400" cy="225" r="30" fill="none" stroke="#fff" stroke-width="13"/>
+</svg>

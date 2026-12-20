@@ -1,6 +1,6 @@
 ---
 title: "Come progettare un sito istituzionale aziendale"
-description: "Le scelte essenziali per un sito corporate: contenuti, navigazione, accessibilità, velocità e aggiornamenti."
+description: "Le scelte essenziali per progettare un sito istituzionale aziendale: contenuti, navigazione, accessibilità, velocità e aggiornamenti nel tempo."
 published: 2026-12-19
 author: Redazione Trasys
 draft: false

@@ -47,4 +47,4 @@ Musica scaricata, serie TV salvate per il viaggio, mappe offline e PDF nella car
 
 ## Un consiglio
 
-Tieni sempre libero almeno il 10% della memoria: il sistema ne ha bisogno per aggiornamenti e file temporanei, e un telefono troppo pieno diventa lento.
+Tieni sempre libero almeno il 10% della memoria: il sistema ne ha bisogno per aggiornamenti e file temporanei, e un telefono troppo pieno diventa lento. Se lo spazio si esaurisce di nuovo in pochi giorni, o il telefono è di lavoro, [scrivici](/contatti/) per una verifica.

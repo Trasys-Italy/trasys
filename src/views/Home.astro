@@ -9,9 +9,31 @@ const t = dict(lang).home;
 const page = (id: string) => href(lang, 'page', id);
 const posts = (await postsFor(lang)).filter((p) => !p.draft).slice(0, 6);
 const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Trasys', url: new URL('/', Astro.site).href, description: t.description };
-const media = ['web','software','ai','cloud','signage','consulting'];
-const servicePages = ['siti-web-e-commerce','sviluppo-software','ai-automazione','servizi','servizi','servizi'];
-const projectDescriptions = ['Commercio digitale','Commercio digitale','Strumenti e contenuti per la consulenza energetica','E-commerce multilingua'];
+// Ogni card ha un'immagine distinta: le cinque fotografie esistenti più un'illustrazione originale
+// per la consulenza, così la foto hero (consulting.webp) non si ripete nella griglia servizi.
+const media = [
+  { src: '/corporate/web.webp', alt: 'Siti web ed e-commerce aziendali' },
+  { src: '/corporate/software.webp', alt: 'Software e applicazioni personalizzate' },
+  { src: '/corporate/ai.webp', alt: 'Intelligenza artificiale e automazione dei processi' },
+  { src: '/corporate/cloud.webp', alt: 'Cloud, IoT e telecomunicazioni aziendali' },
+  { src: '/corporate/signage.webp', alt: 'Digital signage e schermi per spazi aziendali' },
+  { src: '/corporate/consulenza-it.svg', alt: 'Illustrazione: consulenza e assistenza IT per le imprese' }
+];
+// Le card senza pagina dedicata puntano alla sezione corrispondente di /servizi/ (ancore degli H2).
+const serviceLinks = [page('siti-web-e-commerce'), page('sviluppo-software'), page('ai-automazione'),
+  page('servizi') + '#cloud-iot--telecomunicazioni', page('servizi') + '#digital-signage',
+  page('servizi') + '#consulenza--assistenza-it'];
+const projectDescriptions = ['E-commerce del marchio Edomea','E-commerce del marchio IperNatura',
+  'Piattaforma B2B di lead generation per il fotovoltaico aziendale','E-commerce multilingua di prodotti tipici calabresi'];
+// Copertine card Magazine in home: illustrazioni distinte da quelle dell'indice /guide/.
+const guideCovers: Record<string, { src: string; alt: string }> = {
+  'automazione-ai-processi-controllo-umano': { src: '/corporate/articolo-automazione-ai.svg', alt: 'Illustrazione: automazione con intelligenza artificiale e controllo umano' },
+  'digitalizzare-processi-pmi-da-dove-iniziare': { src: '/corporate/articolo-digitalizzare-pmi.svg', alt: 'Illustrazione: digitalizzazione dei processi di una PMI' },
+  'sito-istituzionale-aziendale-come-progettarlo': { src: '/corporate/articolo-sito-istituzionale.svg', alt: 'Illustrazione: progettazione di un sito istituzionale aziendale' },
+  'memoria-piena-smartphone-come-liberare-spazio': { src: '/corporate/articolo-memoria-smartphone.svg', alt: 'Illustrazione: memoria dello smartphone quasi piena' },
+  'pc-windows-lento-cosa-controllare': { src: '/corporate/articolo-pc-lento.svg', alt: 'Illustrazione: computer lento da controllare' },
+  'wifi-connesso-senza-internet': { src: '/corporate/articolo-wifi.svg', alt: 'Illustrazione: connessione Wi-Fi senza internet' }
+};
 ---
 <Base lang={lang} title={t.title} description={t.description} alternates={alternates('home')} jsonLd={ld}>
   <section class="corporate-hero">
@@ -30,7 +52,7 @@ const projectDescriptions = ['Commercio digitale','Commercio digitale','Strument
   <section class="section wrap">
     <div class="up-section-head"><div><h2>{t.servicesTitle}</h2><p class="muted">Un unico partner, molteplici competenze.</p></div><a href={page('servizi')}>{t.servicesMore} →</a></div>
     <ul class="grid services">
-      {t.services.map(([h,p],i)=><li class="service-card"><a class="service-media" href={page(servicePages[i])} aria-label={h}><img src={'/corporate/'+media[i]+'.webp'} alt="" width="508" height="508" loading="lazy" decoding="async" /></a><div class="service-copy"><h3><a href={page(servicePages[i])}>{h}</a></h3><p>{p}</p><a class="more" href={page(servicePages[i])}>Approfondisci <span aria-hidden="true">→</span><span class="visually-hidden"> {h}</span></a></div></li>)}
+      {t.services.map(([h,p],i)=><li class="service-card"><a class="service-media" href={serviceLinks[i]}><img src={media[i].src} alt={media[i].alt} width="800" height="500" loading="lazy" decoding="async" /></a><div class="service-copy"><h3><a href={serviceLinks[i]}>{h}</a></h3><p>{p}</p><a class="more" href={serviceLinks[i]}>Approfondisci <span aria-hidden="true">→</span><span class="visually-hidden"> {h}</span></a></div></li>)}
     </ul>
   </section>
   <section class="wrap section compact"><div class="banner"><div><h2>Digitalizzare significa lavorare meglio.</h2><p>Analizziamo le esigenze della tua impresa e progettiamo soluzioni utili, sostenibili e scalabili.</p></div><a class="up-btn" href={page('contatti')}>Richiedi un incontro →</a></div></section>
@@ -42,8 +64,8 @@ const projectDescriptions = ['Commercio digitale','Commercio digitale','Strument
     <div class="wrap section institution-grid"><div><h2>{t.storyTitle}</h2><p>{t.story}</p><a class="more" href={page('chi-siamo')}>{t.storyMore} →</a></div><div><h2>Trasys Labs</h2><p>Ricerca, sviluppo e sperimentazione: app, piattaforme digitali, automazione e intelligenza artificiale.</p><a class="more" href={page('trasys-labs')}>Esplora il laboratorio →</a></div></div>
     <div class="wrap method"><div><h3>Analisi</h3><p>Ascoltiamo e definiamo gli obiettivi.</p></div><div><h3>Sviluppo</h3><p>Progettiamo, realizziamo e validiamo.</p></div><div><h3>Evoluzione</h3><p>Affianchiamo l'impresa nel tempo.</p></div></div>
   </section>
-  {posts.length > 0 && <section class="section wrap"><div class="up-section-head"><div><h2>{t.guidesTitle}</h2><p class="muted">{t.guidesLead}</p></div><a href={href(lang,'blog')}>{t.guidesMore} →</a></div><ul class="grid">{posts.map((p)=><li class="up-panel article-card"><h3><a href={href(lang,'post',p.id)} lang={p.lang}>{p.title}</a></h3><p lang={p.lang}>{p.description}</p><p class="meta"><time datetime={p.published.toISOString()}>{dateIn(lang,p.published)}</time></p></li>)}</ul></section>}
-  <section class="section wrap compact"><div class="banner final"><div><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><div class="cta"><a class="up-btn" href="https://wa.me/393510009000">WhatsApp</a><a class="up-btn" href="tel:+393510009000">+39 351 000 9000</a></div></div></section>
+  {posts.length > 0 && <section class="section wrap"><div class="up-section-head"><div><h2>{t.guidesTitle}</h2><p class="muted">{t.guidesLead}</p></div><a href={href(lang,'blog')}>{t.guidesMore} →</a></div><ul class="grid">{posts.map((p)=><li class="article-card">{guideCovers[p.id] && <a class="article-media" href={href(lang,'post',p.id)}><img src={guideCovers[p.id].src} alt={guideCovers[p.id].alt} width="800" height="450" loading="lazy" decoding="async" /></a>}<div class="article-copy"><h3><a href={href(lang,'post',p.id)} lang={p.lang}>{p.title}</a></h3><p lang={p.lang}>{p.description}</p><p class="meta">{p.author} · <time datetime={p.published.toISOString()}>{dateIn(lang,p.published)}</time></p></div></li>)}</ul></section>}
+  <section class="section wrap compact"><div class="banner final"><div><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><div class="cta"><a class="up-btn" href={page('contatti')}>{t.ctaButton}</a><a class="up-btn" href="https://wa.me/393510009000">WhatsApp</a></div></div></section>
 </Base>
 <style>
   .corporate-hero { background: radial-gradient(ellipse at 87% 45%, #00d9ed33, transparent 57%),radial-gradient(ellipse at 76% 88%,#7847f233,transparent 62%),#fff; padding: clamp(32px,5vw,70px) 0; }
@@ -82,6 +104,9 @@ const projectDescriptions = ['Commercio digitale','Commercio digitale','Strument
   .method {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:38px;}
   .method div {border-top:3px solid #2355ef;padding-top:16px;}
   .method div:nth-child(2){border-color:#7847f2}.method div:nth-child(3){border-color:#00a99e}
+  .article-media {display:block;overflow:hidden}
+  .article-media img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .article-copy {padding:20px}
   .article-card .meta {font-size:var(--text-sm);margin-top:12px;}
   .final {background:radial-gradient(ellipse at 95% 0%,#007e99,transparent 62%),linear-gradient(120deg,#1d4bd7,#2355ef);}
   @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}

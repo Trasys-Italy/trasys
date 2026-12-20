@@ -97,7 +97,7 @@ body main > section:has(> ul.posts) > h1, body main > section:has(> ul.posts) > 
 body main > section:has(> ul.posts) > p.lead {min-height:110px; color:var(--ink-muted); font-size:1.15rem; line-height:1.55; margin:0 0 30px}
 body main > section:has(> ul.posts)::before {
   content:""; position:absolute; top:clamp(32px,5vw,64px); right:var(--gutter); width:32%; height:180px; border-radius:20px;
-  background:#e9efff url('/corporate/web.webp') center/cover no-repeat; 
+  background:#e9efff url('/corporate/magazine.svg') center/cover no-repeat; 
 }
 body main > section > ul.posts {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0; margin:16px 0 0; list-style:none;
@@ -108,14 +108,6 @@ body main > section > ul.posts > li {
 }
 body main > section > ul.posts > li:nth-child(3n+2){border-top-color:#7847f2}
 body main > section > ul.posts > li:nth-child(3n+3){border-top-color:#008e91}
-body main > section > ul.posts > li:has(a[href*="automazione-ai-processi"])::before,
-body main > section > ul.posts > li:has(a[href*="digitalizzare-processi"])::before,
-body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale"])::before {
-  content:""; display:block; margin:-22px -22px 18px; aspect-ratio:16/9; background:#eef2ff center/cover no-repeat;
-}
-body main > section > ul.posts > li:has(a[href*="automazione-ai-processi"])::before {background-image:url('/corporate/ai.webp')}
-body main > section > ul.posts > li:has(a[href*="digitalizzare-processi"])::before {background-image:url('/corporate/consulting.webp')}
-body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale"])::before {background-image:url('/corporate/web.webp')}
 body main > section > ul.posts > li > h2 {font-size:1.35rem; line-height:1.25; margin:0 0 12px; letter-spacing:-.02em}
 body main > section > ul.posts > li > p {line-height:1.6; color:var(--ink-muted)}
 body main > section > ul.posts > li > p.meta {font-size:.875rem; margin-top:12px}
@@ -180,21 +172,21 @@ body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tp
   body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) .tps-page-body > ul {grid-template-columns:1fr}
   body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) > .tps-page-body > p:first-child:has(> img) > img {float:none; display:block; width:100%; max-width:none; height:auto; margin:0 0 20px}
 }
-/* Copertine indice guide per le tre guide B2B (stesso meccanismo delle consumer). */
+/* Copertine indice Magazine: un'illustrazione originale distinta per guida (20/12/2026).
+ * Prima le sei card riusavano le foto corporate (consulting x2, web anche in testata):
+ * ora nessuna immagine si ripete tra homepage e Magazine. Sfondo decorativo CSS:
+ * il titolo della card resta il testo accessibile. */
 body main > section > ul.posts > li:has(a[href*="automazione-ai-processi-controllo-umano"])::before,
 body main > section > ul.posts > li:has(a[href*="digitalizzare-processi-pmi"])::before,
-body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-come-progettarlo"])::before {
-  content:""; display:block; margin:-22px -22px 18px; aspect-ratio:16/9; background:#eef2ff center/cover no-repeat;
-}
-body main > section > ul.posts > li:has(a[href*="automazione-ai-processi-controllo-umano"])::before {background-image:url('/corporate/ai.webp')}
-body main > section > ul.posts > li:has(a[href*="digitalizzare-processi-pmi"])::before {background-image:url('/corporate/consulting.webp')}
-body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-come-progettarlo"])::before {background-image:url('/corporate/web.webp')}
-/* Copertine indice guide per le tre guide consumer (completamento P1). */
+body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-come-progettarlo"])::before,
 body main > section > ul.posts > li:has(a[href*="memoria-piena-smartphone"])::before,
 body main > section > ul.posts > li:has(a[href*="pc-windows-lento"])::before,
 body main > section > ul.posts > li:has(a[href*="wifi-connesso-senza-internet"])::before {
   content:""; display:block; margin:-22px -22px 18px; aspect-ratio:16/9; background:#eef2ff center/cover no-repeat;
 }
-body main > section > ul.posts > li:has(a[href*="memoria-piena-smartphone"])::before {background-image:url('/corporate/consulting.webp')}
-body main > section > ul.posts > li:has(a[href*="pc-windows-lento"])::before {background-image:url('/corporate/software.webp')}
-body main > section > ul.posts > li:has(a[href*="wifi-connesso-senza-internet"])::before {background-image:url('/corporate/cloud.webp')}
+body main > section > ul.posts > li:has(a[href*="automazione-ai-processi-controllo-umano"])::before {background-image:url('/corporate/guida-automazione-ai.svg')}
+body main > section > ul.posts > li:has(a[href*="digitalizzare-processi-pmi"])::before {background-image:url('/corporate/guida-digitalizzare-pmi.svg')}
+body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-come-progettarlo"])::before {background-image:url('/corporate/guida-sito-istituzionale.svg')}
+body main > section > ul.posts > li:has(a[href*="memoria-piena-smartphone"])::before {background-image:url('/corporate/guida-memoria-smartphone.svg')}
+body main > section > ul.posts > li:has(a[href*="pc-windows-lento"])::before {background-image:url('/corporate/guida-pc-lento.svg')}
+body main > section > ul.posts > li:has(a[href*="wifi-connesso-senza-internet"])::before {background-image:url('/corporate/guida-wifi.svg')}
