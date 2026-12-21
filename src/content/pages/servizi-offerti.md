@@ -1,5 +1,5 @@
 ---
-title: "Servizi offerti – catalogo Trasys per aziende, professionisti e locali"
+title: "Servizi offerti e preventivi trasparenti"
 description: "Catalogo dei servizi Trasys: Google Maps e identità digitale, siti ed e-commerce, menù digitali, delivery, software, AI, cloud e assistenza."
 h1: "Servizi offerti"
 published: 2026-12-20
@@ -13,3 +13,8 @@ Come si arriva al preventivo: ci scrivi dal modulo contatti indicando il servizi
 Come riusciamo a mantenere i costi accessibili senza abbassare la qualità? Usiamo l'intelligenza artificiale in modo estensivo nei processi di produzione — analisi, contenuti, sviluppo e controlli — con supervisione umana su ogni risultato. Automatizzare le attività ripetitive riduce tempi e costi di realizzazione e ci permette di offrire a piccole imprese, liberi professionisti e attività locali gli stessi strumenti e lo stesso livello di cura che di solito si possono permettere le grandi aziende: perché i piccoli meritano gli stessi servizi dei grandi.
 
 Si parte dai fondamentali per farsi trovare — la scheda su Google Maps e un'identità digitale coerente — e si arriva a siti, e-commerce, menù digitali, ordini e pagamenti online, software su misura e automazione.
+
+
+## Per chi è il catalogo, e dove
+
+Il catalogo è pensato per piccole e medie imprese, liberi professionisti e attività di ristorazione che vogliono sapere prima cosa è incluso e come si forma il prezzo. La sede è a Bergamo e seguiamo clienti anche a Brescia, Monza e Brianza e Milano: vedi le [aree servite](/aree-servite/). Per capire in dettaglio cosa realizziamo, parti da [siti web ed e-commerce](/siti-web-e-commerce/), [sviluppo software e app](/sviluppo-software/) e [intelligenza artificiale e automazione](/ai-automazione/).
