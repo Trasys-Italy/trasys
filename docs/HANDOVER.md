@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **SEO locale (21/12/2026)**: mappa keyword e piano in `docs/seo-locale-mappa-keyword.md`; nuova hub `/aree-servite/` (sitemap 19 URL). Prossimi passi titolare: rotazione chiave Analytics, scheda Google Business Profile, richiesta indicizzazione GSC per `/siti-web-e-commerce/`, `/sviluppo-software/`, `/aree-servite/`; verifiche 7/14/28 giorni.
+
 ## Stato (17/12/2026)
 - `Trasys-Italy/trasys` (pubblico, trasferito da `edomea/trasys` il 19/12/2026), ramo `main`. Ogni push su `main` pubblica su **www.trasys.it** (workflow `deploy.yml`, ZIP + API cPanel, cartella `~/trasys.it`). Niente staging (decisione del titolare).
 - Tema `@edomea/tps-theme` 0.6.1 da `vendor/tps/` (release del master `edomea/upakk`).

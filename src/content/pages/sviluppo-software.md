@@ -1,7 +1,7 @@
 ---
-title: "Sviluppo software e applicazioni"
-description: "Software personalizzato, applicazioni web, desktop e Android, gestionali e integrazioni per aziende."
-h1: "Software & App"
+title: "Sviluppo software e app a Bergamo"
+description: "Sviluppo software e app a Bergamo per PMI e professionisti: gestionali, CRM, applicazioni web e Android su misura, anche a Brescia, Monza e Milano."
+h1: "Sviluppo software e app a Bergamo"
 published: 2026-12-19
 draft: false
 ---
@@ -30,3 +30,18 @@ Quando fogli di calcolo, email e strumenti generici non bastano più: dati dupli
 Analisi del processo e dei ruoli, prototipo delle schermate principali, sviluppo per fasi verificabili, prove con gli utenti che useranno davvero lo strumento e formazione essenziale. Sicurezza, autorizzazioni e backup vengono progettati dall'inizio, non aggiunti alla fine.
 
 [Contattaci dal modulo per valutare il tuo progetto](/contatti/#modulo).
+
+
+## App e software per le imprese del territorio
+
+Sviluppiamo app e software su misura per aziende, studi professionali e attività locali di Bergamo e provincia: gestionali che sostituiscono fogli di calcolo e passaggi manuali, CRM per seguire clienti e richieste, configuratori commerciali, applicazioni Android per personale in mobilità e strumenti interni collegati ai sistemi già in uso. L'uso dell'intelligenza artificiale nei processi di sviluppo, con controllo umano, riduce tempi e costi: il software su misura non è più un lusso da grande azienda.
+
+Seguiamo clienti anche nelle province di Brescia, Monza e Brianza e Milano: analisi e formazione in presenza quando serve, sviluppo e assistenza a distanza. Le [aree servite](/aree-servite/) sono descritte in dettaglio; per automatizzare attività ripetitive con l'intelligenza artificiale guarda [AI e automazione](/ai-automazione/).
+
+## Domande frequenti
+
+### Sviluppate app Android per piccole imprese?
+Sì, quando un'app risponde a un'esigenza concreta: raccolta ordini, interventi tecnici, cataloghi, prenotazioni. Partiamo dal processo e realizziamo per fasi verificabili, con sicurezza e backup progettati dall'inizio.
+
+### Quanto costa un software su misura?
+Dipende da funzioni, utenti e integrazioni. Il preventivo è gratuito, scritto e formato su ambito e tempi prima di iniziare: i criteri sono nella pagina [Servizi offerti](/servizi-offerti/).

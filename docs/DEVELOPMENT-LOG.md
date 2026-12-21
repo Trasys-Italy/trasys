@@ -171,3 +171,12 @@
 - Blocco: connettore GitHub solo UTF-8, i 10 WebP `public/corporate/apertura-*.webp` non sono nella PR e vanno caricati prima del merge (titolare/pannello Foto/FTPS).
 - WhatsApp topmenu: verde #25d366, testo/icona #06351f AA, icona ufficiale via CSS, pillola 999px, hover/focus; allineati CTA homepage e Contatti. Scheda C14.
 - URL/sitemap invariati (18), draft #11/#1 intatte. Merge solo dopo visione titolare + upload foto.
+
+
+## 21/12/2026 — SEO locale Bergamo/Brescia/Monza/Milano (PR unica)
+- Indicazione titolare: acquisire clienti con la ricerca organica, spiegare bene cosa fa Trasys, ottimizzare per città e province di Bergamo, Brescia, Monza e Brianza, Milano, con attenzione alle parole chiave (seme: siti web economici, siti web AI, intelligenza artificiale, app Bergamo).
+- Audit: GSC 0 clic/0 impressioni (dati 18/12), `/siti-web-e-commerce/` e `/sviluppo-software/` non indicizzate al 19/12, titoli senza segnali locali, nessuna pagina aree servite.
+- Intervento senza doorway: una keyword principale per pagina (mappa in `docs/seo-locale-mappa-keyword.md`), title/meta/H1 mirati, sezioni aree servite e FAQ reali sulle pagine servizio, link interni descrittivi verso le pagine non indicizzate, nuova hub `/aree-servite/` (sede reale Bergamo, altre province come aree servite dichiarate, nessuna sede finta; sitemap 18→19 URL, esistenti congelati), link footer Aree servite.
+- «Siti web economici» riformulato in qualità a costi accessibili grazie all'AI nei processi: nessun prezzo, recensione o numero inventato; listino resta da definire con il titolare.
+- Dati strutturati: il tema espone Organization/WebSite; LocalBusiness/ProfessionalService con areaServed richiede supporto tema/Core: proposta da riportare nel master `Trasys-Italy/upakk` (Collaborazione Muse), non variante locale permanente.
+- Misura: baseline dopo rotazione chiave Analytics a cura del titolare; verifiche 7/14/28 giorni e richiesta indicizzazione GSC per `/siti-web-e-commerce/`, `/sviluppo-software/`, `/aree-servite/`.

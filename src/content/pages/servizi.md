@@ -1,5 +1,5 @@
 ---
-title: "Soluzioni digitali per le PMI"
+title: "Servizi digitali per PMI a Bergamo e in Lombardia"
 description: "Software, siti, e-commerce, menù digitali e automazione per PMI, liberi professionisti e ristorazione: soluzioni digitali su misura da Bergamo."
 h1: "Soluzioni per la tua impresa"
 published: 2026-12-19
@@ -67,3 +67,8 @@ Schede dettagliate di ogni servizio — da Google Maps e identità digitale a me
 ## Costruiamo insieme la soluzione più adatta
 
 [Parliamo del tuo progetto](/contatti/#modulo).
+
+
+## Aree servite: Bergamo, Brescia, Monza e Brianza, Milano
+
+La sede Trasys è a Bergamo, in Via San Sisto 34. Da lì seguiamo aziende, liberi professionisti e attività di ristorazione di Bergamo e provincia e lavoriamo anche con clienti a Brescia, Monza e Brianza e Milano, a distanza e con incontri in presenza quando servono. Non abbiamo sedi in quelle città: lo diciamo chiaramente, perché la fiducia comincia da qui. Il dettaglio è nella pagina [Aree servite](/aree-servite/); l'elenco dei servizi con ambito e criteri di preventivo è in [Servizi offerti](/servizi-offerti/).

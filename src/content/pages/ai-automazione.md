@@ -1,7 +1,7 @@
 ---
-title: "Intelligenza artificiale e automazione"
-description: "Automazione dei processi e strumenti di intelligenza artificiale con supervisione umana per le PMI."
-h1: "AI & Automazione"
+title: "Intelligenza artificiale per PMI a Bergamo"
+description: "Intelligenza artificiale e automazione per PMI, professionisti e ristorazione a Bergamo, Brescia, Monza e Milano: processi più semplici, controllo umano."
+h1: "Intelligenza artificiale e automazione"
 published: 2026-12-19
 draft: false
 ---
@@ -28,3 +28,18 @@ Nel nostro [Trasys Labs](/trasys-labs/) sperimentiamo strumenti di collaborazion
 Si parte da un'attività concreta e ripetitiva, si misura come viene svolta oggi e si decide dove l'automazione aiuta davvero e dove invece serve il giudizio di una persona. Solo dopo questa verifica ha senso scegliere strumenti e integrazioni: partire dalla tecnologia, senza un processo chiaro, produce quasi sempre lavoro in più.
 
 [Parliamone dal modulo contatti](/contatti/#modulo).
+
+
+## Intelligenza artificiale per piccole imprese e professionisti
+
+Non serve essere una grande azienda per usare bene l'intelligenza artificiale. Per una PMI, uno studio professionale o un locale, gli usi concreti sono altri: smistare le richieste che arrivano da sito ed email, preparare bozze e sintesi di documenti da verificare, collegare gestionali e strumenti che oggi non si parlano, guidare il personale nelle attività ripetitive. Noi progettiamo questi strumenti su misura, con supervisione umana e criteri di verifica chiari, dalla sede di Bergamo per clienti anche a Brescia, Monza e Brianza e Milano: vedi le [aree servite](/aree-servite/).
+
+La stessa intelligenza artificiale ci aiuta a realizzare [siti web ed e-commerce](/siti-web-e-commerce/) di qualità a costi accessibili: è il criterio con cui lavoriamo per i piccoli, spiegato nella pagina [Servizi offerti](/servizi-offerti/).
+
+## Domande frequenti
+
+### L'intelligenza artificiale sostituisce le persone in azienda?
+No: automatizza attività ripetitive e prepara informazioni, mentre decisioni e responsabilità restano alle persone. Progettiamo procedure di controllo per gli errori e per le azioni significative.
+
+### Da quale attività conviene cominciare?
+Da un'attività concreta e ripetitiva, misurando come viene svolta oggi. Solo dopo questa verifica ha senso scegliere strumenti e integrazioni.
