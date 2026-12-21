@@ -23,8 +23,9 @@ function trsContactFields(): array
         'nome_cognome' => [true, 120],
         'indirizzo' => [false, 200],
         'citta' => [false, 100],
-        'email' => [true, 254],
-        'telefono' => [true, 24],
+        // Email e telefono: almeno uno dei due (controllo in trsContactValidate).
+        'email' => [false, 254],
+        'telefono' => [false, 24],
         'messaggio' => [true, 3000],
         'servizio' => [false, 40],
     ];
@@ -76,18 +77,66 @@ function trsContactValidate(array $in): array
             $errors[$name] = 'Raccontaci brevemente di cosa hai bisogno (almeno 10 caratteri).';
         }
     }
-    $servizi = ['google-maps', 'identita-digitale', 'siti-web-ecommerce', 'menu-digitali',
-        'delivery-pagamenti', 'comunicazione-marketing', 'software-portali', 'ai-automazione',
-        'cloud-backup', 'assistenza-it', 'videosorveglianza', 'digital-signage', 'soluzione-personalizzata'];
-    if ($data['servizio'] !== '' && !in_array($data['servizio'], $servizi, true)) {
-        $errors['servizio'] = 'Servizio non valido.';
-        $data['servizio'] = '';
+    if (($data['email'] ?? '') === '' && ($data['telefono'] ?? '') === ''
+        && !isset($errors['email']) && !isset($errors['telefono'])) {
+        $errors['email'] = 'Indica email o telefono: ci serve un canale per ricontattarti.';
+        $errors['telefono'] = 'Indica email o telefono: ci serve un canale per ricontattarti.';
+    }
+    if ($data['servizio'] !== '') {
+        $data['servizio'] = trsContactServiceResolve($data['servizio']);
+        if ($data['servizio'] === '') $errors['servizio'] = 'Servizio non valido.';
     }
     $data['provenienza'] = trsContactProvenance($in);
     if (($in['privacy'] ?? '') !== '1') {
         $errors['privacy'] = 'Per inviare la richiesta devi accettare l\'informativa privacy.';
     }
     return [$data, $errors];
+}
+
+/**
+ * Slug canonico del servizio o '' se sconosciuto. Stessa mappa del form
+ * (src/data/servizi-contatto.js): catalogo, landing 200 € e alias plausibili
+ * da link/campagne, normalizzati (minuscole, accenti, separatori).
+ */
+function trsContactServiceResolve(string $value): string
+{
+    $slug = strtolower(trim($value));
+    $slug = strtr($slug, ['à' => 'a', 'á' => 'a', 'è' => 'e', 'é' => 'e', 'ì' => 'i', 'í' => 'i',
+        'ò' => 'o', 'ó' => 'o', 'ù' => 'u', 'ú' => 'u']);
+    $slug = trim((string)preg_replace('/-+/', '-', (string)preg_replace('/[^a-z0-9]+/', '-', $slug)), '-');
+    $canonici = ['google-maps', 'identita-digitale', 'siti-web-ecommerce', 'sito-web-200-euro',
+        'menu-digitali', 'delivery-pagamenti', 'comunicazione-marketing', 'software-portali',
+        'ai-automazione', 'cloud-backup', 'assistenza-it', 'videosorveglianza',
+        'digital-signage', 'soluzione-personalizzata'];
+    if (in_array($slug, $canonici, true)) return $slug;
+    $alias = [
+        'google-maps-profilo-google' => 'google-maps', 'profilo-google' => 'google-maps',
+        'google-business-profile' => 'google-maps', 'scheda-google' => 'google-maps',
+        'identita' => 'identita-digitale', 'brand-identity' => 'identita-digitale',
+        'siti-web-e-commerce' => 'siti-web-ecommerce', 'siti-web' => 'siti-web-ecommerce',
+        'sito-web' => 'siti-web-ecommerce', 'e-commerce' => 'siti-web-ecommerce',
+        'ecommerce' => 'siti-web-ecommerce',
+        'sito-web-200' => 'sito-web-200-euro', 'sito-200-euro' => 'sito-web-200-euro',
+        'sito-web-a-partire-da-200-euro' => 'sito-web-200-euro',
+        'offerta-sito-web' => 'sito-web-200-euro', 'landing-sito-web' => 'sito-web-200-euro',
+        'menu-digitale' => 'menu-digitali', 'menu-qr' => 'menu-digitali',
+        'ristorazione' => 'menu-digitali',
+        'delivery' => 'delivery-pagamenti', 'ordini-online' => 'delivery-pagamenti',
+        'pagamenti-online' => 'delivery-pagamenti',
+        'marketing' => 'comunicazione-marketing', 'comunicazione' => 'comunicazione-marketing',
+        'software' => 'software-portali', 'sviluppo-software' => 'software-portali',
+        'app' => 'software-portali', 'gestionali' => 'software-portali',
+        'ai' => 'ai-automazione', 'intelligenza-artificiale' => 'ai-automazione',
+        'automazione' => 'ai-automazione',
+        'cloud' => 'cloud-backup', 'backup' => 'cloud-backup',
+        'telecomunicazioni' => 'cloud-backup',
+        'assistenza' => 'assistenza-it', 'consulenza-it' => 'assistenza-it',
+        'telecamere' => 'videosorveglianza',
+        'signage' => 'digital-signage', 'ledwall' => 'digital-signage',
+        'personalizzata' => 'soluzione-personalizzata',
+        'soluzioni-personalizzate' => 'soluzione-personalizzata',
+    ];
+    return $alias[$slug] ?? '';
 }
 
 /** Campi di provenienza campagna: nome => lunghezza massima. */
@@ -177,7 +226,9 @@ function trsContactBody(array $data): string
             if (!empty($prov[$key])) $out .= $label . ': ' . $prov[$key] . "\n";
         }
     }
-    $out .= "\n--\nPuoi rispondere direttamente a questa email: Reply-To è l'indirizzo del mittente.\n";
+    $out .= $data['email'] !== ''
+        ? "\n--\nPuoi rispondere direttamente a questa email: Reply-To è l'indirizzo del mittente.\n"
+        : "\n--\nIl mittente ha lasciato solo il telefono: ricontattalo al numero indicato sopra.\n";
     return $out;
 }
 
@@ -264,7 +315,7 @@ if (realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
         require __DIR__ . '/smtp-core.php';
         $cfg = smtpLoad($dir);
         if ($cfg === null) throw new RuntimeException('smtp missing');
-        smtpSendText($cfg, 'info@trasys.it', trsContactSubject($data), trsContactBody($data), $transcript, false, $data['email']);
+        smtpSendText($cfg, 'info@trasys.it', trsContactSubject($data), trsContactBody($data), $transcript, false, $data['email'] !== '' ? $data['email'] : null);
         // Coda lead dashboard SMM (best-effort): l'email è già partita, un
         // errore qui si registra solo per classe e non cambia la risposta.
         try {
