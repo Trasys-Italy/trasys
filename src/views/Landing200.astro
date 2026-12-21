@@ -1,0 +1,150 @@
+---
+// Landing promozionale «Sito web a partire da 200 €» (decisione titolare
+// 21/12/2026: niente listino completo, offerta d'ingresso con ambito chiaro).
+// Intro dal Content Editor; sezioni strutturate qui, come il catalogo servizi.
+import Base from '@edomea/tps-theme/layouts/Base.astro';
+import { render } from 'astro:content';
+import { type Lang, href, alternates } from '../i18n/config';
+import CtaServizio from '../components/CtaServizio.astro';
+interface Props { lang: Lang; page: any }
+const { lang, page } = Astro.props;
+const { Content } = await render(page.entry);
+const contatti = href(lang, 'page', 'contatti') + '?servizio=sito-web-200-euro#modulo';
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Service',
+  name: 'Sito web professionale a partire da 200 €',
+  description: page.description,
+  provider: { '@type': 'Organization', name: 'Trasys S.r.l.' },
+  areaServed: ['Bergamo', 'Brescia', 'Monza e Brianza', 'Milano'],
+  offers: { '@type': 'Offer', priceCurrency: 'EUR', price: '200', description: 'Prezzo di partenza IVA esclusa, ambito definito in pagina; preventivo scritto gratuito prima di iniziare.' },
+};
+const incluso = [
+  'Sito vetrina fino a 5 pagine (home, chi siamo, servizi, contatti e una pagina a scelta)',
+  'Design responsive da struttura Trasys collaudata, con i tuoi colori e il tuo logo',
+  'Revisione e impaginazione dei contenuti che ci fornisci (testi e foto)',
+  'Modulo contatti, pulsante WhatsApp, mappa e collegamenti ai tuoi profili social',
+  'SEO tecnica di base: titoli, descrizioni, sitemap e prestazioni curate',
+  'Un giro di revisioni e pubblicazione sul tuo dominio',
+];
+const escluso = [
+  'Dominio, hosting ed email professionali (te li attiviamo a preventivo, o usi quelli che hai già)',
+  'E-commerce, prenotazioni, pagamenti online, aree riservate e multilingua',
+  'Logo e identità visiva, foto professionali, stesura dei testi da zero',
+  'Assistenza e aggiornamenti dopo la pubblicazione (piano separato, a preventivo)',
+  'Funzioni su misura: si aggiungono con preventivo scritto, prima di iniziare',
+];
+const passi = [
+  ['Ci racconti la tua attività', 'Dal modulo contatti o su WhatsApp: cosa fai, dove sei, cosa deve ottenere il sito. Bastano pochi minuti.'],
+  ['Proposta scritta, senza impegno', 'Ti rispondiamo con ambito e prezzo per iscritto: se il tuo caso rientra nell\'offerta, parti da 200 € IVA esclusa. Nessuna sorpresa dopo.'],
+  ['Pubblicazione e consegna', 'Realizziamo il sito, lo verifichi su telefono e computer, applichiamo le revisioni concordate e lo pubblichiamo sul tuo dominio.'],
+];
+const faq = [
+  ['I 200 € sono il prezzo finale?', 'Sono il prezzo di partenza, IVA esclusa, per l\'ambito descritto in questa pagina: sito vetrina fino a 5 pagine con contenuti forniti da te. Se ti serve di più, lo concordiamo prima con un preventivo scritto e gratuito: il prezzo lo conosci sempre prima di iniziare.'],
+  ['Dominio e hosting sono inclusi?', 'No: dominio, hosting ed email professionali sono esclusi e dichiarati. Se li hai già, pubblichiamo lì; se non li hai, te li attiviamo a preventivo oppure ti guidiamo a registrarli a tuo nome.'],
+  ['Devo scrivere io i testi?', 'Ci fornisci testi e foto della tua attività: noi li revisioniamo, li impaginiamo e li rendiamo chiari per i tuoi clienti e per Google. Se preferisci, la stesura completa dei testi si aggiunge a preventivo.'],
+  ['Quanto tempo ci vuole?', 'Di norma 7–10 giorni lavorativi da quando abbiamo contenuti completi (logo, testi, foto e dati dell\'attività). Il tempo esatto te lo confermiamo nella proposta scritta.'],
+  ['E dopo la pubblicazione?', 'Il sito è tuo. Assistenza, aggiornamenti, backup e modifiche successive si attivano con un piano separato a preventivo, oppure ci scrivi quando ti serve.'],
+  ['Se poi voglio vendere online o aggiungere funzioni?', 'È il percorso naturale: scheda Google Maps, menù digitale, e-commerce, prenotazioni e automazioni si aggiungono per fasi, ognuna con preventivo scritto. Parti essenziale, cresci quando serve.'],
+  ['Lavorate solo a Bergamo?', 'La sede è a Bergamo e seguiamo clienti anche a Brescia, Monza e Brianza e Milano, a distanza e con incontri in presenza quando servono.'],
+];
+---
+<Base lang={lang} title={`${page.title} | Trasys`} description={page.description}
+  alternates={alternates('page', page.id, page.langs)} jsonLd={ld}>
+  <article class="section wrap tps-page landing-200" data-tps-content="pages/sito-web-a-partire-da-200-euro">
+    <p class="landing-eyebrow">Offerta d'ingresso per piccole attività e professionisti</p>
+    <h1>{page.h1}</h1>
+    <CtaServizio lang={lang} servizio="sito-web-200-euro" label="Richiedi il preventivo gratuito" variante="hero" />
+    <div class="tps-page-body" data-tps-md="body"><Content /></div>
+
+    <section aria-labelledby="ambito-titolo">
+      <h2 id="ambito-titolo">Cosa include, cosa non include</h2>
+      <p class="landing-lead">Ambito chiaro, dichiarato prima: è così che il prezzo resta accessibile senza sorprese.</p>
+      <div class="ambito-grid">
+        <div class="ambito-card is-incluso">
+          <h3>Incluso a partire da 200 € <span>IVA esclusa</span></h3>
+          <ul>{incluso.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div class="ambito-card">
+          <h3>Non incluso, a preventivo</h3>
+          <ul>{escluso.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="come-titolo">
+      <h2 id="come-titolo">Come funziona</h2>
+      <ol class="passi">
+        {passi.map(([titolo, testo], i) => (
+          <li><span class="passo-num" aria-hidden="true">{i + 1}</span><h3>{titolo}</h3><p>{testo}</p></li>
+        ))}
+      </ol>
+      <p class="landing-lead"><strong>Cosa serve da te per partire:</strong> logo, testi e foto della tua attività, dati di contatto e orari. Se manca qualcosa, te lo diciamo subito e troviamo insieme la soluzione più semplice.</p>
+    </section>
+
+    <section aria-labelledby="perche-titolo">
+      <h2 id="perche-titolo">Perché 200 € sono possibili</h2>
+      <p class="landing-lead">Non è un sito «economico» fatto in fretta: è un sito essenziale, realizzato con lo stesso metodo dei nostri progetti più grandi. Usiamo l'intelligenza artificiale in modo estensivo nei processi — analisi, contenuti, sviluppo e controlli — sempre con supervisione umana su strategia e qualità finale. Automatizzare le attività ripetitive e partire da una struttura collaudata riduce tempi e costi di realizzazione. È il nostro criterio dichiarato: <strong>i piccoli meritano gli stessi servizi dei grandi</strong>.</p>
+      <p class="landing-lead">Trasys S.r.l. è un'azienda italiana fondata nel 2011, con sede a Bergamo. Tra i lavori che seguiamo: e-commerce dei marchi Edomea e IperNatura e la piattaforma B2B Fotovoltaico Pro — li trovi nella pagina <a href={href(lang, 'page', 'progetti')}>Progetti</a>. Per siti istituzionali, portali ed e-commerce completi guarda anche <a href={href(lang, 'page', 'siti-web-e-commerce')}>realizzazione siti web ed e-commerce a Bergamo</a>.</p>
+    </section>
+
+    <section aria-labelledby="dopo-titolo">
+      <h2 id="dopo-titolo">E dopo il sito?</h2>
+      <p class="landing-lead">Il sito è il primo passo per farti trovare e raccogliere richieste. Quando serve, aggiungiamo per fasi: <a href={href(lang, 'page', 'servizi-offerti') + '#google-maps'}>scheda Google Maps e Profilo Google</a>, <a href={href(lang, 'page', 'servizi-offerti') + '#menu-digitali'}>menù digitale con QR code</a> per la ristorazione, ordini e pagamenti dal sito, e-commerce e automazioni. Ogni passo con preventivo scritto, prima di iniziare.</p>
+    </section>
+
+    <section aria-labelledby="faq-titolo">
+      <h2 id="faq-titolo">Domande frequenti</h2>
+      <div class="faq">
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <CtaServizio lang={lang} servizio="sito-web-200-euro" label="Richiedi il preventivo gratuito"
+      titolo="Il tuo sito professionale, a partire da 200 €"
+      testo="Raccontaci la tua attività: ti rispondiamo con una proposta scritta, gratuita e senza impegno. Se il tuo caso rientra nell'offerta, parti da 200 € IVA esclusa."
+      variante="banda" />
+    <p class="landing-note">Preferisci parlarne prima? <a href={contatti}>Scrivici dal modulo contatti</a> indicando «Sito web da 200 €»: la richiesta arriva già qualificata e ti ricontattiamo noi.</p>
+  </article>
+</Base>
+<style>
+  .landing-200 { padding-block:clamp(32px,5vw,64px); }
+  .landing-eyebrow { color:#1844c4; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:.9rem; margin:0 0 14px; }
+  .landing-200 h1 { font-size:clamp(2.35rem,4.7vw,4rem); line-height:1.07; letter-spacing:-.043em; margin:0; color:var(--ink); max-width:22ch; }
+  .landing-200 > .tps-page-body { max-width:none; width:100%; color:var(--ink); }
+  .landing-200 > .tps-page-body > p:first-child:has(> img) {
+    display:flow-root; padding:clamp(20px,4vw,48px); border:1px solid #dfe5f5; border-radius:24px;
+    background:radial-gradient(ellipse at 100% 20%,#00d9ed1f,transparent 58%),linear-gradient(115deg,#eef2ff,#fff 50%);
+    font-size:clamp(1.1rem,1.8vw,1.35rem); line-height:1.65; margin:0 0 8px;
+  }
+  .landing-200 > .tps-page-body > p:first-child:has(> img) > img {
+    float:right; width:40%; max-width:420px; aspect-ratio:1; object-fit:cover; height:auto;
+    border-radius:18px; margin:0 0 0 clamp(20px,3vw,40px); box-shadow:0 12px 30px #233c741c;
+  }
+  .landing-200 section > h2 { font-size:clamp(1.65rem,2.7vw,2.2rem); letter-spacing:-.025em; margin:44px 0 14px; color:var(--ink); }
+  .landing-lead { color:var(--ink-muted); line-height:1.75; max-width:82ch; margin:0 0 18px; }
+  .ambito-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:22px; }
+  .ambito-card { padding:26px; border:1px solid var(--line); border-top:4px solid #8a8a86; border-radius:20px; background:#fff; box-shadow:0 5px 16px #203a6b0a; }
+  .ambito-card.is-incluso { border-top-color:#128c4a; }
+  .ambito-card h3 { margin:0 0 16px; font-size:1.3rem; color:var(--ink); }
+  .ambito-card h3 span { display:block; font-size:.95rem; font-weight:600; color:var(--ink-muted); margin-top:4px; }
+  .ambito-card ul { margin:0; padding-left:20px; display:grid; gap:10px; color:var(--ink-muted); line-height:1.65; }
+  .passi { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; padding:0; margin:22px 0; list-style:none; }
+  .passi li { padding:24px; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:0 5px 16px #203a6b0a; }
+  .passo-num { display:inline-grid; place-items:center; width:44px; height:44px; margin-bottom:14px; border-radius:14px; color:#fff; font-weight:800; font-size:1.15rem; background:linear-gradient(130deg,#2355ef,#5e42d8); }
+  .passi h3 { margin:0 0 8px; font-size:1.2rem; color:var(--ink); }
+  .passi p { margin:0; color:var(--ink-muted); line-height:1.65; }
+  .faq { display:grid; gap:12px; max-width:900px; }
+  .faq details { border:1px solid var(--line); border-radius:16px; background:#fff; padding:6px 22px; }
+  .faq summary { cursor:pointer; font-weight:700; color:var(--ink); padding:14px 0; min-height:44px; }
+  .faq details p { margin:0 0 18px; color:var(--ink-muted); line-height:1.7; }
+  .landing-note { margin-top:28px; color:var(--ink-muted); line-height:1.7; }
+  @media (max-width:900px) { .ambito-grid, .passi { grid-template-columns:1fr; } }
+  @media (max-width:680px) {
+    .landing-200 > .tps-page-body > p:first-child:has(> img) > img { float:none; display:block; width:100%; max-width:none; aspect-ratio:16/11; margin:0 0 20px; }
+  }
+</style>

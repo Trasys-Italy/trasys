@@ -1,12 +1,12 @@
 ---
-title: "Servizi offerti e preventivi trasparenti"
+title: "Servizi offerti e preventivi gratuiti"
 description: "Catalogo dei servizi Trasys: Google Maps e identità digitale, siti ed e-commerce, menù digitali, delivery, software, AI, cloud e assistenza."
 h1: "Servizi offerti"
 published: 2026-12-20
 draft: false
 ---
 
-![Titolare di un locale che controlla sullo smartphone la scheda della sua attività su una mappa digitale](/corporate/apertura-servizi-offerti.webp) Questa pagina è la nostra politica commerciale, in chiaro: servizi a listino con ambito definito — cosa è incluso, cosa serve da te per partire — e prezzi trasparenti che stiamo definendo e pubblicheremo qui. Nel frattempo ogni servizio si attiva con un preventivo gratuito: il prezzo si forma su ambito, contenuti, integrazioni e assistenza richiesta, e lo conosci per iscritto prima di iniziare, senza sorprese.
+![Titolare di un locale che controlla sullo smartphone la scheda della sua attività su una mappa digitale](/corporate/apertura-servizi-offerti.webp) Questa pagina è la nostra politica commerciale, in chiaro: ogni servizio ha un ambito definito — cosa è incluso, cosa serve da te per partire — e si attiva con un preventivo gratuito e senza impegno. Il prezzo si forma su ambito, contenuti, integrazioni e assistenza richiesta, e lo conosci per iscritto prima di iniziare, senza sorprese. L'unica eccezione è la nostra offerta d'ingresso: [sito web professionale a partire da 200 €](/sito-web-a-partire-da-200-euro/), con ambito dichiarato in pagina.
 
 Come si arriva al preventivo: ci scrivi dal modulo contatti indicando il servizio che ti interessa, analizziamo la richiesta e ti rispondiamo con una proposta scritta con ambito e prezzo. Se l'ambito cambia in corso d'opera, lo concordiamo prima di procedere.
 

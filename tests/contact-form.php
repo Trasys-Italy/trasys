@@ -31,13 +31,36 @@ $private['azienda'] = $private['indirizzo'] = $private['citta'] = '';
 okc($errors2 === [], 'privato senza azienda accettato');
 okc(str_contains(trsContactSubject($data2), 'Mario Rossi'), 'oggetto con nome e cognome');
 
-// Campi obbligatori e formati.
-foreach (['nome_cognome', 'email', 'telefono', 'messaggio'] as $field) {
+// Campi obbligatori e formati. Email e telefono: almeno uno dei due.
+foreach (['nome_cognome', 'messaggio'] as $field) {
     $bad = $valid;
     $bad[$field] = '';
     [, $e] = trsContactValidate($bad);
     okc(isset($e[$field]), 'obbligatorio: ' . $field);
 }
+$onlyPhone = $valid; $onlyPhone['email'] = '';
+[$dp, $ep] = trsContactValidate($onlyPhone);
+okc($ep === [], 'solo telefono accettato: ' . json_encode($ep));
+okc(str_contains(trsContactBody($dp), 'solo il telefono'), 'corpo senza email: nota telefono');
+$onlyEmail = $valid; $onlyEmail['telefono'] = '';
+[, $ee] = trsContactValidate($onlyEmail);
+okc($ee === [], 'solo email accettata: ' . json_encode($ee));
+$noChannel = $valid; $noChannel['email'] = $noChannel['telefono'] = '';
+[, $en] = trsContactValidate($noChannel);
+okc(isset($en['email'], $en['telefono']), 'senza email né telefono rifiutato su entrambi');
+// Servizio: slug canonici, landing 200 €, alias e sconosciuti.
+foreach (['google-maps', 'siti-web-ecommerce', 'sito-web-200-euro', 'soluzione-personalizzata'] as $slug) {
+    $in = $valid; $in['servizio'] = $slug;
+    [$ds, $es] = trsContactValidate($in);
+    okc($es === [] && $ds['servizio'] === $slug, 'servizio canonico: ' . $slug);
+}
+foreach (['google-maps-profilo-google' => 'google-maps', 'siti-web-e-commerce' => 'siti-web-ecommerce',
+          'Menù Digitali' => 'menu-digitali', 'sito-200-euro' => 'sito-web-200-euro'] as $alias => $target) {
+    okc(trsContactServiceResolve($alias) === $target, "alias $alias -> $target");
+}
+$bad = $valid; $bad['servizio'] = 'servizio-inesistente';
+[, $e] = trsContactValidate($bad);
+okc(isset($e['servizio']), 'servizio sconosciuto rifiutato');
 $bad = $valid; $bad['email'] = 'non-una-email';
 [, $e] = trsContactValidate($bad);
 okc(isset($e['email']), 'email non valida rifiutata');

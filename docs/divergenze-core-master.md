@@ -120,6 +120,9 @@ Image Optimizer: FVP 0.1.0 con Fixer (divergenza non versionata) / master
 - Stato gate: APERTA.
 
 ### D7. Riallineamento SEO Manager Trasys/FVP alla linea master — ESEGUITO 20/12/2026
+- 21/12/2026: Trasys e FVP allineati al master 0.6.2 (audit email con
+  errori 5xx divisi per codice e percorso, tabella `server_errors` schema 4;
+  503 endpoint analytics senza chiave etichettato «atteso», fuori dagli avvisi).
 - Trasys 0.5.8 e FVP 0.5.3 riallineati al master 0.6.1 (audit email core
   01:00 Europe/Rome via `$tps->mailAdmin()`, hits, OAuth Search Console),
   conservando pannello chiave (D1), adozione IndexNow (D2), default `it` (D3).
@@ -385,3 +388,32 @@ con l'account `Trasys-Italy`; queste schede sono l'ordine di lavoro eseguibile d
   principio foto-di-apertura e il pattern pulsante WhatsApp a pillola.
 - Stato: in attesa di visione/approvazione del titolare e upload foto;
   nessun merge.
+
+### C15. Sprint 1 UX/UI + landing offerta d'ingresso (21/12/2026)
+- Fatto: audit UX/UI live e quick win approvati dal titolare, con decisione commerciale
+  locale: listino completo non pubblicato, landing `/sito-web-a-partire-da-200-euro/`
+  (ambito dichiarato, IVA esclusa) promossa in homepage e dal catalogo.
+- Preselezione servizio: mappa slug/alias condivisa form+endpoint
+  (`src/data/servizi-contatto.js`, `trsContactServiceResolve()` in
+  `backend/contact-form.php`), opzione offerta d'ingresso, test Node+PHP.
+  Classificazione: candidato Core (mappa servizi/alias configurabile nel modulo
+  contatti generico, D9/C4); slug e testi Trasys restano locali.
+- Ricerca: vista locale `src/views/Search.astro` sulla stessa API Core, con stato
+  vuoto utile (suggerimenti servizi + CTA) e riprova sinonimi/plurali.
+  Classificazione: candidato tema master (stato vuoto con suggerimenti
+  configurabili e sinonimi per lingua nella vista Search del tema); rimuovere
+  la vista locale quando il tema la assorbe.
+- Guide: vista locale `src/views/Blog.astro` con foto di apertura e card con
+  copertina/alt/aspect-ratio. Classificazione: candidato tema master (supporto
+  copertina card nel Blog del tema, stessa immagine homepage/indice).
+- CTA pagine servizio: vista locale `src/views/PaginaServizio.astro` +
+  `src/components/CtaServizio.astro` (hero + banda finale, preselezione).
+  Classificazione: candidato tema master (blocco CTA configurabile nelle pagine
+  libere); mapping pagina→servizio locale.
+- Modulo contatti: email O telefono, errori inline accessibili, Reply-To solo
+  con email. Classificazione: Core (validazione canale alternativo nel modulo
+  generico); testi e canali Trasys locali.
+- Landing/banda home/catalogo senza promessa listino: personalizzazione locale
+  Trasys (offerta e posizionamento del titolare), non portare nel master.
+- Verifiche: build, sitemap 19→20 (unica aggiunta landing), controlli DOM,
+  test slug; test PHP in CI. Stato: PR unica Sprint 1, verifica live dopo deploy.

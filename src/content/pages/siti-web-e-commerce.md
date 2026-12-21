@@ -46,7 +46,7 @@ La nostra sede è a Bergamo, in Via San Sisto 34. Realizziamo siti web ed e-comm
 ## Domande frequenti
 
 ### Quanto costa realizzare un sito web a Bergamo?
-Dipende da pagine, contenuti, funzioni e integrazioni: non pubblichiamo prezzi inventati. Nella pagina [Servizi offerti](/servizi-offerti/) trovi l'ambito dei servizi e i criteri con cui formiamo il preventivo, gratuito e scritto prima di iniziare.
+Dipende da pagine, contenuti, funzioni e integrazioni. Per un sito vetrina essenziale abbiamo un'offerta d'ingresso con ambito dichiarato: [sito web professionale a partire da 200 € IVA esclusa](/sito-web-a-partire-da-200-euro/). Per tutto il resto, nella pagina [Servizi offerti](/servizi-offerti/) trovi l'ambito dei servizi e i criteri con cui formiamo il preventivo, gratuito e scritto prima di iniziare.
 
 ### Realizzate anche e-commerce per piccole attività?
 Sì: negozi online per PMI e attività locali, con catalogo, pagamenti e gestione degli ordini pensati per chi li usa ogni giorno, anche senza un reparto tecnico interno.
