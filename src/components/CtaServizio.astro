@@ -1,0 +1,50 @@
+---
+// CTA uniforme pagine servizio/landing: preventivo gratuito preselezionato +
+// WhatsApp. Variante "hero" (riga sotto il titolo) o "banda" (finale pagina).
+import { type Lang, href } from '../i18n/config';
+interface Props {
+  lang: Lang;
+  servizio?: string;
+  label?: string;
+  titolo?: string;
+  testo?: string;
+  variante?: 'hero' | 'banda';
+}
+const { lang, servizio = '', label = 'Richiedi un preventivo gratuito', titolo, testo, variante = 'hero' } = Astro.props;
+const contatti = href(lang, 'page', 'contatti') + (servizio ? `?servizio=${servizio}` : '') + '#modulo';
+const wa = 'https://wa.me/393510009000?text=' + encodeURIComponent('Buongiorno, vorrei informazioni sui servizi Trasys.');
+---
+{variante === 'hero' ? (
+  <p class="cta-row">
+    <a class="up-btn up-btn-primary" href={contatti}>{label}</a>
+    <a class="up-btn wa-btn" href={wa} target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp (si apre in una nuova scheda)">Scrivici su WhatsApp</a>
+  </p>
+) : (
+  <section class="cta-banda" aria-label="Richiedi un preventivo">
+    <div>
+      <h2>{titolo ?? 'Parliamo del tuo progetto'}</h2>
+      <p>{testo ?? 'Preventivo gratuito e senza impegno: ti rispondiamo con ambito, tempi e prezzo per iscritto, prima di iniziare.'}</p>
+    </div>
+    <p class="cta-row">
+      <a class="up-btn cta-banda-primary" href={contatti}>{label}</a>
+      <a class="up-btn wa-btn" href={wa} target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp (si apre in una nuova scheda)">Scrivici su WhatsApp</a>
+    </p>
+  </section>
+)}
+<style>
+  .cta-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:20px 0 28px; }
+  .cta-row .up-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding-inline:22px; font-weight:700; text-decoration:none; }
+  .cta-row .wa-btn { background:#25d366; color:#06351f; border:1px solid #1ebe5b; border-radius:999px; }
+  .cta-row .wa-btn:hover { background:#1ebe5b; }
+  .cta-row .wa-btn:focus-visible { outline:3px solid #075e54; outline-offset:3px; }
+  .cta-banda { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:44px; padding:clamp(24px,4vw,44px); border-radius:24px; color:#fff; background:radial-gradient(ellipse at 95% 0%,#007e99,transparent 62%),linear-gradient(120deg,#1d4bd7,#5e42d8); }
+  .cta-banda h2 { margin:0 0 10px; color:#fff; font-size:clamp(1.5rem,2.6vw,2rem); letter-spacing:-.025em; }
+  .cta-banda p { margin:0; color:#eef2ff; line-height:1.65; max-width:62ch; }
+  .cta-banda .cta-row { margin:0; flex:none; }
+  .cta-banda .cta-banda-primary { background:#fff; color:#1844c4; border:1px solid #fff; }
+  .cta-banda .cta-banda-primary:hover { background:#eef2ff; }
+  @media (max-width:760px) {
+    .cta-banda { flex-direction:column; align-items:flex-start; }
+    .cta-row .up-btn { flex:1 1 auto; text-align:center; }
+  }
+</style>

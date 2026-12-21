@@ -1,0 +1,142 @@
+---
+// Ricerca nel sito (vista locale Trasys): stessa API del tema TPS
+// (/backend/search.php), con stato vuoto utile — messaggio, suggerimenti di
+// servizi popolari e CTA — e riprova con sinonimi (es. «menù digitali» →
+// «menù digitale»). Divergenza documentata in docs/divergenze-core-master.md
+// (C15): nel master va lo stato vuoto con suggerimenti configurabili.
+import Base from '@edomea/tps-theme/layouts/Base.astro';
+import { type Lang, dict, href, alternates } from '../i18n/config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (dict(lang) as any).search;
+const wa = 'https://wa.me/393510009000?text=' + encodeURIComponent('Buongiorno, vorrei informazioni sui servizi Trasys.');
+const suggerimenti = [
+  ['Sito web a partire da 200 €', href(lang, 'page', 'sito-web-a-partire-da-200-euro')],
+  ['Scheda Google Maps e Profilo Google', href(lang, 'page', 'servizi-offerti') + '#google-maps'],
+  ['Menù digitali per la ristorazione', href(lang, 'page', 'servizi-offerti') + '#menu-digitali'],
+  ['Siti web ed e-commerce', href(lang, 'page', 'siti-web-e-commerce')],
+  ['Intelligenza artificiale e automazione', href(lang, 'page', 'ai-automazione')],
+  ['Tutti i servizi offerti', href(lang, 'page', 'servizi-offerti')],
+];
+---
+<Base lang={lang} title={t.title} description={t.description} alternates={alternates('search')} noindex>
+  <section class="section wrap tps-search" data-tps-search data-lang={lang}
+    data-texts={JSON.stringify({ empty: t.empty, none: t.none, one: t.one, many: t.many, error: t.error, short: t.short })}>
+    <h1>{t.h1}</h1>
+    <form class="tps-search-form" role="search" action={href(lang, 'search')} method="get">
+      <label class="visually-hidden" for="tps-search-q">{t.label}</label>
+      <input id="tps-search-q" name="q" type="search" autocomplete="off" maxlength="100" placeholder={t.placeholder} />
+      <button type="submit" class="up-btn up-btn-primary">{t.submit}</button>
+    </form>
+    <p class="tps-search-status" role="status" aria-live="polite">{t.empty}</p>
+    <ol class="tps-search-results"></ol>
+    <div class="search-suggest" id="search-suggest" hidden>
+      <h2>Forse cercavi uno di questi servizi</h2>
+      <ul>
+        {suggerimenti.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
+      </ul>
+      <p>Non trovi quello che ti serve? <a href={href(lang, 'page', 'contatti') + '#modulo'}>Raccontaci la tua esigenza</a>
+        oppure <a href={wa} target="_blank" rel="noopener">scrivici su WhatsApp</a>: ti indichiamo il percorso più semplice.</p>
+    </div>
+    <noscript>
+      <div class="search-suggest">
+        <h2>Servizi più cercati</h2>
+        <ul>{suggerimenti.map(([label, url]) => <li><a href={url}>{label}</a></li>)}</ul>
+      </div>
+    </noscript>
+  </section>
+</Base>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-tps-search]');
+  if (box) {
+    const t = JSON.parse(box.dataset.texts || '{}');
+    const lang = box.dataset.lang || 'it';
+    const input = box.querySelector<HTMLInputElement>('#tps-search-q')!;
+    const status = box.querySelector<HTMLElement>('.tps-search-status')!;
+    const list = box.querySelector<HTMLOListElement>('.tps-search-results')!;
+    const suggest = box.querySelector<HTMLElement>('#search-suggest')!;
+    const fill = (s: string, q: string, n = 0) => s.replace('{q}', q).replace('{n}', String(n));
+    // Sinonimi/plurali frequenti: se la prima ricerca è vuota si riprova con la variante.
+    const sinonimi: Record<string, string> = {
+      'menù digitali': 'menù digitale', 'menu digitali': 'menù digitale',
+      'menù qr': 'menù digitale', 'siti economici': 'sito web costi accessibili',
+      'sito economico': 'sito web costi accessibili', 'prezzi': 'preventivo',
+      'listino': 'preventivo', 'app': 'sviluppo software',
+    };
+    let timer = 0; let seq = 0;
+    const fetchResults = async (q: string) => {
+      const r = await fetch(`/backend/search.php?lang=${encodeURIComponent(lang)}&q=${encodeURIComponent(q)}`, { headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(String(r.status));
+      const data = await r.json();
+      return { items: (data.results || []) as { url: string; title: string; snippet: string }[], total: data.total as number | undefined };
+    };
+    const render = (items: { url: string; title: string; snippet: string }[]) => {
+      list.replaceChildren();
+      for (const it of items) {
+        const li = document.createElement('li');
+        const a = document.createElement('a'); a.href = it.url; a.textContent = it.title;
+        const h = document.createElement('h2'); h.append(a);
+        const p = document.createElement('p'); p.innerHTML = it.snippet; // escape già fatto dal Core, solo <mark>
+        const u = document.createElement('small'); u.textContent = it.url;
+        li.append(h, p, u); list.append(li);
+      }
+    };
+    const run = async (q: string, push: boolean) => {
+      const url = new URL(location.href);
+      if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
+      history[push ? 'pushState' : 'replaceState'](null, '', url);
+      list.replaceChildren();
+      suggest.hidden = true;
+      if (q.trim().length < 2) { status.textContent = q.trim() ? t.short : t.empty; return; }
+      const mine = ++seq;
+      try {
+        let { items, total } = await fetchResults(q);
+        if (mine !== seq) return;
+        let nota = '';
+        if (!items.length) {
+          const variante = sinonimi[q.trim().toLowerCase()];
+          if (variante && variante !== q.trim().toLowerCase()) {
+            const retry = await fetchResults(variante);
+            if (mine !== seq) return;
+            if (retry.items.length) { items = retry.items; total = retry.total; nota = `Nessun risultato per «${q}»: ecco i risultati per «${variante}». `; }
+          }
+        }
+        if (items.length) {
+          status.textContent = nota + fill(items.length === 1 ? t.one : t.many, nota ? '' : q, total ?? items.length).replace(' per «»', '');
+          render(items);
+        } else {
+          status.textContent = fill(t.none, q);
+          suggest.hidden = false;
+        }
+      } catch {
+        if (mine === seq) { status.textContent = t.error; suggest.hidden = false; }
+      }
+    };
+    const q0 = new URL(location.href).searchParams.get('q') || '';
+    input.value = q0;
+    if (q0) run(q0, false); else input.focus();
+    input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(input.value, false), 250); });
+    box.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); run(input.value, true); });
+    addEventListener('popstate', () => { const q = new URL(location.href).searchParams.get('q') || ''; input.value = q; run(q, false); });
+  }
+</script>
+<style>
+  .tps-search-form { display:flex; gap:12px; max-width:760px; flex-wrap:wrap; }
+  .tps-search-form input { flex:1 1 260px; min-height:48px; padding:0 16px; font:inherit; color:var(--ink); background:#fff; border:1px solid var(--line-strong); border-radius:12px; }
+  .tps-search-form button { min-height:48px; padding-inline:24px; font-weight:700; }
+  .tps-search-status { margin-top:24px; color:var(--ink-muted); line-height:1.6; }
+  .tps-search-results { list-style:none; padding:0; max-width:760px; }
+  .tps-search-results :global(li) { border-top:1px solid var(--line); padding:16px 0; }
+  .tps-search-results :global(h2) { font-size:1.25rem; line-height:1.3; margin:0 0 8px; }
+  .tps-search-results :global(h2 a) { color:var(--ink); text-decoration:none; }
+  .tps-search-results :global(h2 a:hover) { color:var(--peperoncino-ink); text-decoration:underline; }
+  .tps-search-results :global(p) { margin:0 0 4px; line-height:1.6; color:var(--ink-muted); }
+  .tps-search-results :global(small) { color:var(--ink-muted); overflow-wrap:anywhere; }
+  .tps-search-results :global(mark) { background:#f8e8c4; color:inherit; padding:0 .1em; border-radius:3px; }
+  .search-suggest { max-width:760px; margin-top:28px; padding:24px; border:1px solid #dfe5f5; border-radius:20px; background:linear-gradient(120deg,#eef2ff,#fff 60%); }
+  .search-suggest h2 { margin:0 0 14px; font-size:1.3rem; color:var(--ink); }
+  .search-suggest ul { display:flex; flex-wrap:wrap; gap:10px; padding:0; margin:0 0 16px; list-style:none; }
+  .search-suggest ul a { display:inline-flex; min-height:44px; align-items:center; padding:9px 16px; border:1px solid #dfe5f5; border-radius:999px; background:#fff; color:#1844c4; font-weight:650; text-decoration:none; }
+  .search-suggest ul a:hover { background:#dfe8ff; }
+  .search-suggest p { margin:0; color:var(--ink-muted); line-height:1.65; }
+</style>

@@ -1,6 +1,7 @@
 ---
-// Catalogo dei servizi offerti da Trasys: base del futuro listino.
-// Schede da src/data/servizi-offerti.ts (prezzi in un punto solo, oggi su misura).
+// Catalogo dei servizi offerti da Trasys: ambito definito e preventivo gratuito.
+// Niente listino pubblicato (decisione titolare 21/12/2026); unica offerta con
+// prezzo d'ingresso: landing sito web a partire da 200 €.
 import Base from '@edomea/tps-theme/layouts/Base.astro';
 import { render } from 'astro:content';
 import { type Lang, href, alternates } from '../i18n/config';
@@ -38,15 +39,18 @@ const ld = {
           <h3>Cosa include</h3>
           <ul>{s.include.map((item) => <li>{item}</li>)}</ul>
           <p class="offer-needs"><strong>Cosa serve da te:</strong> {s.serveDalCliente}</p>
-          <p class="offer-price">{s.prezzo ?? 'Preventivo su misura — listino in preparazione'}</p>
+          <p class="offer-price">{s.prezzo ?? 'Preventivo gratuito su misura'}</p>
+          {s.id === 'siti-web-ecommerce' && (
+            <p class="offer-promo">Cerchi un sito essenziale? <a href={href(lang, 'page', 'sito-web-a-partire-da-200-euro')}>Sito web professionale a partire da 200 €</a>, ambito chiaro e preventivo gratuito.</p>
+          )}
           <a class="up-btn up-btn-primary offer-cta" href={`${href(lang, 'page', 'contatti')}?servizio=${s.id}#modulo`}>Richiedi un preventivo</a>
         </section>
       ))}
     </div>
     <section class="custom-box" id="soluzioni-personalizzate" aria-labelledby="soluzioni-personalizzate-titolo">
       <h2 id="soluzioni-personalizzate-titolo">Soluzioni web e app personalizzate</h2>
-      <p>Oltre ai servizi a listino, realizziamo soluzioni su misura: portali con contenuti strutturati e strumenti di gestione, applicazioni web e app per organizzare dati e flussi di lavoro, e-commerce integrati con i sistemi che l'impresa usa già, automazioni di attività ricorrenti.</p>
-      <p>Il criterio è lo stesso dei servizi a listino: uso estensivo dell'intelligenza artificiale nei processi, con supervisione umana su ogni risultato, per contenere costi e tempi senza abbassare la qualità. Così anche una piccola realtà può permettersi strumenti che di solito sono riservati alle grandi aziende.</p>
+      <p>Oltre ai servizi di questo catalogo, realizziamo soluzioni su misura: portali con contenuti strutturati e strumenti di gestione, applicazioni web e app per organizzare dati e flussi di lavoro, e-commerce integrati con i sistemi che l'impresa usa già, automazioni di attività ricorrenti.</p>
+      <p>Il criterio è lo stesso del catalogo: uso estensivo dell'intelligenza artificiale nei processi, con supervisione umana su ogni risultato, per contenere costi e tempi senza abbassare la qualità. Così anche una piccola realtà può permettersi strumenti che di solito sono riservati alle grandi aziende.</p>
       <p>Le soluzioni personalizzate partono da un'analisi del processo reale e da un preventivo su misura, definito per iscritto prima di iniziare.</p>
       <a class="up-btn up-btn-primary" href={`${href(lang, 'page', 'contatti')}?servizio=soluzione-personalizzata#modulo`}>Raccontaci la tua idea</a>
     </section>
@@ -73,6 +77,8 @@ const ld = {
   .offer-for, .offer-needs { margin:0; }
   .offer-needs { margin-top:16px; }
   .offer-price { margin:20px 0 14px; font-weight:750; color:var(--ink); }
+  .offer-promo { margin:0 0 16px; padding:14px 16px; border-radius:14px; background:#eef2ff; line-height:1.6; }
+  .offer-promo a { font-weight:700; }
   .offer-cta { margin-top:auto; align-self:flex-start; }
   .custom-box { margin-top:36px; padding:clamp(24px,4vw,40px); border-radius:24px; color:#fff; background:radial-gradient(ellipse at 95% 0%,#007e99,transparent 62%),linear-gradient(120deg,#1d4bd7,#5e42d8); scroll-margin-top:96px; }
   .custom-box h2 { margin:0 0 14px; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:-.025em; color:#fff; }

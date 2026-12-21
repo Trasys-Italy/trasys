@@ -3,13 +3,15 @@
 import Home from '../views/Home.astro';
 import Contatti from '../views/Contatti.astro';
 import ServiziOfferti from '../views/ServiziOfferti.astro';
-import Blog from '@edomea/tps-theme/views/Blog.astro';
+import Blog from '../views/Blog.astro';
 import Post from '@edomea/tps-theme/views/Post.astro';
 import Newsletter from '@edomea/tps-theme/views/Newsletter.astro';
 import Credits from '@edomea/tps-theme/views/Credits.astro';
 import TextPage from '@edomea/tps-theme/views/TextPage.astro';
 import PageView from '@edomea/tps-theme/views/Page.astro';
-import Search from '@edomea/tps-theme/views/Search.astro';
+import Search from '../views/Search.astro';
+import PaginaServizio from '../views/PaginaServizio.astro';
+import Landing200 from '../views/Landing200.astro';
 import { postsFor, pagesFor } from '@edomea/tps-theme/lib/content';
 import Model from '@edomea/tps-theme/models/Model.astro';
 import { modelPaths } from '@edomea/tps-theme/models/paths';
@@ -44,7 +46,9 @@ const vars = { owner: site.owner, address: site.ownerAddress, email: site.email 
 {view === 'post' && <Post lang={lang} post={post} />}
 {view === 'page' && page.id === 'contatti' && <Contatti lang={lang} page={page} />}
 {view === 'page' && page.id === 'servizi-offerti' && <ServiziOfferti lang={lang} page={page} />}
-{view === 'page' && page.id !== 'contatti' && page.id !== 'servizi-offerti' && <PageView lang={lang} page={page} />}
+{view === 'page' && page.id === 'sito-web-a-partire-da-200-euro' && <Landing200 lang={lang} page={page} />}
+{view === 'page' && ['siti-web-e-commerce','sviluppo-software','ai-automazione','servizi','aree-servite','progetti'].includes(page.id) && <PaginaServizio lang={lang} page={page} />}
+{view === 'page' && !['contatti','servizi-offerti','sito-web-a-partire-da-200-euro','siti-web-e-commerce','sviluppo-software','ai-automazione','servizi','aree-servite','progetti'].includes(page.id) && <PageView lang={lang} page={page} />}
 {view === 'newsletter' && <Newsletter lang={lang} />}
 {view === 'credits' && <Credits lang={lang} />}
 {view === 'search' && <Search lang={lang} />}

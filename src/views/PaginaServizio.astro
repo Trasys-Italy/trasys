@@ -1,0 +1,44 @@
+---
+// Pagina servizio locale: stessa struttura della vista Page del tema TPS
+// (titolo, foto, corpo Markdown, blocchi, script) con CTA hero e banda
+// finale uniformi e preselezione del servizio nel modulo contatti.
+import Base from '@edomea/tps-theme/layouts/Base.astro';
+import Photo from '@edomea/tps-theme/components/Photo.astro';
+import Blocks from '@edomea/tps-theme/components/Blocks.astro';
+import Scripts from '@edomea/tps-theme/components/Scripts.astro';
+import { render } from 'astro:content';
+import config from '@project/tps.config';
+import { type Lang, dict, alternates } from '../i18n/config';
+import blocksCss from '@edomea/tps-theme/styles/blocks.css?raw';
+import CtaServizio from '../components/CtaServizio.astro';
+interface Props { lang: Lang; page: any }
+const { lang, page } = Astro.props;
+const { Content } = await render(page.entry);
+const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description: page.description,
+  inLanguage: 'it', datePublished: page.published.toISOString(), dateModified: (page.updated ?? page.published).toISOString() };
+const note = page.machine ? (dict(lang) as any).chrome?.machineNote : '';
+const ctaPerPagina: Record<string, { servizio: string; label: string; titolo: string }> = {
+  'siti-web-e-commerce': { servizio: 'siti-web-ecommerce', label: 'Richiedi un preventivo gratuito', titolo: 'Vuoi un sito che porta richieste?' },
+  'sviluppo-software': { servizio: 'software-portali', label: 'Richiedi un preventivo gratuito', titolo: 'Hai un processo da semplificare?' },
+  'ai-automazione': { servizio: 'ai-automazione', label: 'Richiedi un preventivo gratuito', titolo: 'Da quale attività ripetitiva partiamo?' },
+  'servizi': { servizio: '', label: 'Parliamo del tuo progetto', titolo: 'Non sai da dove partire?' },
+  'aree-servite': { servizio: '', label: 'Parliamo del tuo progetto', titolo: 'Lavoriamo anche nella tua provincia' },
+  'progetti': { servizio: 'soluzione-personalizzata', label: 'Raccontaci la tua idea', titolo: 'Il prossimo progetto potrebbe essere il tuo' },
+};
+const cta = ctaPerPagina[page.id] ?? { servizio: '', label: 'Parliamo del tuo progetto', titolo: 'Parliamo del tuo progetto' };
+---
+<Base lang={lang} title={`${page.title} | ${config.site.name}`} description={page.description} jsonLd={ld}
+  noindex={page.draft || page.noindex} alternates={alternates('page', page.id, page.langs)}>
+  <article class="section wrap tps-page" lang={page.lang} data-tps-content={`pages/${page.id}`}>
+    <h1 data-tps-f="h1">{page.h1}</h1>
+    <CtaServizio lang={lang} servizio={cta.servizio} label={cta.label} variante="hero" />
+    {note && <p class="up-badge up-badge-info" lang={lang}>{note}</p>}
+    {page.photo && <div data-tps-photo="photo"><Photo id={page.photo} eager ratio="16 / 9" /></div>}
+    <div class="tps-page-body" data-tps-md="body"><Content /></div>
+    <div data-tps-blocks="blocks"><Blocks blocks={page.blocks} lang={lang} /></div>
+    <CtaServizio lang={lang} servizio={cta.servizio} label={cta.label} titolo={cta.titolo} variante="banda" />
+    <Scripts list={page.scripts} />
+  </article>
+  <style slot="head" is:inline set:html={blocksCss}></style>
+  <Scripts slot="head" list={page.scripts} placement="head" />
+</Base>

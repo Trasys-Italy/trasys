@@ -1,6 +1,7 @@
 // Catalogo dei servizi offerti da Trasys (pagina /servizi-offerti/).
-// Base del futuro listino: quando il titolare definirà i prezzi, si compilano
-// solo i campi `prezzo` qui sotto (oggi null = «Preventivo su misura»).
+// Niente listino pubblicato (decisione titolare 21/12/2026): prezzo null =
+// «Preventivo gratuito su misura». L'unica offerta con prezzo d'ingresso è la
+// landing /sito-web-a-partire-da-200-euro/.
 export interface ServizioOfferto {
   id: string;
   nome: string;

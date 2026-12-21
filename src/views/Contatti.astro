@@ -1,9 +1,11 @@
 ---
-// Pagina Contatti di Trasys: testo dal Content Editor (pages/contatti) + modulo
-// di richiesta che invia via email a info@trasys.it (backend/contact-form.php).
+// Pagina Contatti di Trasys: intro dal Content Editor (pages/contatti),
+// modulo subito sotto l'intro (invia a info@trasys.it, backend/contact-form.php),
+// canali rapidi e sede sotto. Email O telefono: basta un canale.
 import Base from '@edomea/tps-theme/layouts/Base.astro';
 import { render } from 'astro:content';
 import { type Lang, href, alternates } from '../i18n/config';
+import { serviziContatto } from '../data/servizi-contatto.js';
 interface Props { lang: Lang; page: any }
 const { lang, page } = Astro.props;
 const { Content } = await render(page.entry);
@@ -16,198 +18,205 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
     <h1>{page.h1}</h1>
     <div class="tps-page-body" data-tps-md="body"><Content /></div>
 
-    <ul class="contact-cards">
-      <li>
-        <strong>Email</strong>
-        <p>Per richieste e preventivi, anche con allegati.</p>
-        <a href="mailto:info@trasys.it">info@trasys.it</a>
-      </li>
-      <li>
-        <strong>Telefono</strong>
-        <p>Per parlare direttamente con noi.</p>
-        <a href="tel:+393510009000">+39 351 000 9000</a>
-      </li>
-      <li class="wa-card">
-        <strong>WhatsApp</strong>
-        <p>Preferisci scriverci su WhatsApp? Rispondiamo in orario di lavoro.</p>
-        <a class="wa-btn" href={wa} target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp al numero +39 351 000 9000 (si apre in una nuova scheda)">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.23 8.22m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
-          Scrivici su WhatsApp
-        </a>
-      </li>
-    </ul>
-
     <section class="contact-form-box" id="modulo" aria-labelledby="modulo-titolo">
-      <h2 id="modulo-titolo">Inviaci la tua richiesta</h2>
-      <p class="muted">Aziende, liberi professionisti e locali: compila il modulo, la richiesta arriva a <strong>info@trasys.it</strong> e ti ricontattiamo noi. I campi con * sono obbligatori.</p>
-      <form id="contact-form" method="post" action="/backend/contact-form.php" novalidate>
-        <div class="form-grid">
-          <p class="field">
-            <label for="cf-azienda">Azienda / Studio</label>
-            <input id="cf-azienda" name="azienda" type="text" autocomplete="organization" maxlength="160" />
-          </p>
-          <p class="field">
-            <label for="cf-nome">Nome e cognome *</label>
-            <input id="cf-nome" name="nome_cognome" type="text" autocomplete="name" maxlength="120" required aria-describedby="err-nome_cognome" />
-            <span class="field-error" id="err-nome_cognome" hidden></span>
-          </p>
-          <p class="field">
-            <label for="cf-indirizzo">Indirizzo</label>
-            <input id="cf-indirizzo" name="indirizzo" type="text" autocomplete="street-address" maxlength="200" />
-          </p>
-          <p class="field">
-            <label for="cf-citta">Città</label>
-            <input id="cf-citta" name="citta" type="text" autocomplete="address-level2" maxlength="100" />
-          </p>
-          <p class="field">
-            <label for="cf-email">Email *</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="err-email" />
-            <span class="field-error" id="err-email" hidden></span>
-          </p>
-          <p class="field">
-            <label for="cf-telefono">Telefono *</label>
-            <input id="cf-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required aria-describedby="err-telefono" />
-            <span class="field-error" id="err-telefono" hidden></span>
-          </p>
-          <p class="field field-wide">
-            <label for="cf-servizio">Servizio di interesse (facoltativo)</label>
-            <select id="cf-servizio" name="servizio">
-              <option value="">Non lo so ancora / altro</option>
-              <option value="google-maps">Pubblicazione su Google Maps e Profilo Google</option>
-              <option value="identita-digitale">Identità digitale</option>
-              <option value="siti-web-ecommerce">Siti web ed e-commerce</option>
-              <option value="menu-digitali">Menù digitali per la ristorazione</option>
-              <option value="delivery-pagamenti">Delivery, ordini e pagamenti dal sito</option>
-              <option value="comunicazione-marketing">Comunicazione e marketing locale</option>
-              <option value="software-portali">Software e portali su misura</option>
-              <option value="ai-automazione">AI e automazione dei processi</option>
-              <option value="cloud-backup">Cloud, backup e telecomunicazioni</option>
-              <option value="assistenza-it">Consulenza e assistenza IT</option>
-              <option value="videosorveglianza">Videosorveglianza</option>
-              <option value="digital-signage">Digital signage</option>
-              <option value="soluzione-personalizzata">Soluzione web/app personalizzata</option>
-            </select>
-          </p>
-          <p class="field field-wide">
-            <label for="cf-messaggio">Indicaci brevemente come possiamo aiutarti *</label>
-            <textarea id="cf-messaggio" name="messaggio" rows="5" maxlength="3000" required aria-describedby="err-messaggio"></textarea>
-            <span class="field-error" id="err-messaggio" hidden></span>
-          </p>
+      <div class="contact-layout">
+        <div>
+          <h2 id="modulo-titolo">Inviaci la tua richiesta</h2>
+          <p class="muted">Preventivo <strong>gratuito e senza impegno</strong>: compila il modulo, la richiesta arriva a <strong>info@trasys.it</strong> e ti ricontattiamo noi con ambito, tempi e prezzo per iscritto. I campi con * sono obbligatori; per ricontattarti basta <strong>email oppure telefono</strong>.</p>
+          <form id="contact-form" method="post" action="/backend/contact-form.php" novalidate>
+            <div class="form-grid">
+              <p class="field">
+                <label for="cf-nome">Nome e cognome *</label>
+                <input id="cf-nome" name="nome_cognome" type="text" autocomplete="name" maxlength="120" aria-required="true" aria-describedby="err-nome_cognome" />
+                <span class="field-error" id="err-nome_cognome" hidden></span>
+              </p>
+              <p class="field">
+                <label for="cf-azienda">Azienda / Studio</label>
+                <input id="cf-azienda" name="azienda" type="text" autocomplete="organization" maxlength="160" />
+              </p>
+              <p class="field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="canale-hint err-email" />
+                <span class="field-error" id="err-email" hidden></span>
+              </p>
+              <p class="field">
+                <label for="cf-telefono">Telefono</label>
+                <input id="cf-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" aria-describedby="canale-hint err-telefono" />
+                <span class="field-error" id="err-telefono" hidden></span>
+              </p>
+              <p class="field field-wide field-hint" id="canale-hint">Indica almeno uno dei due canali: email oppure telefono. Se li lasci entrambi, ti ricontattiamo sul canale più comodo per te.</p>
+              <p class="field field-wide">
+                <label for="cf-servizio">Servizio di interesse (facoltativo)</label>
+                <select id="cf-servizio" name="servizio">
+                  <option value="">Non lo so ancora / altro</option>
+                  {serviziContatto.map(([value, label]) => <option value={value}>{label}</option>)}
+                </select>
+              </p>
+              <p class="field field-wide">
+                <label for="cf-messaggio">Indicaci brevemente come possiamo aiutarti *</label>
+                <textarea id="cf-messaggio" name="messaggio" rows="5" maxlength="3000" aria-required="true" aria-describedby="err-messaggio"></textarea>
+                <span class="field-error" id="err-messaggio" hidden></span>
+              </p>
+            </div>
+            <input type="hidden" name="utm_source" value="" />
+            <input type="hidden" name="utm_medium" value="" />
+            <input type="hidden" name="utm_campaign" value="" />
+            <input type="hidden" name="utm_content" value="" />
+            <input type="hidden" name="utm_term" value="" />
+            <input type="hidden" name="campaign_id" value="" />
+            <input type="hidden" name="adset_id" value="" />
+            <input type="hidden" name="ad_id" value="" />
+            <input type="hidden" name="landing_page" value="" />
+            <p class="honeypot" aria-hidden="true">
+              <label>Non compilare questo campo<input name="sito_web" type="text" tabindex="-1" autocomplete="off" /></label>
+            </p>
+            <p class="field privacy-field">
+              <label class="privacy-label">
+                <input id="cf-privacy" name="privacy" type="checkbox" value="1" aria-required="true" aria-describedby="err-privacy" />
+                <span>Ho letto l'<a href={href(lang, 'privacy')} target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. *</span>
+              </label>
+              <span class="field-error" id="err-privacy" hidden></span>
+            </p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+            <button class="up-btn up-btn-primary submit-btn" type="submit">Invia la richiesta</button>
+            <noscript><p class="muted">Per inviare il modulo serve JavaScript attivo; in alternativa scrivici a <a href="mailto:info@trasys.it">info@trasys.it</a> o chiamaci al <a href="tel:+393510009000">+39 351 000 9000</a>.</p></noscript>
+          </form>
         </div>
-        <input type="hidden" name="utm_source" value="" />
-        <input type="hidden" name="utm_medium" value="" />
-        <input type="hidden" name="utm_campaign" value="" />
-        <input type="hidden" name="utm_content" value="" />
-        <input type="hidden" name="utm_term" value="" />
-        <input type="hidden" name="campaign_id" value="" />
-        <input type="hidden" name="adset_id" value="" />
-        <input type="hidden" name="ad_id" value="" />
-        <input type="hidden" name="landing_page" value="" />
-        <p class="honeypot" aria-hidden="true">
-          <label>Non compilare questo campo<input name="sito_web" type="text" tabindex="-1" autocomplete="off" /></label>
-        </p>
-        <p class="field privacy-field">
-          <label class="privacy-label">
-            <input id="cf-privacy" name="privacy" type="checkbox" value="1" required aria-describedby="err-privacy" />
-            <span>Ho letto l'<a href={href(lang, 'privacy')} target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. *</span>
-          </label>
-          <span class="field-error" id="err-privacy" hidden></span>
-        </p>
-        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-        <button class="up-btn up-btn-primary submit-btn" type="submit">Invia la richiesta</button>
-        <noscript><p class="muted">Per inviare il modulo serve JavaScript attivo; in alternativa scrivici a <a href="mailto:info@trasys.it">info@trasys.it</a> o chiamaci al <a href="tel:+393510009000">+39 351 000 9000</a>.</p></noscript>
-      </form>
+        <aside class="contact-aside" aria-label="Altri modi per contattarci">
+          <h3>Preferisci scriverci o chiamarci?</h3>
+          <p><a class="wa-btn" href={wa} target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp al numero +39 351 000 9000 (si apre in una nuova scheda)">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.23 8.22m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
+            Scrivici su WhatsApp</a></p>
+          <p class="aside-row"><strong>Telefono</strong><br /><a href="tel:+393510009000">+39 351 000 9000</a></p>
+          <p class="aside-row"><strong>Email</strong><br /><a href="mailto:info@trasys.it">info@trasys.it</a><br />Per richieste e preventivi, anche con allegati.</p>
+          <h3>Cosa succede dopo l'invio</h3>
+          <ol class="aside-steps">
+            <li>Leggiamo la richiesta e analizziamo ambito e obiettivi.</li>
+            <li>Ti ricontattiamo sul canale che hai indicato, con eventuali domande di chiarimento.</li>
+            <li>Ricevi una proposta scritta con ambito, tempi e prezzo, gratuita e senza impegno.</li>
+          </ol>
+          <p class="aside-note">Nessuno spam e nessuna telefonata commerciale a freddo: usiamo i tuoi dati solo per risponderti.</p>
+        </aside>
+      </div>
     </section>
+
+    <div class="contact-info">
+      <section aria-labelledby="sede-titolo">
+        <h2 id="sede-titolo">Sede aziendale</h2>
+        <p><strong>Trasys S.r.l.</strong><br />Via San Sisto 34, 24126 Bergamo (BG), Italia<br />P. IVA IT07255860962</p>
+        <p>Per i piccoli problemi informatici di tutti i giorni consulta le nostre <a href={href(lang, 'blog')}>guide</a>.</p>
+      </section>
+      <section aria-labelledby="dove-titolo">
+        <h2 id="dove-titolo">Dove lavoriamo</h2>
+        <p>La sede è a Bergamo e seguiamo clienti in tutta la provincia e anche a Brescia, Monza e Brianza e Milano, a distanza e con incontri in presenza quando servono: il dettaglio è nelle <a href={href(lang, 'page', 'aree-servite')}>aree servite</a>. Se vuoi prima capire cosa facciamo, guarda la <a href={href(lang, 'page', 'siti-web-e-commerce')}>realizzazione di siti web ed e-commerce</a>, lo <a href={href(lang, 'page', 'sviluppo-software')}>sviluppo di software e app</a> e l'<a href={href(lang, 'page', 'ai-automazione')}>intelligenza artificiale per le PMI</a>.</p>
+      </section>
+    </div>
   </article>
 </Base>
-<script is:inline>
-  (function () {
-    var form = document.getElementById('contact-form');
-    if (!form) return;
-    var status = document.getElementById('form-status');
-    var button = form.querySelector('.submit-btn');
-    // Provenienza lead (first-touch in sessione, vedi tps-avviso.js): riempie i
-    // campi nascosti; in assenza usa i parametri della pagina corrente.
+<script>
+  import { risolviServizio } from '../data/servizi-contatto.js';
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = document.getElementById('form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('.submit-btn')!;
+    const select = document.getElementById('cf-servizio') as HTMLSelectElement;
+    const servizio = risolviServizio(new URLSearchParams(location.search).get('servizio'));
+    if (servizio) select.value = servizio;
+    // Provenienza lead (first-touch in sessione): campi nascosti UTM/ID campagna.
     try {
-      var prov = JSON.parse(window.sessionStorage.getItem('trs_lead_provenance_v1') || '{}');
-      var qs = new URLSearchParams(window.location.search);
-      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id'].forEach(function (k) {
-        if (!prov[k] && qs.get(k)) prov[k] = qs.get(k);
-      });
-      if (!prov.landing_page && (prov.utm_source || prov.campaign_id)) prov.landing_page = window.location.pathname;
-      Object.keys(prov).forEach(function (k) {
-        var input = form.elements[k];
-        if (input && typeof prov[k] === 'string') input.value = prov[k].slice(0, 200);
-      });
-    } catch (e) { /* provenienza facoltativa: il modulo funziona comunque */ }
-    var wanted = new URLSearchParams(window.location.search).get('servizio');
-    var select = document.getElementById('cf-servizio');
-    if (wanted && select && select.querySelector('option[value="' + wanted + '"]')) select.value = wanted;
-    function showStatus(text, ok) {
+      const prov: Record<string, string> = JSON.parse(sessionStorage.getItem('trs_lead_provenance_v1') || '{}');
+      const qs = new URLSearchParams(location.search);
+      for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id']) {
+        if (!prov[k] && qs.get(k)) prov[k] = qs.get(k)!;
+      }
+      if (!prov.landing_page && servizio === 'sito-web-200-euro') prov.landing_page = '/sito-web-a-partire-da-200-euro/';
+      if (!prov.landing_page && (prov.utm_source || prov.campaign_id)) prov.landing_page = location.pathname;
+      for (const [k, v] of Object.entries(prov)) {
+        const input = form.elements.namedItem(k) as HTMLInputElement | null;
+        if (input && typeof v === 'string') input.value = v.slice(0, 200);
+      }
+    } catch { /* provenienza facoltativa: il modulo funziona comunque */ }
+    const showStatus = (text: string, ok: boolean) => {
       status.hidden = false;
       status.textContent = text;
       status.className = 'form-status ' + (ok ? 'is-ok' : 'is-error');
-    }
-    function clearErrors() {
-      form.querySelectorAll('.field-error').forEach(function (el) { el.hidden = true; el.textContent = ''; });
-      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
-    }
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      clearErrors();
-      status.hidden = true;
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
+    };
+    const setError = (name: string, message: string) => {
+      const err = document.getElementById('err-' + name);
+      const input = form.elements.namedItem(name) as HTMLElement | null;
+      if (err) { err.textContent = message; err.hidden = !message; }
+      if (input) { if (message) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+      return message ? input : null;
+    };
+    const value = (name: string) => ((form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? '').trim();
+    const validate = () => {
+      const errors: Record<string, string> = {};
+      if (value('nome_cognome').length < 2) errors.nome_cognome = 'Indica nome e cognome.';
+      const email = value('email'); const telefono = value('telefono');
+      if (!email && !telefono) {
+        errors.email = 'Indica email o telefono: ci serve un canale per ricontattarti.';
+        errors.telefono = 'Indica email o telefono: ci serve un canale per ricontattarti.';
       }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Indirizzo email non valido.';
+      if (telefono && !/^\+?[0-9][0-9 .\/-]{5,22}$/.test(telefono)) errors.telefono = 'Numero di telefono non valido.';
+      if (value('messaggio').length < 10) errors.messaggio = 'Raccontaci brevemente di cosa hai bisogno (almeno 10 caratteri).';
+      if (!(form.elements.namedItem('privacy') as HTMLInputElement).checked) {
+        errors.privacy = 'Per inviare la richiesta devi accettare l\'informativa privacy.';
+      }
+      let first: HTMLElement | null = null;
+      for (const name of ['nome_cognome','email','telefono','messaggio','privacy']) {
+        const el = setError(name, errors[name] ?? '');
+        if (el && !first) first = el;
+      }
+      return first;
+    };
+    form.addEventListener('input', (event) => {
+      const name = (event.target as HTMLElement).getAttribute('name');
+      if (name) setError(name, '');
+      if (name === 'email' || name === 'telefono') { setError('email', ''); setError('telefono', ''); }
+    });
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.hidden = true;
+      const first = validate();
+      if (first) { showStatus('Controlla i campi evidenziati.', false); first.focus(); return; }
       button.disabled = true;
       button.textContent = 'Invio in corso…';
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-        .then(function (res) { return res.json().catch(function () { return { ok: false }; }).then(function (body) { return { res: res, body: body }; }); })
-        .then(function (out) {
-          if (out.body.ok) {
-            form.reset();
-            showStatus('Richiesta inviata, grazie. Ti ricontattiamo al più presto.', true);
-            return;
-          }
-          var fields = out.body.fields || {};
-          var first = null;
-          Object.keys(fields).forEach(function (name) {
-            var err = document.getElementById('err-' + name);
-            var input = form.elements[name];
-            if (err) { err.textContent = fields[name]; err.hidden = false; }
-            if (input) { input.setAttribute('aria-invalid', 'true'); if (!first) first = input; }
-          });
-          showStatus(out.body.error || 'Invio non riuscito. Riprova fra poco oppure scrivici a info@trasys.it.', false);
-          if (first) first.focus();
-        })
-        .catch(function () {
-          showStatus('Invio non riuscito. Controlla la connessione e riprova, oppure scrivici a info@trasys.it.', false);
-        })
-        .finally(function () {
-          button.disabled = false;
-          button.textContent = 'Invia la richiesta';
-        });
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const body = await res.json().catch(() => ({ ok: false }));
+        if (body.ok) {
+          form.reset();
+          if (servizio) select.value = servizio;
+          showStatus('Richiesta inviata, grazie. Ti ricontattiamo sul canale che hai indicato.', true);
+          return;
+        }
+        const fields: Record<string, string> = body.fields || {};
+        let firstErr: HTMLElement | null = null;
+        for (const [name, message] of Object.entries(fields)) {
+          const el = setError(name, message);
+          if (el && !firstErr) firstErr = el;
+        }
+        showStatus(body.error || 'Invio non riuscito. Riprova fra poco oppure scrivici a info@trasys.it.', false);
+        firstErr?.focus();
+      } catch {
+        showStatus('Invio non riuscito. Controlla la connessione e riprova, oppure scrivici a info@trasys.it.', false);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Invia la richiesta';
+      }
     });
-  })();
+  }
 </script>
 <style>
-  .contact-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; padding:0; margin:32px 0; list-style:none; }
-  .contact-cards li { min-width:0; padding:22px; border:1px solid var(--line); border-top:4px solid #2355ef; border-radius:18px; background:#fff; box-shadow:0 5px 16px #203a6b0a; }
-  .contact-cards li:nth-child(2) { border-top-color:#7847f2; }
-  .contact-cards li.wa-card { border-top-color:#128c4a; }
-  .contact-cards strong { display:block; font-family:var(--font-heading); font-size:1.25rem; color:var(--ink); margin-bottom:8px; }
-  .contact-cards p { color:var(--ink-muted); margin:0 0 14px; line-height:1.55; }
-  .contact-cards a:not(.wa-btn) { display:inline-flex; min-height:44px; align-items:center; padding:10px 16px; border-radius:12px; background:#eef2ff; color:#1844c4; font-weight:650; text-decoration:none; overflow-wrap:anywhere; }
-  .wa-btn { display:inline-flex; min-height:48px; align-items:center; gap:10px; padding:12px 20px; border-radius:999px; background:#128c4a; color:#fff; font-weight:700; text-decoration:none; }
-  .wa-btn:hover { background:#0d7039; }
-  .wa-btn:focus-visible, .contact-cards a:focus-visible { outline:3px solid #2355ef; outline-offset:2px; }
-  .contact-form-box { padding:clamp(22px,4vw,40px); border:1px solid #dfe5f5; border-radius:24px; background:radial-gradient(ellipse at 100% 0%,#00d9ed1a,transparent 55%),linear-gradient(120deg,#eef2ff,#fff 55%); scroll-margin-top:96px; }
+  .contact-form-box { margin-top:8px; padding:clamp(22px,4vw,40px); border:1px solid #dfe5f5; border-radius:24px; background:radial-gradient(ellipse at 100% 0%,#00d9ed1a,transparent 55%),linear-gradient(120deg,#eef2ff,#fff 55%); scroll-margin-top:96px; }
+  .contact-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(260px,1fr); gap:clamp(24px,4vw,44px); align-items:start; }
   .contact-form-box h2 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:-.025em; color:var(--ink); }
-  .contact-form-box .muted { color:var(--ink-muted); margin:0 0 24px; line-height:1.6; }
+  .contact-form-box .muted { color:var(--ink-muted); margin:0 0 24px; line-height:1.65; }
   .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 20px; }
   .field { margin:0; display:grid; gap:7px; align-content:start; }
   .field-wide { grid-column:1 / -1; }
+  .field-hint { color:var(--ink-muted); font-size:.95rem; line-height:1.55; margin-top:-6px; }
   .field label { font-weight:650; color:var(--ink); }
   .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select, .field textarea {
     width:100%; min-height:48px; padding:11px 14px; font:inherit; color:var(--ink);
@@ -216,7 +225,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
   .field textarea { min-height:132px; resize:vertical; line-height:1.55; }
   .field input:focus, .field select:focus, .field textarea:focus { outline:3px solid #2355ef66; border-color:#2355ef; }
   .field [aria-invalid="true"] { border-color:#b42318; }
-  .field-error { color:#b42318; font-size:.92rem; font-weight:600; }
+  .field-error { color:#b42318; font-size:.92rem; font-weight:600; line-height:1.45; }
   .honeypot { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .privacy-field { margin-top:20px; }
   .privacy-label { display:flex; gap:12px; align-items:flex-start; font-weight:500; line-height:1.55; cursor:pointer; }
@@ -226,6 +235,21 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
   .form-status.is-error { background:#fdecea; color:#8f1d14; border:1px solid #b4231855; }
   .submit-btn { margin-top:24px; min-height:52px; padding-inline:30px; font-size:1.05rem; cursor:pointer; }
   .submit-btn:disabled { opacity:.65; cursor:wait; }
-  @media (max-width:900px) { .contact-cards { grid-template-columns:1fr; } }
+  .contact-aside { padding:24px; border:1px solid var(--line); border-radius:20px; background:#fff; box-shadow:0 5px 16px #203a6b0a; }
+  .contact-aside h3 { margin:0 0 14px; font-size:1.2rem; color:var(--ink); }
+  .contact-aside h3:not(:first-child) { margin-top:26px; }
+  .contact-aside p { color:var(--ink-muted); line-height:1.6; margin:0 0 14px; }
+  .contact-aside .wa-btn { display:inline-flex; min-height:48px; align-items:center; gap:10px; padding:12px 20px; border-radius:999px; background:#25d366; color:#06351f; border:1px solid #1ebe5b; font-weight:700; text-decoration:none; }
+  .contact-aside .wa-btn:hover { background:#1ebe5b; }
+  .contact-aside .wa-btn:focus-visible { outline:3px solid #075e54; outline-offset:3px; }
+  .aside-row a { display:inline-flex; min-height:44px; align-items:center; font-weight:650; overflow-wrap:anywhere; }
+  .aside-steps { margin:0; padding-left:20px; display:grid; gap:8px; color:var(--ink-muted); line-height:1.6; }
+  .aside-note { margin-top:16px; font-size:.95rem; }
+  .contact-info { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:36px; }
+  .contact-info section { padding:24px; border:1px solid var(--line); border-top:4px solid #2355ef; border-radius:18px; background:#fff; box-shadow:0 5px 16px #203a6b0a; }
+  .contact-info section:nth-child(2) { border-top-color:#7847f2; }
+  .contact-info h2 { margin:0 0 12px; font-size:1.4rem; color:var(--ink); }
+  .contact-info p { color:var(--ink-muted); line-height:1.7; margin:0 0 12px; }
+  @media (max-width:900px) { .contact-layout, .contact-info { grid-template-columns:1fr; } }
   @media (max-width:680px) { .form-grid { grid-template-columns:1fr; } .submit-btn { width:100%; } }
 </style>

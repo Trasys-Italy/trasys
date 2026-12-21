@@ -1,0 +1,74 @@
+---
+// Magazine/Guide (vista locale Trasys): foto di apertura fotografica e card
+// con copertina, stessa illustrazione della homepage. Il tema TPS rende solo
+// titolo/descrizione: divergenza documentata (C15) per il master.
+import Base from '@edomea/tps-theme/layouts/Base.astro';
+import { postsFor } from '@edomea/tps-theme/lib/content';
+import { type Lang, dict, href, alternates, dateIn } from '../i18n/config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict(lang).blog;
+const posts = await postsFor(lang);
+const covers: Record<string, { src: string; alt: string }> = {
+  'automazione-ai-processi-controllo-umano': { src: '/corporate/articolo-automazione-ai.svg', alt: 'Illustrazione: automazione con intelligenza artificiale e controllo umano' },
+  'digitalizzare-processi-pmi-da-dove-iniziare': { src: '/corporate/articolo-digitalizzare-pmi.svg', alt: 'Illustrazione: digitalizzazione dei processi di una PMI' },
+  'sito-istituzionale-aziendale-come-progettarlo': { src: '/corporate/articolo-sito-istituzionale.svg', alt: 'Illustrazione: progettazione di un sito istituzionale aziendale' },
+  'memoria-piena-smartphone-come-liberare-spazio': { src: '/corporate/articolo-memoria-smartphone.svg', alt: 'Illustrazione: memoria dello smartphone quasi piena' },
+  'pc-windows-lento-cosa-controllare': { src: '/corporate/articolo-pc-lento.svg', alt: 'Illustrazione: computer lento da controllare' },
+  'wifi-connesso-senza-internet': { src: '/corporate/articolo-wifi.svg', alt: 'Illustrazione: connessione Wi-Fi senza internet' },
+};
+---
+<Base lang={lang} title={t.title} description={t.description} alternates={alternates('blog')}>
+  <section class="section wrap guide-page">
+    <div class="guide-hero">
+      <div>
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.lead}</p>
+      </div>
+      <img src="/corporate/apertura-guide.webp" alt="Professionista che consulta un tablet alla scrivania, con la città sullo sfondo"
+        width="1280" height="800" fetchpriority="high" decoding="async" />
+    </div>
+    {posts.length === 0 ? <p>{t.empty}</p> : (
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            {covers[p.id] && (
+              <a class="post-media" href={href(lang, 'post', p.id)} aria-label={p.title}>
+                <img src={covers[p.id].src} alt={covers[p.id].alt} width="800" height="450" loading="lazy" decoding="async" />
+              </a>
+            )}
+            <div class="post-copy">
+              <h2><a href={href(lang, 'post', p.id)} lang={p.lang}>{p.title}</a></h2>
+              <p lang={p.lang}>{p.description}</p>
+              <p class="meta"><time datetime={p.published.toISOString()}>{dateIn(lang, p.published)}</time>
+                {p.draft && <span class="up-badge up-badge-warn">{t.draft}</span>}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>
+<style>
+  .guide-hero { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,56px); padding:clamp(20px,4vw,48px); border:1px solid #dfe5f5; border-radius:24px; background:radial-gradient(ellipse at 100% 20%,#00d9ed1f,transparent 58%),linear-gradient(115deg,#eef2ff,#fff 55%); margin-bottom:36px; }
+  .guide-hero h1 { font-size:clamp(2.35rem,4.7vw,4rem); line-height:1.07; letter-spacing:-.043em; margin:0 0 16px; color:var(--ink); }
+  .guide-hero .lead { color:var(--ink-muted); font-size:1.15rem; line-height:1.6; margin:0; max-width:52ch; }
+  .guide-hero img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:18px; box-shadow:0 12px 30px #233c741c; }
+  .posts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0; margin:0; list-style:none; }
+  .posts li { min-width:0; overflow:hidden; border:1px solid var(--line); border-top:4px solid #2355ef; border-radius:18px; background:#fff; box-shadow:0 5px 16px #203a6b0a; }
+  .posts li:nth-child(3n+2) { border-top-color:#7847f2; }
+  .posts li:nth-child(3n+3) { border-top-color:#008e91; }
+  .post-media { display:block; }
+  .post-media img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#eef2ff; }
+  .post-copy { padding:22px; }
+  .posts h2 { font-size:1.35rem; line-height:1.25; letter-spacing:-.02em; margin:0 0 12px; }
+  .posts h2 a { color:var(--ink); text-decoration:none; }
+  .posts h2 a:hover { color:var(--peperoncino-ink); text-decoration:underline; }
+  .post-copy p { line-height:1.6; color:var(--ink-muted); margin:0; }
+  .posts .meta { font-size:.875rem; margin-top:12px; display:flex; gap:12px; align-items:center; }
+  @media (max-width:1000px) { .posts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:680px) {
+    .guide-hero { grid-template-columns:1fr; }
+    .posts { grid-template-columns:1fr; }
+  }
+</style>

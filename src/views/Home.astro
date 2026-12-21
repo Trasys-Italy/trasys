@@ -48,6 +48,16 @@ const guideCovers: Record<string, { src: string; alt: string }> = {
     </div>
   </section>
   <div class="wrap principles"><span>Progettazione su misura</span><span>Performance e semplicità</span><span>Supporto e continuità</span></div>
+  <section class="wrap promo-wrap" aria-labelledby="promo-titolo">
+    <div class="promo-band">
+      <div>
+        <p class="promo-eyebrow">Offerta d'ingresso</p>
+        <h2 id="promo-titolo">Il tuo sito web professionale, a partire da 200 €</h2>
+        <p>Ambito chiaro e dichiarato, preventivo gratuito e senza impegno: per attività locali, professionisti e microimprese che vogliono farsi trovare su Google senza pagare strutture pensate per le grandi aziende.</p>
+      </div>
+      <a class="up-btn promo-cta" href={page('sito-web-a-partire-da-200-euro')}>Scopri l'offerta →</a>
+    </div>
+  </section>
   <section class="section wrap">
     <div class="up-section-head"><div><h2>{t.servicesTitle}</h2><p class="muted">Un unico partner, molteplici competenze.</p></div><a href={page('servizi')}>{t.servicesMore} →</a></div>
     <ul class="grid services">
@@ -122,6 +132,14 @@ const guideCovers: Record<string, { src: string; alt: string }> = {
   .service-copy p,.article-card p,.project p,.muted,.method p { color:var(--ink-muted); margin:0; }
   .more { display:inline-flex; align-items:center; min-height:44px; font-weight:650; margin-top:8px; }
   .compact { padding-block:20px; }
+  .promo-wrap { padding-top:28px; }
+  .promo-band {display:flex; align-items:center; justify-content:space-between; gap:24px; padding:clamp(24px,4vw,44px); border-radius:24px; color:#fff; background:radial-gradient(ellipse at 95% 0%,#007e99,transparent 62%),linear-gradient(120deg,#1d4bd7,#5e42d8); box-shadow:0 14px 34px #26386c26;}
+  .promo-eyebrow {margin:0 0 8px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; font-size:.85rem; color:#bfe9ff;}
+  .promo-band h2 {margin:0 0 10px; color:#fff; font-size:clamp(1.6rem,3vw,2.3rem); letter-spacing:-.025em;}
+  .promo-band p {margin:0; color:#eef2ff; line-height:1.65; max-width:68ch;}
+  .promo-cta {flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding-inline:26px; background:#fff; color:#1844c4; border:1px solid #fff; font-weight:750; text-decoration:none; white-space:nowrap;}
+  .promo-cta:hover {background:#eef2ff;}
+  @media(max-width:760px){.promo-band{flex-direction:column; align-items:flex-start}.promo-cta{width:100%; white-space:normal; text-align:center}}
   .banner {display:flex; align-items:center; justify-content:space-between; gap:24px; padding:clamp(24px,4vw,48px); border-radius:22px; background:radial-gradient(ellipse at 100% 0%,#00d8ef38,transparent 50%),linear-gradient(110deg,#2345d5,#6441de); color:#fff;}
   .banner h2,.banner p { color:#fff; margin:0 0 12px; }
   .banner .up-btn { color:#1844c4; background:white; border:1px solid white; white-space:nowrap; }
