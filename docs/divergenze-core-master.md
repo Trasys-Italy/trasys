@@ -120,6 +120,9 @@ Image Optimizer: FVP 0.1.0 con Fixer (divergenza non versionata) / master
 - Stato gate: APERTA.
 
 ### D7. Riallineamento SEO Manager Trasys/FVP alla linea master — ESEGUITO 20/12/2026
+- 21/12/2026: Trasys e FVP allineati al master 0.6.2 (audit email con
+  errori 5xx divisi per codice e percorso, tabella `server_errors` schema 4;
+  503 endpoint analytics senza chiave etichettato «atteso», fuori dagli avvisi).
 - Trasys 0.5.8 e FVP 0.5.3 riallineati al master 0.6.1 (audit email core
   01:00 Europe/Rome via `$tps->mailAdmin()`, hits, OAuth Search Console),
   conservando pannello chiave (D1), adozione IndexNow (D2), default `it` (D3).
