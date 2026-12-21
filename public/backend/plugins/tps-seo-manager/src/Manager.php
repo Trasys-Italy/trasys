@@ -34,6 +34,10 @@ final class TpsSeoManager
         // per le tabelle http_* della variante locale, senza le tabelle hits del core 0.6.0.
         TpsSeoDb::ensure3($db->pdo, fn(string $n) => $db->t($n));
         if (!is_file($dataDir . '/schema-3')) @file_put_contents($dataDir . '/schema-3', gmdate('c'));
+        if (!is_file($dataDir . '/schema-4')) {
+            TpsSeoDb::ensure4($db->pdo, fn(string $n) => $db->t($n));
+            @file_put_contents($dataDir . '/schema-4', gmdate('c'));
+        }
     }
 
     // ------------------------------------------------------------------ impostazioni
