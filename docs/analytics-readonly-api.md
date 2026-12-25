@@ -13,7 +13,17 @@ sulle tabelle dati.
 
 ## Autenticazione
 
-Chiave Bearer singola. Lato server si conserva solo l'hash SHA-256 in
+Chiave singola, trasportata in uno di due header equivalenti:
+`Authorization: Bearer <chiave>` oppure `X-TPS-Analytics-Key: <chiave>`.
+Su questo hosting `Authorization` non arriva a PHP nonostante il passthrough
+in `backend/.htaccess` (verificato il 25/12/2026: chiave valida respinta 401
+sia da Muse sia da curl del titolare, richieste presenti nei log cPanel e
+PHP eseguito, nessun errore in cPanel): per Muse si usa quindi
+`X-TPS-Analytics-Key`. Se entrambi gli header sono presenti devono portare
+la stessa chiave valida; un header presente ma malformato respinge la
+richiesta. Mai chiave in query string. Correzione nata nel master
+`Trasys-Italy/upakk` (PR #173, merge `30f203a6`) e propagata qui.
+Lato server si conserva solo l'hash SHA-256 in
 `analytics-api.json` nella cartella privata dell'ambiente (0600, fuori dal
 webroot, fuori dalla radice del sito).
 
@@ -85,6 +95,10 @@ curl -s -H "Authorization: Bearer $TRASYS_ANALYTICS_KEY" \
 
 curl -s -H "Authorization: Bearer $TRASYS_ANALYTICS_KEY" \
   "https://www.trasys.it/backend/analytics-api.php?route=gsc-summary&from=2026-11-21&to=2026-12-18&compare=previous"
+
+# Trasporto da usare su questo hosting, stessa chiave:
+curl -s -H "X-TPS-Analytics-Key: $TRASYS_ANALYTICS_KEY" \
+  "https://www.trasys.it/backend/analytics-api.php?route=status"
 ```
 
 ## Pubblicazione
@@ -94,7 +108,9 @@ Su cPanel PHP-FPM/CGI Apache scarta l'header `Authorization` prima di PHP
 marcato di passthrough (`SetEnvIf` + `RewriteRule E=HTTP_AUTHORIZATION` +
 `CGIPassAuth`) insieme alle regole già presenti nel file. L'endpoint legge
 `HTTP_AUTHORIZATION`, `REDIRECT_HTTP_AUTHORIZATION` e gli header grezzi
-(`getallheaders`/`apache_request_headers`).
+(`getallheaders`/`apache_request_headers`). Su Trasys il passthrough non
+basta (25/12/2026): si usa l'header `X-TPS-Analytics-Key`, letto da
+`HTTP_X_TPS_ANALYTICS_KEY` o dagli header grezzi, con la stessa chiave.
 
 Il workflow «Pubblica sito (cPanel)» copia `backend/` per intero e i plugin
 `tps/plugins/*` in `backend/plugins/` (rsync con `--delete` per plugin):
