@@ -1,31 +1,112 @@
 ---
-// Pagina iniziale di Trasys: presentazione, servizi, ultime guide, storia, progetti, contatto. Testi in locales/<lingua>.json → "home".
+// Homepage Trasys (25/12/2026): porting controllato del mock-up approvato dal titolare,
+// con nuovo logo gradiente. Pagine, guide, URL, modulo contatti e SEO del resto del sito invariati.
 import Base from '@edomea/tps-theme/layouts/Base.astro';
 import { postsFor } from '@edomea/tps-theme/lib/content';
-import { type Lang, dict, href, alternates, dateIn } from '../i18n/config';
+import { type Lang, href, alternates, dateIn } from '../i18n/config';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = dict(lang).home;
 const page = (id: string) => href(lang, 'page', id);
-const posts = (await postsFor(lang)).filter((p) => !p.draft).slice(0, 6);
-const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Trasys', url: new URL('/', Astro.site).href, description: t.description };
-// Ogni card ha un'immagine distinta: le cinque fotografie esistenti più un'illustrazione originale
-// per la consulenza, così la foto hero (consulting.webp) non si ripete nella griglia servizi.
-const media = [
-  { src: '/corporate/web.webp', alt: 'Siti web ed e-commerce aziendali' },
-  { src: '/corporate/software.webp', alt: 'Software e applicazioni personalizzate' },
-  { src: '/corporate/ai.webp', alt: 'Intelligenza artificiale e automazione dei processi' },
-  { src: '/corporate/cloud.webp', alt: 'Cloud, IoT e telecomunicazioni aziendali' },
-  { src: '/corporate/signage.webp', alt: 'Digital signage e schermi per spazi aziendali' },
-  { src: '/corporate/consulenza-it.svg', alt: 'Illustrazione: consulenza e assistenza IT per le imprese' }
+const posts = (await postsFor(lang)).filter((p) => !p.draft).slice(0, 3);
+const title = "Trasys | Software su misura, siti ed e-commerce con l'AI";
+const description = "Dal 2011 Trasys progetta a Bergamo software su misura, siti ed e-commerce attorno ai tuoi processi: l'AI accelera lo sviluppo, le decisioni restano in mano a persone.";
+const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Trasys', url: new URL('/', Astro.site).href, description };
+
+const mainServices = [
+  {
+    title: 'Software su misura',
+    img: '/corporate/software.webp',
+    alt: 'Software e applicazioni personalizzate su schermo',
+    text: 'Gestionali, automazioni e integrazioni costruiti attorno ai tuoi processi reali, non il contrario: prima capiamo come lavori, poi progettiamo lo strumento.',
+    outcome: 'Esito: meno lavoro manuale ripetitivo, dati in un unico posto.',
+    tags: ['Gestionali', 'Automazioni', 'Integrazioni'],
+    link: page('sviluppo-software'),
+    accent: 'blue'
+  },
+  {
+    title: 'Siti ed e-commerce',
+    img: '/corporate/web.webp',
+    alt: 'Siti web ed e-commerce aziendali',
+    text: 'Siti veloci e multilingua, pensati per essere trovati su Google e aggiornati in autonomia con un editor semplice, senza dipendere da noi per ogni modifica.',
+    outcome: 'Esito: una vetrina che vende e si aggiorna senza attriti.',
+    tags: ['Velocità', 'Multilingua', 'SEO', 'Editor'],
+    link: page('siti-web-e-commerce'),
+    accent: 'teal'
+  },
+  {
+    title: 'Marketplace',
+    img: '/corporate/apertura-servizi-offerti.webp',
+    alt: 'Vendita online e catalogo prodotti per marketplace',
+    text: 'Vendita su Amazon ed eBay con catalogo, prezzi e logistica sotto controllo: schede curate, sincronizzazione e processi di evasione ordinati.',
+    outcome: 'Esito: nuovi canali di vendita senza caos operativo.',
+    tags: ['Amazon', 'eBay', 'Catalogo', 'Logistica'],
+    link: page('servizi') + '#web--e-commerce',
+    accent: 'orange'
+  }
 ];
-// Le card senza pagina dedicata puntano alla sezione corrispondente di /servizi/ (ancore degli H2).
-const serviceLinks = [page('siti-web-e-commerce'), page('sviluppo-software'), page('ai-automazione'),
-  page('servizi') + '#cloud-iot--telecomunicazioni', page('servizi') + '#digital-signage',
-  page('servizi') + '#consulenza--assistenza-it'];
-const projectDescriptions = ['E-commerce del marchio Edomea','E-commerce del marchio IperNatura',
-  'Piattaforma B2B di lead generation per il fotovoltaico aziendale','E-commerce multilingua di prodotti tipici calabresi'];
-// Copertine card Magazine: stessa illustrazione in homepage e indice /guide/ (coerenza 20/12/2026).
+
+const subServices = [
+  {
+    title: 'Digital signage',
+    img: '/corporate/signage.webp',
+    alt: 'Schermi digitali per spazi aziendali e punti vendita',
+    text: 'Schermi e contenuti per punti vendita e spazi aziendali, aggiornabili da remoto.',
+    link: page('servizi') + '#digital-signage'
+  },
+  {
+    title: 'Telefonia VoIP',
+    img: '/corporate/cloud.webp',
+    alt: 'Cloud, telefonia e telecomunicazioni aziendali',
+    text: 'Centralini IP e telefonia aziendale su misura, con esperienza tecnica dal 2012.',
+    link: page('servizi') + '#cloud-iot--telecomunicazioni'
+  },
+  {
+    title: 'Assistenza IT',
+    img: '/corporate/consulting.webp',
+    alt: 'Consulenza e assistenza tecnica per le imprese',
+    text: 'Supporto informatico, reti e posta elettronica per lavorare senza interruzioni.',
+    link: page('servizi') + '#consulenza--assistenza-it'
+  }
+];
+
+const phases = [
+  {
+    id: 'problema',
+    label: '1 · Problema',
+    title: 'Partiamo dal problema, non dalla tecnologia',
+    text: 'Ascoltiamo come lavori oggi, dove perdi tempo e cosa deve migliorare. L’AI ci aiuta ad analizzare e ordinare le informazioni, ma le priorità le decidiamo insieme a te.',
+    points: ['Obiettivi e vincoli dichiarati', 'Proposta chiara su tempi e costi', 'Nessuna soluzione preconfezionata'],
+    bar: 33,
+    barLabel: 'Fase 1 di 3'
+  },
+  {
+    id: 'prototipo',
+    label: '2 · Prototipo',
+    title: 'Vedi un prototipo prima dello sviluppo completo',
+    text: 'Costruiamo una prima versione navigabile: l’intelligenza artificiale accelera bozze e codice, le nostre persone revisionano ogni passaggio prima di mostrartelo.',
+    points: ['Prototipo da provare e commentare', 'Revisione umana su ogni consegna', 'Correzioni prima dei costi grandi'],
+    bar: 66,
+    barLabel: 'Fase 2 di 3'
+  },
+  {
+    id: 'in-uso',
+    label: '3 · In uso',
+    title: 'In uso, con assistenza anche dopo il lancio',
+    text: 'Pubblichiamo, formiamo chi lo userà e restiamo al fianco per assistenza ed evoluzioni. Lo strumento cresce con la tua azienda, un passo alla volta.',
+    points: ['Formazione per il tuo team', 'Assistenza anche dopo il lancio', 'Evoluzioni concordate, mai imposte'],
+    bar: 100,
+    barLabel: 'Fase 3 di 3'
+  }
+];
+
+const steps = [
+  { title: 'Ascolto', text: 'Capiamo processi, obiettivi e vincoli.', see: 'Tu vedi: una proposta chiara, con tempi e costi.' },
+  { title: 'Prototipo', text: 'Una prima versione da provare subito.', see: 'Tu vedi: le schermate reali, prima dello sviluppo.' },
+  { title: 'Sviluppo', text: 'Costruiamo con revisioni umane continue.', see: 'Tu vedi: avanzamenti verificabili, passo dopo passo.' },
+  { title: 'Assistenza', text: 'Formazione, supporto ed evoluzioni.', see: 'Tu vedi: persone che rispondono, anche dopo il lancio.' }
+];
+
+// Copertine guide: stessa illustrazione in homepage e indice /guide/ (coerenza 20/12/2026).
 const guideCovers: Record<string, { src: string; alt: string }> = {
   'automazione-ai-processi-controllo-umano': { src: '/corporate/articolo-automazione-ai.svg', alt: 'Illustrazione: automazione con intelligenza artificiale e controllo umano' },
   'digitalizzare-processi-pmi-da-dove-iniziare': { src: '/corporate/articolo-digitalizzare-pmi.svg', alt: 'Illustrazione: digitalizzazione dei processi di una PMI' },
@@ -34,140 +115,404 @@ const guideCovers: Record<string, { src: string; alt: string }> = {
   'pc-windows-lento-cosa-controllare': { src: '/corporate/articolo-pc-lento.svg', alt: 'Illustrazione: computer lento da controllare' },
   'wifi-connesso-senza-internet': { src: '/corporate/articolo-wifi.svg', alt: 'Illustrazione: connessione Wi-Fi senza internet' }
 };
+
+const projects = ['Edomea', 'IperNatura', 'Fotovoltaico Pro', 'uPakk'];
 ---
-<Base lang={lang} title={t.title} description={t.description} alternates={alternates('home')} jsonLd={ld}>
-  <section class="corporate-hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="up-eyebrow eyebrow">{t.eyebrow}</p>
-        <h1>Soluzioni personalizzate per il tuo <span>futuro digitale.</span></h1>
-        <p class="lead">{t.lead}</p>
-        <div class="cta">{t.cta.map((c, i) => <a class:list={['up-btn', { 'up-btn-primary': i === 0 }]} href={page(c.page)}>{c.label}</a>)}</div>
+<Base lang={lang} title={title} description={description} alternates={alternates('home')} jsonLd={ld}>
+  <div class="hm">
+    <!-- Hero -->
+    <section class="hm-hero">
+      <div class="hm-wrap hm-hero-grid">
+        <div>
+          <p class="hm-badge"><span class="hm-dot hm-dot-teal" aria-hidden="true"></span>Advanced Digital Services · AI Assisted · Bergamo</p>
+          <h1>Software <span class="hm-hl-blue">su misura</span>, più veloce con l'AI. Sotto il tuo <span class="hm-hl-orange">controllo</span>.</h1>
+          <p class="hm-lede">Dal 2011 aiutiamo aziende e professionisti con la tecnologia. Oggi progettiamo software, siti ed e-commerce costruiti attorno ai tuoi processi: l'intelligenza artificiale accelera lo sviluppo, le decisioni restano in mano a persone — le nostre e le tue.</p>
+          <div class="hm-cta">
+            <a class="hm-btn hm-btn-primary" href={page('contatti') + '#modulo'}>Raccontaci il progetto <span aria-hidden="true">→</span></a>
+            <a class="hm-btn hm-btn-ghost" href="#servizi">Scopri i servizi</a>
+          </div>
+          <ul class="hm-checks">
+            <li>Proposta chiara su tempi e costi</li>
+            <li>Prototipo prima dello sviluppo</li>
+            <li>Assistenza anche dopo il lancio</li>
+          </ul>
+        </div>
+        <div class="hm-hero-media">
+          <img class="hm-hero-photo" src="/corporate/consulting.webp" alt="Professionisti in un ufficio durante una consulenza digitale" width="508" height="508" fetchpriority="high" decoding="async" />
+          <img class="hm-hero-mini" src="/corporate/ai.webp" alt="Intelligenza artificiale e automazione dei processi" width="320" height="220" loading="lazy" decoding="async" />
+          <div class="hm-float hm-float-a"><strong>Dal 2011</strong><span>sul campo a Bergamo</span></div>
+          <div class="hm-float hm-float-b"><span class="hm-dot hm-dot-teal" aria-hidden="true"></span><strong>Revisione umana</strong><span>sempre attiva</span></div>
+        </div>
       </div>
-      <img class="hero-photo" src="/corporate/consulting.webp" alt="Professionisti in un ufficio durante una consulenza digitale" width="508" height="508" fetchpriority="high" decoding="async" />
+    </section>
+
+    <!-- Striscia fiducia -->
+    <div class="hm-wrap">
+      <ul class="hm-trust" aria-label="Esperienza Trasys">
+        <li><span class="hm-dot hm-dot-blue" aria-hidden="true"></span>Dal 2011 di esperienza</li>
+        <li><span class="hm-dot hm-dot-teal" aria-hidden="true"></span>Retail tecnologico</li>
+        <li><span class="hm-dot hm-dot-orange" aria-hidden="true"></span>Assistenza tecnica</li>
+        <li><span class="hm-dot hm-dot-violet" aria-hidden="true"></span>Telefonia</li>
+        <li><span class="hm-dot hm-dot-blue" aria-hidden="true"></span>B2B</li>
+      </ul>
     </div>
-  </section>
-  <div class="wrap principles"><span>Progettazione su misura</span><span>Performance e semplicità</span><span>Supporto e continuità</span></div>
-  <section class="wrap promo-wrap" aria-labelledby="promo-titolo">
-    <div class="promo-band">
-      <div>
-        <p class="promo-eyebrow">Offerta d'ingresso</p>
-        <h2 id="promo-titolo">Il tuo sito web professionale, a partire da 200 €</h2>
-        <p>Ambito chiaro e dichiarato, preventivo gratuito e senza impegno: per attività locali, professionisti e microimprese che vogliono farsi trovare su Google senza pagare strutture pensate per le grandi aziende.</p>
+
+    <!-- Banda promo landing 200 € (preservata) -->
+    <section class="hm-wrap hm-promo-wrap" aria-labelledby="promo-titolo">
+      <div class="hm-promo">
+        <div>
+          <p class="hm-promo-eyebrow">Offerta d'ingresso</p>
+          <h2 id="promo-titolo">Il tuo sito web professionale, a partire da 200 €</h2>
+          <p>Ambito chiaro e dichiarato, preventivo gratuito e senza impegno: per attività locali, professionisti e microimprese che vogliono farsi trovare su Google senza pagare strutture pensate per le grandi aziende.</p>
+        </div>
+        <a class="hm-btn hm-btn-white" href={page('sito-web-a-partire-da-200-euro')}>Scopri l'offerta <span aria-hidden="true">→</span></a>
       </div>
-      <a class="up-btn promo-cta" href={page('sito-web-a-partire-da-200-euro')}>Scopri l'offerta →</a>
-    </div>
-  </section>
-  <section class="section wrap">
-    <div class="up-section-head"><div><h2>{t.servicesTitle}</h2><p class="muted">Un unico partner, molteplici competenze.</p></div><a href={page('servizi')}>{t.servicesMore} →</a></div>
-    <ul class="grid services">
-      {t.services.map(([h,p],i)=><li class="service-card"><a class="service-media" href={serviceLinks[i]}><img src={media[i].src} alt={media[i].alt} width="800" height="500" loading="lazy" decoding="async" /></a><div class="service-copy"><h3><a href={serviceLinks[i]}>{h}</a></h3><p>{p}</p><a class="more" href={serviceLinks[i]}>Approfondisci <span aria-hidden="true">→</span><span class="visually-hidden"> {h}</span></a></div></li>)}
-    </ul>
-  </section>
-  <section class="section wrap">
-    <div class="up-section-head"><div><h2>Per chi lavoriamo</h2><p class="muted">Aziende, professionisti e locali: strumenti proporzionati alla realtà di ciascuno.</p></div><a href={page('servizi-offerti')}>Catalogo servizi offerti →</a></div>
-    <ul class="grid audiences">
-      <li class="audience-card"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M2 21h20"/></svg></span><h3>Aziende e PMI</h3><p>Software, siti ed e-commerce per organizzare processi, vendere online e ridurre il lavoro manuale ripetitivo.</p><a class="more" href={page('servizi')}>Soluzioni per le imprese <span aria-hidden="true">→</span></a></li>
-      <li class="audience-card"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M3 13h18"/></svg></span><h3>Liberi professionisti</h3><p>Sito vetrina professionale, richieste e prenotazioni online, area documenti e pagamenti dal sito: meno telefonate, più tempo per i clienti.</p><a class="more" href={page('servizi') + '#liberi-professionisti'}>Soluzioni per professionisti <span aria-hidden="true">→</span></a></li>
-      <li class="audience-card"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8M3.5 3v4a2.5 2.5 0 0 0 5 0V3M6 11v10M17 3c-2 0-3 3-3 6 0 2 1 3 3 3v9M17 3v18"/></svg></span><h3>Ristorazione e locali</h3><p>Menù digitali con QR code aggiornabili senza ristampare, sito e comunicazione locale, ordini e pagamenti direttamente dal sito e collegamenti alle principali piattaforme di delivery.</p><a class="more" href={page('servizi') + '#ristorazione-e-locali'}>Soluzioni per la ristorazione <span aria-hidden="true">→</span></a></li>
-    </ul>
-  </section>
-  <section class="section wrap">
-    <div class="up-section-head"><div><h2>I piccoli meritano gli stessi servizi dei grandi</h2><p class="muted">Usiamo l'intelligenza artificiale in modo estensivo nei nostri processi — analisi, contenuti, sviluppo e controlli — sempre con supervisione umana. Automatizzare le attività ripetitive riduce tempi e costi di realizzazione: così possiamo offrire a piccole imprese, liberi professionisti e attività locali servizi di qualità a costi accessibili, con gli stessi strumenti e lo stesso livello di cura che di solito si possono permettere le grandi aziende.</p></div><a href={page('servizi-offerti')}>Vedi i servizi offerti →</a></div>
-    <ul class="grid audiences">
-      <li class="audience-card"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><h3>AI nei processi</h3><p>Bozze, classificazioni e controlli ripetitivi vengono automatizzati: il tempo umano va su strategia, scelte e qualità finale.</p></li>
-      <li class="audience-card"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.3 4.7 1.9 5.5 4.8"/></svg></span><h3>Supervisione umana</h3><p>Ogni risultato viene verificato da una persona: l'AI accelera il lavoro, non sostituisce responsabilità e giudizio.</p></li>
-      <li class="audience-card"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 7h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/></svg></span><h3>Qualità accessibile</h3><p>Costi di realizzazione più contenuti significano preventivi sostenibili anche per chi ha un budget da piccola impresa.</p><a class="more" href={page('contatti') + '#modulo'}>Richiedi un preventivo <span aria-hidden="true">→</span></a></li>
-    </ul>
-  </section>
-  <section class="wrap section compact"><div class="banner"><div><h2>Digitalizzare significa lavorare meglio.</h2><p>Analizziamo le esigenze della tua impresa e progettiamo soluzioni utili, sostenibili e scalabili.</p></div><a class="up-btn" href={page('contatti')}>Richiedi un incontro →</a></div></section>
-  <section class="section wrap">
-    <div class="up-section-head"><h2>{t.projectsTitle}</h2><a href={page('progetti')}>{t.projectsMore} →</a></div>
-    <ul class="grid projects">{t.projects.map((n,i)=><li class="project"><a href={page('progetti')}><div class:list={['project-art','project-'+i]}>{n}</div><h3>{n}</h3></a><p>{projectDescriptions[i]}</p></li>)}</ul>
-  </section>
-  <section class="institutional">
-    <div class="wrap section">
-      <div class="up-section-head"><div><h2>{t.storyTitle}</h2><p class="muted path-lead">{t.story}</p></div><div class="path-links"><a href={page('chi-siamo')}>{t.storyMore} →</a><a href={page('servizi-offerti')}>{t.storyServices} →</a></div></div>
-      <ol class="grid path-grid">
-        {t.storySteps.map(([period, h, p], i) => <li class="audience-card path-card"><span class="method-icon" aria-hidden="true">{i === 0 && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.5-3h13L20 7M4 7v13h16V7M4 7h16M9 20v-6h6v6"/></svg>}{i === 1 && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.8 3-1.2a4 4 0 0 1-5.2 4L7 21a2.1 2.1 0 0 1-3-3l9.5-9.5a4 4 0 0 1 1-2z"/></svg>}{i === 2 && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M3 13h18"/></svg>}{i === 3 && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>}</span><p class="path-period">{period}</p><h3>{h}</h3><p>{p}</p></li>)}
-      </ol>
-      <div class="labs-row"><div><h2>Trasys Labs</h2><p class="muted">Ricerca, sviluppo e sperimentazione: app, piattaforme digitali, automazione e intelligenza artificiale.</p></div><a class="more" href={page('trasys-labs')}>Esplora il laboratorio →</a></div>
-    </div>
-    <div class="wrap method"><div><h3>Analisi</h3><p>Ascoltiamo e definiamo gli obiettivi.</p></div><div><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h3>Sviluppo</h3><p>Progettiamo, realizziamo e validiamo.</p></div><div><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><h3>Evoluzione</h3><p>Affianchiamo l'impresa nel tempo.</p></div></div>
-  </section>
-  {posts.length > 0 && <section class="section wrap"><div class="up-section-head"><div><h2>{t.guidesTitle}</h2><p class="muted">{t.guidesLead}</p></div><a href={href(lang,'blog')}>{t.guidesMore} →</a></div><ul class="grid">{posts.map((p)=><li class="article-card">{guideCovers[p.id] && <a class="article-media" href={href(lang,'post',p.id)}><img src={guideCovers[p.id].src} alt={guideCovers[p.id].alt} width="800" height="450" loading="lazy" decoding="async" /></a>}<div class="article-copy"><h3><a href={href(lang,'post',p.id)} lang={p.lang}>{p.title}</a></h3><p lang={p.lang}>{p.description}</p><p class="meta">{p.author} · <time datetime={p.published.toISOString()}>{dateIn(lang,p.published)}</time></p></div></li>)}</ul></section>}
-  <section class="section wrap compact"><div class="banner final"><div><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><div class="cta"><a class="up-btn" href={page('contatti') + '#modulo'}>{t.ctaButton}</a><a class="up-btn wa-btn" href="https://wa.me/393510009000?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20servizi%20Trasys." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp (si apre in una nuova scheda)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.23 8.22m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>Scrivici su WhatsApp</a></div></div></section>
+    </section>
+
+    <!-- Servizi -->
+    <section id="servizi" class="hm-wrap hm-section" aria-labelledby="servizi-titolo">
+      <p class="hm-tag">I nostri servizi</p>
+      <h2 id="servizi-titolo" class="hm-h2">Cosa costruiamo per te</h2>
+      <p class="hm-section-lede">Tre servizi principali, costruiti attorno ai tuoi processi, e le competenze tecniche che ci accompagnano dal 2011.</p>
+      <ul class="hm-grid hm-grid-3">
+        {mainServices.map((s) => (
+          <li class:list={['hm-card', 'hm-accent-' + s.accent]}>
+            <a class="hm-card-media" href={s.link}><img src={s.img} alt={s.alt} width="800" height="500" loading="lazy" decoding="async" /></a>
+            <div class="hm-card-body">
+              <p class="hm-chip">Servizio principale</p>
+              <h3><a href={s.link}>{s.title}</a></h3>
+              <p>{s.text}</p>
+              <p class="hm-outcome">{s.outcome}</p>
+              <ul class="hm-tags">{s.tags.map((tag) => <li>{tag}</li>)}</ul>
+              <a class="hm-more" href={s.link}>Approfondisci <span aria-hidden="true">→</span><span class="hm-sr"> {s.title}</span></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <ul class="hm-grid hm-grid-3 hm-subgrid">
+        {subServices.map((s) => (
+          <li class="hm-subcard">
+            <img src={s.img} alt={s.alt} width="400" height="260" loading="lazy" decoding="async" />
+            <div>
+              <h3><a href={s.link}>{s.title}</a></h3>
+              <p>{s.text}</p>
+              <a class="hm-more" href={s.link}>Scopri di più <span aria-hidden="true">→</span><span class="hm-sr"> {s.title}</span></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Metodo -->
+    <section id="metodo" class="hm-band" aria-labelledby="metodo-titolo">
+      <div class="hm-wrap hm-section">
+        <p class="hm-tag">Il metodo</p>
+        <h2 id="metodo-titolo" class="hm-h2">L'AI accelera. Le decisioni restano umane.</h2>
+        <p class="hm-section-lede">Usiamo l'intelligenza artificiale per andare più veloci su analisi, bozze e sviluppo. Ogni scelta importante, però, passa da persone: le nostre che revisionano, le tue che approvano.</p>
+        <div class="hm-method-grid">
+          <div class="hm-panel">
+            <div class="hm-tabs" role="tablist" aria-label="Le tre fasi del metodo Trasys">
+              {phases.map((f, i) => (
+                <button type="button" role="tab" id={'tab-' + f.id} aria-controls={'panel-' + f.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-phase-tab>{f.label}</button>
+              ))}
+            </div>
+            {phases.map((f, i) => (
+              <div role="tabpanel" id={'panel-' + f.id} aria-labelledby={'tab-' + f.id} data-phase-panel hidden={i !== 0}>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+                <ul class="hm-checks hm-checks-col">
+                  {f.points.map((p) => <li>{p}</li>)}
+                </ul>
+                <div class="hm-bar" role="img" aria-label={f.barLabel}>
+                  <span style={'width:' + f.bar + '%'}></span>
+                </div>
+                <p class="hm-bar-label">{f.barLabel}</p>
+              </div>
+            ))}
+          </div>
+          <img class="hm-method-photo" src="/corporate/apertura-ai-automazione.webp" alt="Automazione con intelligenza artificiale sotto controllo umano" width="800" height="600" loading="lazy" decoding="async" />
+        </div>
+        <ol class="hm-grid hm-grid-4 hm-steps">
+          {steps.map((s, i) => (
+            <li class="hm-step">
+              <span class="hm-step-num" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <p class="hm-see">{s.see}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    {posts.length > 0 && (
+      <section id="guide" class="hm-wrap hm-section" aria-labelledby="guide-titolo">
+        <p class="hm-tag">Guide</p>
+        <h2 id="guide-titolo" class="hm-h2">Problemi comuni, soluzioni spiegate bene</h2>
+        <p class="hm-section-lede">Guide pratiche dalla nostra esperienza sul campo: cosa controllare, in che ordine, e quando serve un tecnico.</p>
+        <ul class="hm-grid hm-grid-3">
+          {posts.map((p) => (
+            <li class="hm-card">
+              {guideCovers[p.id] && <a class="hm-card-media" href={href(lang, 'post', p.id)}><img src={guideCovers[p.id].src} alt={guideCovers[p.id].alt} width="800" height="450" loading="lazy" decoding="async" /></a>}
+              <div class="hm-card-body">
+                <h3><a href={href(lang, 'post', p.id)} lang={p.lang}>{p.title}</a></h3>
+                <p lang={p.lang}>{p.description}</p>
+                <p class="hm-meta">{p.author} · <time datetime={p.published.toISOString()}>{dateIn(lang, p.published)}</time></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="hm-center"><a class="hm-btn hm-btn-ghost" href={href(lang, 'blog')}>Tutte le guide <span aria-hidden="true">→</span></a></p>
+      </section>
+    )}
+
+    <!-- Chi siamo -->
+    <section id="chi-siamo" class="hm-band hm-band-soft" aria-labelledby="chi-siamo-titolo">
+      <div class="hm-wrap hm-section">
+        <div class="hm-about-grid">
+          <div>
+            <p class="hm-tag">Chi siamo</p>
+            <h2 id="chi-siamo-titolo" class="hm-h2">Oltre 15 anni di tecnologia, sul campo</h2>
+            <p class="hm-section-lede">Trasys nasce nel 2011 e cresce tra retail tecnologico, laboratori di assistenza e telefonia. Oggi quella esperienza sul campo è la base della nostra divisione di sviluppo software e AI: conosciamo i problemi reali delle aziende perché li abbiamo affrontati in prima persona.</p>
+            <ol class="hm-timeline">
+              <li><strong>2011</strong><div><h3>Le origini nel retail</h3><p>Gestione di punti vendita tecnologici e rapporto diretto con i clienti, ogni giorno.</p></div></li>
+              <li><strong>2012</strong><div><h3>Laboratori e telefonia</h3><p>Assistenza tecnica, riparazioni e telefonia IP e VoIP per le imprese del territorio.</p></div></li>
+              <li><strong>Oggi</strong><div><h3>Software e AI</h3><p>Divisione di sviluppo: software su misura, siti ed e-commerce con l'AI, sotto controllo umano.</p></div></li>
+            </ol>
+            <p class="hm-projects-label">Alcuni progetti</p>
+            <ul class="hm-project-chips">
+              {projects.map((n) => <li><a href={page('progetti')}>{n}</a></li>)}
+            </ul>
+            <p><a class="hm-more" href={page('chi-siamo')}>La nostra storia completa <span aria-hidden="true">→</span></a></p>
+          </div>
+          <img class="hm-about-photo" src="/corporate/apertura-chi-siamo.webp" alt="Il team Trasys al lavoro in ufficio a Bergamo" width="800" height="900" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Contatti -->
+    <section id="contatti" class="hm-wrap hm-section" aria-labelledby="contatti-titolo">
+      <div class="hm-contact">
+        <div>
+          <h2 id="contatti-titolo">Hai un progetto in mente?</h2>
+          <p>Raccontacelo in poche righe: ti rispondiamo con una proposta chiara su tempi e costi, senza impegno. Se preferisci, scrivici su WhatsApp o via email.</p>
+        </div>
+        <div class="hm-contact-cta">
+          <a class="hm-btn hm-btn-white" href={page('contatti') + '#modulo'}>Raccontaci il progetto <span aria-hidden="true">→</span></a>
+          <a class="hm-btn hm-btn-outline-white" href="mailto:info@trasys.it">info@trasys.it</a>
+          <a class="hm-btn hm-btn-wa" href="https://wa.me/393510009000?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20servizi%20Trasys." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp (si apre in una nuova scheda)">Scrivici su WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </div>
 </Base>
+
+<script>
+  // Tab del metodo: click e tastiera (frecce, Home, End). Fase 1 già renderizzata dal server.
+  const tabs = Array.from(document.querySelectorAll('[data-phase-tab]'));
+  const panels = Array.from(document.querySelectorAll('[data-phase-panel]'));
+  function activate(tab, focus) {
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activate(tab, false));
+    tab.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); activate(next, true); }
+    });
+  });
+</script>
+
 <style>
-  .corporate-hero { background: radial-gradient(ellipse at 87% 45%, #00d9ed33, transparent 57%),radial-gradient(ellipse at 76% 88%,#7847f233,transparent 62%),#fff; padding: clamp(32px,5vw,70px) 0; }
-  .hero-grid { display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,60px); }
-  .hero-grid h1 { font-size:clamp(2.4rem,4.7vw,4.35rem); letter-spacing:-.047em; line-height:1.04; margin:0 0 24px; }
-  .hero-grid h1 span { color:var(--peperoncino-ink); }
-  .eyebrow {color:var(--peperoncino-ink); font-weight:700; letter-spacing:.04em; }
-  .lead { color:var(--ink-muted); max-width:58ch; font-size:clamp(1rem,1.6vw,1.16rem); }
-  .hero-photo { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:24px; box-shadow:0 14px 36px #26386c20; }
-  .cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; }
-  .banner .wa-btn { display:inline-flex; align-items:center; gap:10px; background:#128c4a; border-color:#128c4a; color:#fff; }
-  .banner .wa-btn:hover { background:#0d7039; }
-  .method-icon { display:inline-grid; place-items:center; width:52px; height:52px; margin-bottom:14px; border-radius:16px; color:#fff; background:linear-gradient(130deg,#2355ef,#5e42d8); }
-  .method div:nth-child(2) .method-icon { background:linear-gradient(130deg,#7847f2,#b83a8c); }
-  .method div:nth-child(3) .method-icon { background:linear-gradient(130deg,#008e91,#00a99e); }
-  .method-icon svg { width:27px; height:27px; }
-  .audience-card { padding:24px; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:0 5px 16px #203a6b0a; min-width:0; }
-  .audience-card h3 { font-size:var(--h4); margin:0 0 8px; }
-  .audience-card p { color:var(--ink-muted); margin:0; line-height:1.6; }
-  .audience-card:nth-child(2) .method-icon { background:linear-gradient(130deg,#7847f2,#b83a8c); }
-  .audience-card:nth-child(3) .method-icon { background:linear-gradient(130deg,#c2410c,#f59e0b); }
-  .principles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding-block:22px; border-bottom:1px solid var(--line); font-weight:600; text-align:center; }
-  .principles span + span { border-left:1px solid var(--line); }
-  .grid { list-style:none; padding:0; margin:0; display:grid; gap:24px; grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .service-card,.article-card { overflow:hidden; min-width:0; background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 12px #203a6b08; }
-  .service-card { transition:transform .2s,box-shadow .2s; }
-  .service-card:hover {transform:translateY(-3px);box-shadow:0 12px 25px #203a6b15;}
-  .service-media { display:block; overflow:hidden; }
-  .service-media img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; }
-  .service-copy { padding:20px; }
-  .service-copy h3,.article-card h3,.project h3 { font-size:var(--h4); margin:0 0 8px; }
-  .service-copy h3 a,.project h3 { color:var(--ink); }
-  .service-copy p,.article-card p,.project p,.muted,.method p { color:var(--ink-muted); margin:0; }
-  .more { display:inline-flex; align-items:center; min-height:44px; font-weight:650; margin-top:8px; }
-  .compact { padding-block:20px; }
-  .promo-wrap { padding-top:28px; }
-  .promo-band {display:flex; align-items:center; justify-content:space-between; gap:24px; padding:clamp(24px,4vw,44px); border-radius:24px; color:#fff; background:radial-gradient(ellipse at 95% 0%,#007e99,transparent 62%),linear-gradient(120deg,#1d4bd7,#5e42d8); box-shadow:0 14px 34px #26386c26;}
-  .promo-eyebrow {margin:0 0 8px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; font-size:.85rem; color:#bfe9ff;}
-  .promo-band h2 {margin:0 0 10px; color:#fff; font-size:clamp(1.6rem,3vw,2.3rem); letter-spacing:-.025em;}
-  .promo-band p {margin:0; color:#eef2ff; line-height:1.65; max-width:68ch;}
-  .promo-cta {flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding-inline:26px; background:#fff; color:#1844c4; border:1px solid #fff; font-weight:750; text-decoration:none; white-space:nowrap;}
-  .promo-cta:hover {background:#eef2ff;}
-  @media(max-width:760px){.promo-band{flex-direction:column; align-items:flex-start}.promo-cta{width:100%; white-space:normal; text-align:center}}
-  .banner {display:flex; align-items:center; justify-content:space-between; gap:24px; padding:clamp(24px,4vw,48px); border-radius:22px; background:radial-gradient(ellipse at 100% 0%,#00d8ef38,transparent 50%),linear-gradient(110deg,#2345d5,#6441de); color:#fff;}
-  .banner h2,.banner p { color:#fff; margin:0 0 12px; }
-  .banner .up-btn { color:#1844c4; background:white; border:1px solid white; white-space:nowrap; }
-  .projects {grid-template-columns:repeat(4,minmax(0,1fr));}
-  .project-art {display:grid;place-items:center;min-height:110px;padding:14px;border-radius:16px;margin-bottom:14px;font-size:clamp(1.05rem,2vw,1.55rem);font-weight:750;text-align:center;color:#fff;background:linear-gradient(130deg,#2355ef,#5e42d8);}
-  .project-1 {background:linear-gradient(130deg,#12664b,#067d70);}
-  .project-2 {background:linear-gradient(130deg,#c55e12,#f8a13e);color:#251506;}
-  .project-3 {background:linear-gradient(130deg,#163dba,#006e8c);}
-  .institutional {background:radial-gradient(ellipse at 100% 0%,#04dad626,transparent 65%),radial-gradient(ellipse at 0% 100%,#7847f21c,transparent 65%),#fff;}
-  .institution-grid {display:grid;grid-template-columns:1fr 1fr;gap:40px;}
-  .path-lead {max-width:72ch;line-height:1.65;}
-  .path-links {display:grid;gap:8px;justify-items:end;font-weight:650;white-space:nowrap;}
-  .path-grid {grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;}
-  .path-card .path-period {color:var(--peperoncino-ink);font-weight:700;font-size:var(--text-sm);letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px;}
-  .path-card:nth-child(4) .method-icon {background:linear-gradient(130deg,#008e91,#00a99e);}
-  .labs-row {display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line);}
-  .labs-row h2 {margin:0 0 8px;}
-  @media(max-width:1100px){.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:640px){.path-grid{grid-template-columns:1fr}.path-links{justify-items:start}.labs-row{align-items:flex-start;flex-direction:column}}
-  .method {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:38px;}
-  .method div {border-top:3px solid #2355ef;padding-top:16px;}
-  .method div:nth-child(2){border-color:#7847f2}.method div:nth-child(3){border-color:#00a99e}
-  .article-media {display:block;overflow:hidden}
-  .article-media img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-  .article-copy {padding:20px}
-  .article-card .meta {font-size:var(--text-sm);margin-top:12px;}
-  .final {background:radial-gradient(ellipse at 95% 0%,#007e99,transparent 62%),linear-gradient(120deg,#1d4bd7,#2355ef);}
-  @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:640px){.hero-grid,.institution-grid,.method,.grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:16/11}.principles{grid-template-columns:1fr;text-align:left;gap:12px}.principles span+span{border-left:0;border-top:1px solid var(--line);padding-top:12px}.banner{align-items:flex-start;flex-direction:column}.banner .up-btn{white-space:normal}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding-block:32px}}
-  @media(prefers-reduced-motion:reduce){.service-card{transition:none}.service-card:hover{transform:none}}
+  .hm {
+    --hm-navy: #12294d;
+    --hm-ink: #1d2b3f;
+    --hm-muted: #52637a;
+    --hm-blue: #1d5fd6;
+    --hm-teal: #0b7a68;
+    --hm-teal-bright: #12b795;
+    --hm-orange: #c2410c;
+    --hm-orange-bright: #f97316;
+    --hm-violet: #6d4fc2;
+    --hm-line: #dce4f0;
+    --hm-radius: 22px;
+    --hm-shadow: 0 6px 24px rgba(18, 41, 77, 0.08);
+    --hm-shadow-hover: 0 16px 38px rgba(18, 41, 77, 0.14);
+    background: #fff;
+    color: var(--hm-ink);
+  }
+  .hm-wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 48px); }
+  .hm-section { padding-block: clamp(48px, 7vw, 88px); }
+  .hm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hm a:focus-visible, .hm button:focus-visible { outline: 3px solid var(--hm-blue); outline-offset: 3px; border-radius: 6px; }
+  .hm-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .hm-dot-blue { background: var(--hm-blue); }
+  .hm-dot-teal { background: var(--hm-teal-bright); }
+  .hm-dot-orange { background: var(--hm-orange-bright); }
+  .hm-dot-violet { background: var(--hm-violet); }
+
+  /* Hero */
+  .hm-hero { background: radial-gradient(ellipse at 88% 18%, rgba(18, 183, 149, 0.14), transparent 55%), radial-gradient(ellipse at 70% 95%, rgba(29, 95, 214, 0.12), transparent 60%), #fff; padding-block: clamp(36px, 6vw, 76px); }
+  .hm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+  .hm-badge { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 20px; padding: 8px 16px; border: 1px solid var(--hm-line); border-radius: 999px; background: #fff; color: var(--hm-navy); font-weight: 650; font-size: 0.92rem; box-shadow: var(--hm-shadow); }
+  .hm-hero h1 { margin: 0 0 22px; color: var(--hm-navy); font-size: clamp(2.3rem, 4.6vw, 4rem); line-height: 1.06; letter-spacing: -0.035em; }
+  .hm-hl-blue { color: var(--hm-blue); }
+  .hm-hl-orange { box-shadow: inset 0 -0.32em 0 rgba(249, 115, 22, 0.35); }
+  .hm-lede { margin: 0; max-width: 58ch; color: var(--hm-muted); font-size: clamp(1.02rem, 1.6vw, 1.18rem); line-height: 1.65; }
+  .hm-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .hm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; }
+  .hm-btn:hover { transform: translateY(-2px); }
+  .hm-btn-primary { background: linear-gradient(120deg, var(--hm-blue), #2f7de1); color: #fff; box-shadow: 0 10px 26px rgba(29, 95, 214, 0.32); }
+  .hm-btn-primary:hover { color: #fff; box-shadow: 0 14px 32px rgba(29, 95, 214, 0.4); }
+  .hm-btn-ghost { background: #fff; color: var(--hm-navy); border: 1.5px solid var(--hm-line); }
+  .hm-btn-ghost:hover { color: var(--hm-blue); border-color: var(--hm-blue); }
+  .hm-btn-white { background: #fff; color: var(--hm-blue); border: 1px solid #fff; white-space: nowrap; }
+  .hm-btn-white:hover { color: var(--hm-navy); background: #eef4ff; }
+  .hm-btn-outline-white { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.75); }
+  .hm-btn-outline-white:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+  .hm-btn-wa { background: #128c4a; color: #fff; border: 1px solid #128c4a; }
+  .hm-btn-wa:hover { color: #fff; background: #0d7039; }
+  .hm-checks { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 26px 0 0; padding: 0; color: var(--hm-navy); font-weight: 600; }
+  .hm-checks li { display: flex; align-items: center; gap: 9px; }
+  .hm-checks li::before { content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(18, 183, 149, 0.16); color: var(--hm-teal); font-size: 0.8rem; font-weight: 800; flex: none; }
+  .hm-checks-col { flex-direction: column; gap: 12px; margin-top: 18px; font-weight: 550; }
+  .hm-hero-media { position: relative; }
+  .hm-hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 1 / 0.92; object-fit: cover; border-radius: 28px; box-shadow: var(--hm-shadow-hover); }
+  .hm-hero-mini { position: absolute; left: -26px; bottom: 54px; width: 42%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; border: 5px solid #fff; border-radius: 18px; box-shadow: var(--hm-shadow-hover); }
+  .hm-float { position: absolute; display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.96); box-shadow: var(--hm-shadow-hover); color: var(--hm-navy); }
+  .hm-float strong { font-size: 1rem; }
+  .hm-float span { color: var(--hm-muted); font-size: 0.9rem; }
+  .hm-float-a { top: 22px; right: -14px; flex-direction: column; align-items: flex-start; gap: 0; }
+  .hm-float-a strong { font-size: 1.35rem; color: var(--hm-blue); }
+  .hm-float-b { right: 18px; bottom: -18px; }
+
+  /* Fiducia + promo */
+  .hm-trust { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; margin: 0; padding: 24px 0; border-bottom: 1px solid var(--hm-line); color: var(--hm-navy); font-weight: 650; }
+  .hm-trust li { display: flex; align-items: center; gap: 10px; }
+  .hm-promo-wrap { padding-top: clamp(28px, 4vw, 44px); }
+  .hm-promo { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(26px, 4vw, 46px); border-radius: 26px; color: #fff; background: radial-gradient(ellipse at 95% 0%, rgba(18, 183, 149, 0.55), transparent 60%), linear-gradient(120deg, #173f9e, var(--hm-blue) 55%, var(--hm-violet)); box-shadow: var(--hm-shadow-hover); }
+  .hm-promo-eyebrow { margin: 0 0 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; color: #bfe9ff; }
+  .hm-promo h2 { margin: 0 0 10px; color: #fff; font-size: clamp(1.55rem, 3vw, 2.25rem); letter-spacing: -0.025em; }
+  .hm-promo p { margin: 0; color: #eef4ff; line-height: 1.65; max-width: 68ch; }
+  .hm-promo .hm-btn { flex: none; }
+
+  /* Sezioni e card */
+  .hm-tag { margin: 0 0 12px; color: var(--hm-teal); font-weight: 750; letter-spacing: 0.07em; text-transform: uppercase; font-size: 0.88rem; }
+  .hm-h2 { margin: 0 0 14px; color: var(--hm-navy); font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.12; letter-spacing: -0.03em; }
+  .hm-section-lede { margin: 0 0 38px; max-width: 68ch; color: var(--hm-muted); font-size: 1.06rem; line-height: 1.65; }
+  .hm-grid { list-style: none; display: grid; gap: 24px; margin: 0; padding: 0; }
+  .hm-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hm-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hm-card { overflow: hidden; min-width: 0; background: #fff; border: 1px solid var(--hm-line); border-radius: var(--hm-radius); box-shadow: var(--hm-shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .hm-card:hover { transform: translateY(-5px); box-shadow: var(--hm-shadow-hover); }
+  .hm-card-media { display: block; overflow: hidden; }
+  .hm-card-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .hm-card-body { padding: 24px; }
+  .hm-card-body h3 { margin: 0 0 10px; font-size: 1.3rem; color: var(--hm-navy); }
+  .hm-card-body h3 a { color: inherit; text-decoration: none; }
+  .hm-card-body h3 a:hover { color: var(--hm-blue); }
+  .hm-card-body p { margin: 0; color: var(--hm-muted); line-height: 1.62; }
+  .hm-chip { display: inline-block; margin: 0 0 14px !important; padding: 5px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 750; letter-spacing: 0.03em; }
+  .hm-accent-blue .hm-chip { background: rgba(29, 95, 214, 0.1); color: var(--hm-blue); }
+  .hm-accent-teal .hm-chip { background: rgba(18, 183, 149, 0.14); color: var(--hm-teal); }
+  .hm-accent-orange .hm-chip { background: rgba(249, 115, 22, 0.14); color: var(--hm-orange); }
+  .hm-outcome { margin-top: 14px !important; color: var(--hm-navy) !important; font-weight: 650; }
+  .hm-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; padding: 0; }
+  .hm-tags li { padding: 5px 12px; border: 1px solid var(--hm-line); border-radius: 999px; color: var(--hm-muted); font-size: 0.85rem; font-weight: 600; }
+  .hm-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 10px; color: var(--hm-blue); font-weight: 700; text-decoration: none; }
+  .hm-more:hover { color: var(--hm-navy); text-decoration: underline; }
+  .hm-meta { margin-top: 14px !important; font-size: 0.9rem; }
+  .hm-subgrid { margin-top: 24px; }
+  .hm-subcard { display: flex; gap: 18px; align-items: flex-start; padding: 20px; background: #fff; border: 1px solid var(--hm-line); border-radius: var(--hm-radius); box-shadow: var(--hm-shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .hm-subcard:hover { transform: translateY(-4px); box-shadow: var(--hm-shadow-hover); }
+  .hm-subcard img { width: 104px; height: 104px; flex: none; object-fit: cover; border-radius: 16px; }
+  .hm-subcard h3 { margin: 2px 0 8px; font-size: 1.12rem; color: var(--hm-navy); }
+  .hm-subcard h3 a { color: inherit; text-decoration: none; }
+  .hm-subcard h3 a:hover { color: var(--hm-blue); }
+  .hm-subcard p { margin: 0; color: var(--hm-muted); line-height: 1.58; font-size: 0.96rem; }
+  .hm-center { text-align: center; margin: 36px 0 0; }
+
+  /* Metodo */
+  .hm-band { background: radial-gradient(ellipse at 100% 0%, rgba(18, 183, 149, 0.1), transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(109, 79, 194, 0.09), transparent 55%), #fbfdff; border-block: 1px solid var(--hm-line); }
+  .hm-band-soft { background: radial-gradient(ellipse at 0% 0%, rgba(29, 95, 214, 0.09), transparent 55%), #fbfdff; }
+  .hm-method-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 28px; align-items: stretch; }
+  .hm-panel { padding: clamp(22px, 3vw, 34px); background: #fff; border: 1px solid var(--hm-line); border-radius: 26px; box-shadow: var(--hm-shadow); }
+  .hm-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .hm-tabs button { min-height: 48px; padding: 10px 20px; border: 1.5px solid var(--hm-line); border-radius: 999px; background: #fff; color: var(--hm-navy); font: inherit; font-weight: 700; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+  .hm-tabs button:hover { border-color: var(--hm-blue); color: var(--hm-blue); }
+  .hm-tabs button[aria-selected="true"] { background: linear-gradient(120deg, var(--hm-blue), var(--hm-teal-bright)); border-color: transparent; color: #fff; }
+  .hm-panel h3 { margin: 0 0 12px; color: var(--hm-navy); font-size: 1.45rem; }
+  .hm-panel p { margin: 0; color: var(--hm-muted); line-height: 1.65; }
+  .hm-bar { height: 10px; margin-top: 26px; border-radius: 999px; background: #e8eef7; overflow: hidden; }
+  .hm-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--hm-blue), var(--hm-teal-bright), var(--hm-orange-bright)); }
+  .hm-bar-label { margin-top: 8px !important; font-size: 0.88rem; font-weight: 650; color: var(--hm-navy) !important; }
+  .hm-method-photo { width: 100%; height: 100%; min-height: 320px; object-fit: cover; border-radius: 26px; box-shadow: var(--hm-shadow); }
+  .hm-steps { margin-top: 28px; }
+  .hm-step { padding: 24px; background: #fff; border: 1px solid var(--hm-line); border-radius: var(--hm-radius); box-shadow: var(--hm-shadow); }
+  .hm-step-num { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 16px; border-radius: 14px; color: #fff; font-weight: 800; background: linear-gradient(135deg, var(--hm-blue), var(--hm-teal-bright)); }
+  .hm-step:nth-child(2) .hm-step-num { background: linear-gradient(135deg, var(--hm-violet), var(--hm-blue)); }
+  .hm-step:nth-child(3) .hm-step-num { background: linear-gradient(135deg, var(--hm-teal-bright), var(--hm-teal)); }
+  .hm-step:nth-child(4) .hm-step-num { background: linear-gradient(135deg, var(--hm-orange-bright), var(--hm-orange)); }
+  .hm-step h3 { margin: 0 0 8px; color: var(--hm-navy); font-size: 1.15rem; }
+  .hm-step p { margin: 0; color: var(--hm-muted); line-height: 1.58; }
+  .hm-see { margin-top: 12px !important; color: var(--hm-navy) !important; font-weight: 650; }
+
+  /* Chi siamo */
+  .hm-about-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .hm-about-photo { width: 100%; height: 100%; min-height: 420px; object-fit: cover; border-radius: 28px; box-shadow: var(--hm-shadow-hover); }
+  .hm-timeline { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 20px; }
+  .hm-timeline li { display: flex; gap: 20px; align-items: flex-start; }
+  .hm-timeline strong { flex: none; min-width: 74px; padding: 8px 0; text-align: center; border-radius: 14px; background: rgba(29, 95, 214, 0.09); color: var(--hm-blue); font-size: 1.05rem; }
+  .hm-timeline li:nth-child(2) strong { background: rgba(18, 183, 149, 0.14); color: var(--hm-teal); }
+  .hm-timeline li:nth-child(3) strong { background: rgba(249, 115, 22, 0.14); color: var(--hm-orange); }
+  .hm-timeline h3 { margin: 4px 0 6px; color: var(--hm-navy); font-size: 1.12rem; }
+  .hm-timeline p { margin: 0; color: var(--hm-muted); line-height: 1.6; }
+  .hm-projects-label { margin: 0 0 12px; color: var(--hm-navy); font-weight: 750; }
+  .hm-project-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+  .hm-project-chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px; border: 1.5px solid var(--hm-line); border-radius: 999px; background: #fff; color: var(--hm-navy); font-weight: 700; text-decoration: none; transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease; }
+  .hm-project-chips a:hover { border-color: var(--hm-blue); color: var(--hm-blue); transform: translateY(-2px); }
+
+  /* Contatti */
+  .hm-contact { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: clamp(30px, 5vw, 56px); border-radius: 30px; color: #fff; background: radial-gradient(ellipse at 95% 0%, rgba(249, 115, 22, 0.4), transparent 55%), linear-gradient(120deg, #173f9e, var(--hm-blue) 50%, var(--hm-teal)); box-shadow: var(--hm-shadow-hover); }
+  .hm-contact h2 { margin: 0 0 12px; color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -0.025em; }
+  .hm-contact p { margin: 0; max-width: 56ch; color: #eef4ff; line-height: 1.65; }
+  .hm-contact-cta { display: flex; flex-direction: column; gap: 12px; flex: none; min-width: min(300px, 100%); }
+
+  @media (max-width: 1020px) {
+    .hm-hero-grid, .hm-method-grid, .hm-about-grid { grid-template-columns: 1fr; }
+    .hm-hero-media { max-width: 560px; }
+    .hm-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hm-about-photo { min-height: 320px; }
+    .hm-contact { flex-direction: column; align-items: flex-start; }
+    .hm-contact-cta { width: 100%; }
+  }
+  @media (max-width: 760px) {
+    .hm-grid-3, .hm-grid-4 { grid-template-columns: 1fr; }
+    .hm-promo { flex-direction: column; align-items: flex-start; }
+    .hm-promo .hm-btn { width: 100%; white-space: normal; text-align: center; }
+    .hm-hero-mini { left: 10px; bottom: 64px; }
+    .hm-float-a { right: 10px; }
+    .hm-float-b { right: 10px; bottom: -16px; }
+    .hm-hero-media { margin-bottom: 22px; }
+    .hm-cta .hm-btn { flex: 1 1 100%; }
+    .hm-subcard img { width: 84px; height: 84px; }
+    .hm-timeline li { gap: 14px; }
+    .hm-timeline strong { min-width: 62px; }
+    .hm-trust { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hm-btn, .hm-card, .hm-subcard, .hm-project-chips a, .hm-tabs button { transition: none; }
+    .hm-btn:hover, .hm-card:hover, .hm-subcard:hover, .hm-project-chips a:hover { transform: none; }
+  }
 </style>
