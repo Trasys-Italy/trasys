@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **Guide 25/12/2026 (ramo locale `editorial/guide-2026-12-25`, NON pubblicato)**: 2 guide approvate dal titolare (errore 0x800f081f Windows 11; aggiornamento iPhone iOS 27.3.1) con copertine fotografiche Pexels WebP (niente SVG nelle guide, regola permanente). Build locale da verificare nel commit. Prossimo passo: PR e merge solo dopo ok di Antonio (main pubblica automaticamente su www.trasys.it).
+
 > **Homepage mock-up + nuovo logo (25/12/2026, ramo locale `feature/homepage-mockup-logo`, NON pubblicato)**: porting controllato approvato dal titolare — homepage dal mock-up approvato e nuovo logo gradiente TraSys, preservando pagine, guide, URL, modulo contatti, ricerca, landing 200 € e SEO. Build locale verde (23 pagine), anteprima locale verificata via HTTP; screenshot desktop/mobile da fare. Prossimo passo: anteprima ad Antonio e, solo dopo il suo ok, PR → merge (main pubblica automaticamente su www.trasys.it, niente staging). OG image da riallineare al nuovo logo in seguito.
 
 > **Sprint 1 UX/UI + landing 200 € (21/12/2026)**: PR unica con preselezione/alias form, ricerca con stato vuoto e suggerimenti, Guide con foto/card, CTA pagine servizio, modulo contatti accorciato (email o telefono), landing `/sito-web-a-partire-da-200-euro/` (sitemap 20 URL) e banda promo homepage; listino completo non pubblicato per decisione titolare. Dopo deploy: verifica live pagina per pagina e richiesta indicizzazione landing in Search Console a cura del titolare. Scheda C15 divergenze.
