@@ -17,6 +17,7 @@
 - Titolare del sito: **Trasys S.r.l.**, Via San Sisto 34, 24126 Bergamo.
 - Non citare l'automotive. Follow My Audit solo come "sviluppo di una piattaforma per quality audit e mystery shopping".
 - I lavori di digital signage arriveranno più avanti su una pagina dedicata.
+- Nuovo logo e homepage (decisione del titolare, 25/12/2026): logo gradiente blu/teal/arancio con “T” bianca e wordmark TraSys (dettagli in `brand/README.md`); homepage dal mock-up approvato dal titolare, con porting controllato nel repository preservando pagine, guide, URL, modulo contatti e SEO esistenti. Il file `brand/trasys-logo-master.svg` resta l'originale precedente, non modificare.
 
 ## 3. Lavoro
 - Codice sempre nel repository (branch + PR), mai consegnato come file in chat. `main` è il ramo principale.

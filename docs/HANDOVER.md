@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **Homepage mock-up + nuovo logo (25/12/2026, ramo locale `feature/homepage-mockup-logo`, NON pubblicato)**: porting controllato approvato dal titolare — homepage dal mock-up approvato e nuovo logo gradiente TraSys, preservando pagine, guide, URL, modulo contatti, ricerca, landing 200 € e SEO. Build locale verde (23 pagine), anteprima locale verificata via HTTP; screenshot desktop/mobile da fare. Prossimo passo: anteprima ad Antonio e, solo dopo il suo ok, PR → merge (main pubblica automaticamente su www.trasys.it, niente staging). OG image da riallineare al nuovo logo in seguito.
+
 > **Sprint 1 UX/UI + landing 200 € (21/12/2026)**: PR unica con preselezione/alias form, ricerca con stato vuoto e suggerimenti, Guide con foto/card, CTA pagine servizio, modulo contatti accorciato (email o telefono), landing `/sito-web-a-partire-da-200-euro/` (sitemap 20 URL) e banda promo homepage; listino completo non pubblicato per decisione titolare. Dopo deploy: verifica live pagina per pagina e richiesta indicizzazione landing in Search Console a cura del titolare. Scheda C15 divergenze.
 
 > **SEO locale (21/12/2026)**: mappa keyword e piano in `docs/seo-locale-mappa-keyword.md`; nuova hub `/aree-servite/` (sitemap 19 URL). Prossimi passi titolare: rotazione chiave Analytics, scheda Google Business Profile, richiesta indicizzazione GSC per `/siti-web-e-commerce/`, `/sviluppo-software/`, `/aree-servite/`; verifiche 7/14/28 giorni.

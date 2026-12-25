@@ -9,7 +9,7 @@ export default defineTheme<Lang>({
   env,
   site,
   brand: {
-    logo: '/brand/logo.svg', logoHeader: { width: 140, height: 51 }, logoFooter: { width: 168, height: 61 },
+    logo: '/brand/logo.svg', logoHeader: { width: 138, height: 43 }, logoFooter: { width: 154, height: 48 },
     ogImage: '/brand/og.png', themeColor: '#FFFFFF', photoFallback: '/brand/segnaposto.svg'
   },
   nav(lang) {
