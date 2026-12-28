@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const page = (id: string) => href(lang, 'page', id);
 const posts = (await postsFor(lang)).filter((p) => !p.draft).slice(0, 3);
 const title = "Trasys | Software su misura, siti ed e-commerce con l'AI";
-const description = "Dal 2011 Trasys progetta a Bergamo software su misura, siti ed e-commerce attorno ai tuoi processi: l'AI accelera lo sviluppo, le decisioni restano in mano a persone.";
+const description = "Dal 2011 Trasys progetta a Bergamo software su misura, siti ed e-commerce: l'AI accelera lo sviluppo, le decisioni restano in mano a persone.";
 const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Trasys', url: new URL('/', Astro.site).href, description };
 
 const mainServices = [
@@ -108,7 +108,7 @@ const steps = [
 
 // Copertine guide: stessa illustrazione in homepage e indice /guide/ (coerenza 20/12/2026).
 const guideCovers: Record<string, { src: string; alt: string }> = {
-  'automazione-ai-processi-controllo-umano': { src: '/corporate/articolo-automazione-ai.svg', alt: 'Illustrazione: automazione con intelligenza artificiale e controllo umano' },
+  'automazione-ai-processi-controllo-umano': { src: '/corporate/apertura-ai-automazione.webp', alt: 'Automazione con intelligenza artificiale sotto controllo umano' },
   'digitalizzare-processi-pmi-da-dove-iniziare': { src: '/corporate/articolo-digitalizzare-pmi.svg', alt: 'Illustrazione: digitalizzazione dei processi di una PMI' },
   'sito-istituzionale-aziendale-come-progettarlo': { src: '/corporate/articolo-sito-istituzionale.svg', alt: 'Illustrazione: progettazione di un sito istituzionale aziendale' },
   'memoria-piena-smartphone-come-liberare-spazio': { src: '/corporate/articolo-memoria-smartphone.svg', alt: 'Illustrazione: memoria dello smartphone quasi piena' },

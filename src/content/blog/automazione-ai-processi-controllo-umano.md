@@ -7,7 +7,7 @@ draft: false
 social: "Automatizzare con l'AI senza perdere il controllo: quali attività delegare, dove mettere l'approvazione umana, cosa chiedere a un fornitore."
 ---
 
-![Flusso di automazione con intelligenza artificiale supervisionato da una persona](/corporate/articolo-automazione-ai.svg)
+![Automazione con intelligenza artificiale sotto controllo umano](/corporate/apertura-ai-automazione.webp)
 
 Automatizzare un'attività con l'intelligenza artificiale ha senso quando il compito è ripetitivo, l'errore è intercettabile e una persona resta responsabile del risultato. Il controllo umano non è un freno da aggiungere alla fine: è la parte del progetto che decide cosa il sistema può fare da solo, cosa deve proporre in bozza e dove deve fermarsi e chiedere. Chi salta questa distinzione scopre di solito il problema dal primo errore arrivato a un cliente.
 

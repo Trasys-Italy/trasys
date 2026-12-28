@@ -9,8 +9,8 @@ export const site = {
   origin: 'Bergamo',
   email: 'info@trasys.it',
   social: {
-    instagram: import.meta.env.PUBLIC_INSTAGRAM_URL || '',
-    facebook: import.meta.env.PUBLIC_FACEBOOK_URL || '',
+    instagram: import.meta.env.PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/trasys.it/',
+    facebook: import.meta.env.PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/trasys.it/',
     tiktok: import.meta.env.PUBLIC_TIKTOK_URL || ''
   }
 };
