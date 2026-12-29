@@ -106,3 +106,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 ## 20/12/2026 — Foto apertura + WhatsApp topmenu (candidato)
 - PR aperta e non mergiata: foto di apertura distinte per pagina (Chi siamo da copertina Facebook, altre generate fotorealistiche), testata Magazine fotografica, pulsante WhatsApp topmenu verde ufficiale a pillola con icona corretta; scheda C14.
 - **Prima del merge**: caricare i 10 file `public/corporate/apertura-*.webp` (connettore GitHub solo UTF-8, binari esclusi dalla PR), poi visione/approvazione titolare, merge, deploy e verifica live desktop/mobile.
+
+## 29/12/2026 — 8 guide 26–29/12 approvate, pronte sul ramo locale
+- Ramo `editorial/guide-2026-12-26-29` da `origin/main` `b745d3e`: 8 guide approvate dal titolare («Approvale tutte e pubblicale») inserite con `draft: false`, `published` 29/12/2026 13:00–13:21 (+01:00), copertine WebP con licenze documentate (dettaglio in `docs/DEVELOPMENT-LOG.md` 29/12/2026), build di produzione verde (33 pagine, sitemap 30 URL).
+- Prossimo punto di ripartenza: push del ramo, PR, CI verde e merge su `main` (pubblica automaticamente su www.trasys.it), poi verifica live delle 8 URL `/guide/<slug>/`, indice e sitemap; a seguire distribuzione social/newsletter secondo le regole concordate. Nota: due titoli accorciati per lo schema max 70 caratteri (stampa a strisce, WhatsApp) e segnaposto screenshot rimossi: da riferire al titolare.
