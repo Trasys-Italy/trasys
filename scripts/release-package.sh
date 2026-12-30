@@ -8,7 +8,7 @@ DOCROOT_DIR="$1"; PRIVATE_ENV="$2"; SHA="$3"
 case "$DOCROOT_DIR$PRIVATE_ENV" in *..*|/*) echo "percorsi non validi" >&2; exit 2;; esac
 rm -rf release
 test ! -e dist/backend
-test "$(find dist -name '*.php' | sort)" = "dist/preview/index.php"
+test "$(find dist -name '*.php' | LC_ALL=C sort | tr '\n' ' ')" = "dist/api/newsletter.php dist/preview/index.php "
 mkdir -p release/public
 cp -a dist/. release/public/
 cp -a backend release/public/backend

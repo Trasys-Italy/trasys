@@ -2,6 +2,24 @@
 
 Decisione del titolare (26/12/2026): le bozze preparate da Muse (guide, pagine) si
 approvano in un'area protetta del sito, senza allegati email e senza comandi in email.
+Aggiornamento del titolare (30/12/2026): le bozze stanno nella sezione Post
+dell'editor, visibili all'utente editor; per le guide giornaliere vale
+l'**auto-approvazione** (pubblicazione senza approvazione di nessuno, vedi sotto) e
+la newsletter automatica a ogni guida pubblicata (plugin `tps-newsletter-social`,
+campagne automatiche da sitemap: attivazione/configurazione per sito in propagazione,
+es. Trasys prefisso `/guide/`). /preview resta per lettura/controllo editor e
+Richiedi modifiche sulle bozze non auto-approvate.
+
+## Interruttori del pannello (decisione del titolare, 30/12/2026)
+
+Sezione **Bozze da approvare → Impostazioni** (amministratori ed editor con permesso di pubblicazione; ogni salvataggio va nell'audit):
+
+| Interruttore | Default | Effetto |
+|---|---|---|
+| **Auto-approvazione** | attiva | Ogni bozza depositata da Muse si pubblica subito e compare nella sezione Post; il titolare riceve un avviso con l'indirizzo. Spenta, ogni bozza attende **Approva** in /preview, anche se il deposito contiene `auto_approve: true`: comanda sempre l'interruttore. |
+| **Avviso diretto a Muse per i social** | spento | I social (Facebook, Instagram) li fa **Muse tramite l'iscrizione alla newsletter**: riceve la newsletter automatica di ogni nuovo post e lo distribuisce. Acceso, a ogni approvazione parte anche l'email diretta di distribuzione (rischio di doppioni). |
+
+Valgono solo per le bozze depositate via API (Muse). I contenuti pubblicati dal master editor con le richieste all'editor (ricette, articoli, percorsi di uPakk) non passano da qui e non sono toccati.
 
 ## Flusso
 
@@ -75,6 +93,9 @@ Content-Type: application/json
 ```
 
 Risposta: `{ok, decision_id, status:"pending", review_url, notified}`.
+Con `"auto_approve": true` nel payload la bozza si pubblica subito al deposito
+(decisione `approved`, `decided_by=auto-approvazione`, notifica distribuzione a Muse):
+risposta con `status:"approved"`, `auto_approved:true` e `public_url`.
 `public_path` è facoltativo (default: `/guide/<slug>/` per `blog`, `/<slug>/` altrimenti).
 
 Esiti e ack:

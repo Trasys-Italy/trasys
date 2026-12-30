@@ -1,0 +1,57 @@
+name: Contenuti - pubblicazione dal pannello
+# Dal master upakk (contenuti-pubblica.yml), adattato a Trasys (solo produzione, niente staging).
+# L'editor del Core (sezione Post/Pagine del pannello) e l'approvazione delle bozze di Muse (anche automatica)
+# scrivono una richiesta di pubblicazione in ~/trasys-private/production/content/publish-request.json.
+# Ogni 10 minuti questo workflow la legge via cPanel: se c'è la cancella e avvia "Pubblica sito (cPanel)",
+# che costruisce www.trasys.it dai contenuti del database del Core (con backup prima dell'aggiornamento).
+# Nessun token sul server e nessun indirizzo pubblico nuovo.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: contenuti-pubblica
+  cancel-in-progress: false
+jobs:
+  controlla:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: cpanel-trasys
+    steps:
+      - name: Richiesta di pubblicazione
+        id: req
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+        run: |
+          set -uo pipefail
+          H=$(printf '%s' "$CPANEL_HOST" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#[/?].*$##; s#:[0-9]+$##'); echo "::add-mask::$H"
+          AUTH="Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN"
+          BASE="https://$H:2083"
+          home=$(curl -sS --max-time 60 -H "$AUTH" "$BASE/execute/Variables/get_user_information" | jq -r '.data.home'); echo "::add-mask::$home"
+          [ -n "$home" ] && [ "$home" != null ] || { echo "::error::home dell'account non disponibile"; exit 1; }
+          dir="$home/trasys-private/production/content"
+          r=$(curl -sS --max-time 60 -H "$AUTH" "$BASE/execute/Fileman/get_file_content" --data-urlencode "dir=$dir" --data-urlencode "file=publish-request.json")
+          if [ "$(jq -r '.status' <<<"$r")" != 1 ]; then echo "Nessuna richiesta di pubblicazione."; echo "run=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          req=$(jq -r '.data.content' <<<"$r")
+          jq -e 'type == "object" and (.at | type == "string")' <<<"$req" >/dev/null || { echo "::warning::richiesta non leggibile: la tolgo"; req='{"live":true,"at":"?","by":"?"}'; }
+          echo "Richiesta: $(jq -c '{at, by, live}' <<<"$req")" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Si cancella prima di avviare: i salvataggi successivi creano una richiesta nuova.
+          d=$(curl -sS --max-time 60 -H "$AUTH" "$BASE/json-api/cpanel" --data-urlencode "cpanel_jsonapi_user=$CPANEL_USER" --data-urlencode "cpanel_jsonapi_apiversion=2" \
+              --data-urlencode "cpanel_jsonapi_module=Fileman" --data-urlencode "cpanel_jsonapi_func=fileop" --data-urlencode "op=unlink" --data-urlencode "sourcefiles=$dir/publish-request.json")
+          [ "$(jq -r '.cpanelresult.data[0].result // 0' <<<"$d")" = 1 ] || { echo "::error::richiesta non cancellata: nessuna pubblicazione per evitare ripetizioni"; exit 1; }
+          echo "run=1" >> "$GITHUB_OUTPUT"
+          echo "live=$(jq -r 'if .live then 1 else 0 end' <<<"$req")" >> "$GITHUB_OUTPUT"
+      - name: Pubblica
+        # Trasys non ha staging: una richiesta "solo anteprima" (live=false, bozze) non pubblica nulla.
+        if: steps.req.outputs.run == '1' && steps.req.outputs.live == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "Pubblicazione avviata: www.trasys.it." | tee -a "$GITHUB_STEP_SUMMARY"

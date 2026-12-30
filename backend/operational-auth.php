@@ -93,9 +93,9 @@ function operationalDispatch(PDO $pdo,string $dir,array $admin):void{
    // 10/12/2026 (decisione del titolare): la sincronizzazione dei contenuti Staging → www è spenta anche nel pannello operativo.
    if(is_string($act)&&$act==='promote_push'){http_response_code(410);exit('Sincronizzazione dei contenuti spenta: i contenuti si scrivono su www.');}
    if(is_string($act)&&str_starts_with($act,'p_')){if(!is_string($_POST['csrf']??null)||!hash_equals($_SESSION['csrf'],$_POST['csrf'])){http_response_code(403);exit('Operazione non autorizzata.');}twcOperationalAction($pdo,$dir,$a,$act);}
-   if(!is_string($_POST['csrf']??null)||!hash_equals($_SESSION['csrf'],$_POST['csrf'])||!in_array($act,['logout','operational_password','operational_mfa_begin','operational_mfa_finish','operational_mfa_cancel','operational_nickname','staff_create','staff_resend','staff_state','staff_revoke','staff_revoke_self','staff_edit','staff_delete','staff_cancel_invite','pudo_season_save','catalog_ai_lookup','catalog_ai_translate','catalog_product_save','catalog_category_save','catalog_recipe_save','catalog_publish','catalog_unpublish','catalog_lot_add','catalog_lot_update','ship_create','ship_label','ship_settings_save','ship_test'],true)){http_response_code(403);exit('Operazione non autorizzata.');}
+   if(!is_string($_POST['csrf']??null)||!hash_equals($_SESSION['csrf'],$_POST['csrf'])||!in_array($act,['logout','operational_password','operational_mfa_begin','operational_mfa_finish','operational_mfa_cancel','operational_nickname','staff_create','staff_resend','staff_state','staff_revoke','staff_revoke_self','staff_edit','staff_delete','staff_cancel_invite','pudo_season_save','catalog_ai_lookup','catalog_ai_translate','catalog_product_save','catalog_category_save','catalog_recipe_save','catalog_publish','catalog_unpublish','catalog_lot_add','catalog_lot_update','ship_create','ship_label','ship_settings_save','ship_test','review_approve','review_changes','review_key_generate','review_key_revoke','review_settings_save'],true)){http_response_code(403);exit('Operazione non autorizzata.');}
    if(is_string($act)&&str_starts_with($act,'catalog_')){require_once __DIR__.'/catalog/catalog-actions.php';catalogDispatch($pdo,$dir,$a,$act);}
-   if(in_array($act,['staff_create','staff_resend','staff_state','staff_revoke','staff_edit','staff_delete','staff_cancel_invite','review_approve','review_changes','review_key_generate','review_key_revoke','review_settings_save'],true))staffManage($pdo,$dir,$a,$admin);
+   if(in_array($act,['staff_create','staff_resend','staff_state','staff_revoke','staff_edit','staff_delete','staff_cancel_invite'],true))staffManage($pdo,$dir,$a,$admin);
    if(is_string($act)&&str_starts_with($act,'review_')){
     // Bozze da approvare (26/12/2026): comandi in fondo alla bozza; Approva = pubblicazione immediata.
     if(!webCoreSectionEnabled('review')||!operationalSectionAllowed($a['role_id'],'review')){http_response_code(403);exit('Operazione non autorizzata.');}
@@ -108,7 +108,7 @@ function operationalDispatch(PDO $pdo,string $dir,array $admin):void{
       if(($_POST['confirm']??'')!=='1')throw new InvalidArgumentException('conferma mancante');
       $out=$review->approve($id,(string)$a['username'],$baseUrl);
       auditEvent($pdo,'review_approve_'.$id,'success');
-      $_SESSION['op_notice']='Bozza approvata e pubblicata: '.$out['public_url'].' — Muse avvisata per la distribuzione social immediata.';
+      $_SESSION['op_notice']='Bozza approvata e pubblicata: '.$out['public_url'].($out['notified']?' — Muse avvisata per la distribuzione social.':' — i social li gestisce Muse tramite la newsletter.');
      }elseif($act==='review_changes'){
       $review->requestChanges($id,(string)$a['username'],(string)($_POST['note']??''));
       auditEvent($pdo,'review_changes_'.$id,'success');
@@ -120,7 +120,8 @@ function operationalDispatch(PDO $pdo,string $dir,array $admin):void{
       else{
        $s=TpsContentReview::loadSettings($dir);
        foreach(['notify_email','muse_email'] as $f){$v=trim((string)($_POST[$f]??''));if(!filter_var($v,FILTER_VALIDATE_EMAIL))throw new InvalidArgumentException('indirizzo email non valido');$s[$f]=$v;}
-       TpsContentReview::saveSettings($dir,$s);auditEvent($pdo,'review_settings_save','success');$_SESSION['op_notice']='Indirizzi notifiche bozze salvati.';
+       $s['auto_approve']=($_POST['auto_approve']??'')==='1';$s['muse_social_notify']=($_POST['muse_social_notify']??'')==='1';
+       TpsContentReview::saveSettings($dir,$s);auditEvent($pdo,'review_settings_save_auto'.($s['auto_approve']?'1':'0').'_social'.($s['muse_social_notify']?'1':'0'),'success');$_SESSION['op_notice']='Impostazioni bozze salvate. Auto-approvazione: '.($s['auto_approve']?'attiva':'spenta').'.';
       }
      }
     }catch(InvalidArgumentException|DomainException $ex){auditEvent($pdo,'review_action','failure');$_SESSION['op_notice']=$ex->getMessage();}
@@ -197,6 +198,29 @@ function operationalDispatch(PDO $pdo,string $dir,array $admin):void{
   $commerceOrders=[];if($section==='commerce'){require_once __DIR__.'/commerce/commerce-core.php';commerceSchema($pdo);$commerceOrders=commerceOrderList($pdo,keyRead($dir));}
   $pluginPanel=in_array($section,TWC_OP_PLUGIN_SECTIONS,true)?twcOperationalPanel($pdo,$dir,$a,$section):null;
   if($section==='promote')$section='home'; // sezione "Pubblica su www" / "Da staging" spenta il 10/12/2026
+  $reviewRows=[];$reviewDetail=null;$reviewSettings=null;
+  if($section==='review'){
+   require_once __DIR__.'/content/content-review.php';
+   $review=new TpsContentReview($pdo,contentStore($pdo),$dir);
+   $reviewSettings=TpsContentReview::loadSettings($dir);
+   $rid=filter_var($_GET['id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+   if($rid){
+    $decision=$review->decision((int)$rid);
+    $item=$decision?contentStore($pdo)->get($decision['type'],$decision['slug']):null;
+    if($decision&&$item){
+     $previewUrl=null;
+     try{
+      require_once __DIR__.'/content/editor-http.php';
+      $editor=contentEditorFor($pdo,$dir,$a);
+      $values=$item['data'];unset($values['draft']);$values['body']=$item['body'];
+      $raw=json_encode([contentConfig()['languages']['source']=>$values],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+      $previewUrl=$editor->preview($decision['type'],$decision['slug'],$raw,contentConfig()['languages']['source'])['url']??null;
+     }catch(Throwable){$previewUrl=null;}
+     $reviewDetail=['decision'=>$decision,'item'=>$item,'preview_url'=>$previewUrl];
+    }
+   }
+   if($reviewDetail===null)$reviewRows=$review->pending();
+  }
   $a['nickname']=nicknameRead($pdo,'operational',(int)$a['id']);require __DIR__.'/operational-view.php';exit;
  }
  if(($_SESSION['auth']??false)===true)return;
