@@ -4,6 +4,8 @@
 - `Trasys-Italy/trasys` è un **Template TPS derivato** (Developer Contributor). Il **Developer Master** è `Trasys-Italy/upakk`: lì stanno TPS Core, tema `@edomea/tps-theme` e plugin ufficiali.
 - Le regole comuni sono in `Trasys-Italy/upakk` → `docs/tps/TPS-CORE-SHARED-DEVELOPMENT-RULES.md` e `AGENTS.md`: leggerle prima di toccare tema, Core o plugin.
 - **Nessuna variante permanente** del tema o del Core in questo repository. Una correzione comune si propone nel master (PR su `Trasys-Italy/upakk`) e torna qui con una nuova versione del pacchetto o release.
+- **Master editor (regola del titolare, 30/12/2026):** il master e l'allineamento di questo sito li cura **solo il master editor** (Claude, progetto UPAKK). Gli altri provider (Muse, altre AI, altre chat) non modificano il codice: lasciano una **segnalazione** nel master (`Trasys-Italy/upakk` → Issues → New issue → Segnalazione). Dettagli: `docs/tps/MASTER-EDITOR.md` del master.
+- **Post e social (30/12/2026):** i post (guide) stanno nel database dell'editor del Core (sezione Post del pannello); il sito si costruisce da lì. Le bozze di Muse si pubblicano con l'auto-approvazione (default attiva). I social li fa Muse tramite l'iscrizione alla newsletter. Vedi `docs/POST-E-NEWSLETTER.md`.
 - Classificare ogni richiesta: Core / plugin esistente / nuovo plugin / personalizzazione locale. Contenuti, stile, testi e configurazione Trasys sono personalizzazione locale e restano qui.
 
 ## 1. Cosa si cambia qui

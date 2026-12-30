@@ -1,5 +1,7 @@
 name: Pubblica sito (cPanel)
-# main → build Astro + TPS Core + plugin → branch deploy-www → Git Version Control di cPanel → ~/trasys.it (www.trasys.it).
+# main → contenuti dal database del Core → build Astro + TPS Core + plugin → branch deploy-www → Git Version Control di cPanel → ~/trasys.it (www.trasys.it).
+# Contenuti (dal master upakk, 30/12/2026): i post e le pagine si costruiscono dal database dell'editor del Core (sezione Post),
+# con i Markdown del repository come ponte (sync). Se l'archivio sul server non è pronto si pubblica dai Markdown, con avviso.
 # Trasys non usa lo staging (decisione del titolare, 17/12/2026): il merge su main è la conferma.
 # Prima volta: workflow "TPS install" (database, cartella privata, cron), poi questo workflow.
 on:
@@ -19,7 +21,40 @@ env:
   REPO_DIR: repositories/trasys-www
   SITE_URL: https://www.trasys.it
 jobs:
+  contenuti:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: cpanel-trasys
+    outputs:
+      source: ${{ steps.src.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Contenuti dal database del Core
+        id: src
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+        run: |
+          set -uo pipefail
+          rc=0; bash scripts/content-from-server.sh content-export.json || rc=$?
+          case $rc in
+            0) echo "source=database" >> "$GITHUB_OUTPUT"; echo "### Contenuti: database del Core (sezione Post)" >> "$GITHUB_STEP_SUMMARY";;
+            3) echo "source=markdown" >> "$GITHUB_OUTPUT"; echo "### ⚠️ Contenuti: Markdown (archivio dei contenuti non pronto sul server)" >> "$GITHUB_STEP_SUMMARY";;
+            *) exit 1;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: steps.src.outputs.source == 'database'
+        with:
+          name: content-export
+          path: content-export.json
+          retention-days: 1
   build:
+    needs: contenuti
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -36,8 +71,43 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Test PHP
         run: sh scripts/test-php.sh
+      - uses: actions/download-artifact@v4
+        if: needs.contenuti.outputs.source == 'database'
+        with:
+          name: content-export
+          path: /tmp/content
+      - name: Sorgente dei contenuti
+        run: |
+          if [ "${{ needs.contenuti.outputs.source }}" = "database" ]; then
+            echo "TPS_CONTENT_SOURCE=export" >> "$GITHUB_ENV"; echo "TPS_CONTENT_EXPORT=/tmp/content/content-export.json" >> "$GITHUB_ENV"
+            echo "Contenuti: database del Core"
+          else echo "::warning::Contenuti: Markdown"; fi
       - name: Build di produzione
         run: npx astro build
+        env:
+          PUBLIC_DEPLOY_ENV: production
+          PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+          PUBLIC_INSTAGRAM_URL: ${{ vars.PUBLIC_INSTAGRAM_URL }}
+          PUBLIC_FACEBOOK_URL: ${{ vars.PUBLIC_FACEBOOK_URL }}
+          PUBLIC_TIKTOK_URL: ${{ vars.PUBLIC_TIKTOK_URL }}
+      - name: Passaggio al database — nessuna pagina persa
+        # Finché i Markdown restano nel repository: senza modifiche nell'editor il sito dal database deve essere identico a
+        # quello dai Markdown; con modifiche (post di Muse, correzioni) nessuna pagina indicizzata può sparire.
+        if: needs.contenuti.outputs.source == 'database'
+        run: |
+          set -euo pipefail
+          mv dist /tmp/dist-db
+          node scripts/content-removed.mjs /tmp/content/content-export.json
+          TPS_CONTENT_SOURCE=markdown npx astro build >/dev/null
+          mv dist /tmp/dist-md && mv /tmp/dist-db dist
+          edited=$(jq -r '.edited // 0' /tmp/content/content-export.json)
+          if [ "$edited" = "0" ]; then
+            node scripts/html-identity.mjs /tmp/dist-md dist || { echo "::error::Il sito dal database è diverso da quello dai Markdown: pubblicazione annullata."; exit 1; }
+          else
+            echo "Modifiche fatte nell'editor: $edited"
+            node scripts/pages-kept.mjs /tmp/dist-md dist | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          git checkout -- src/content
         env:
           PUBLIC_DEPLOY_ENV: production
           PUBLIC_SITE_URL: ${{ env.SITE_URL }}

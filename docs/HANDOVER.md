@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **Post, bozze e newsletter allineati al master (30/12/2026, master editor)**: guide dal database dell'editor (sezione Post), bozze di Muse con auto-approvazione (default attiva), pubblicazione automatica dal pannello ogni 10 minuti, newsletter con invio automatico delle nuove guide; social a Muse tramite iscrizione alla newsletter. Guida: `docs/POST-E-NEWSLETTER.md`. Prossimo passo (titolare): attivare il plugin newsletter, generare la chiave bozze per Muse, iscrivere Muse alla newsletter. Le "3 guide al giorno via Git" non si fanno più: le guide arrivano da Muse.
+
 > **Upgrade mirato 28/12/2026 (candidato, NON mergiato)**: social @trasys.it predefiniti, meta description homepage 141 caratteri, copertina fotografica per la guida automazione AI (via SVG), pagina Labs ampliata. Ricontrollo live: salute SEO 94/100, indicizzazione 18/22, GSC 124 impressioni/1 clic/pos. 39,0 (28 giorni al 27/12). Prossimo passo: CI verde, ok del titolare, merge (pubblica su www.trasys.it), verifica live e rimisura PageSpeed. Aperti: OG image col vecchio marchio (binario da rigenerare), PR master upakk #175 /preview con conflitti verso main da riconciliare prima del merge e della propagazione.
 
 > **API analytics, header personalizzato (25/12/2026, branch `fix/analytics-api-custom-header`, NON pubblicato)**: `Authorization` non arriva a PHP su questo hosting (401 con chiave valida da Muse e da curl del titolare; log cPanel senza errori, richieste presenti e PHP eseguito). Correzione approvata e mergiata nel master upakk (PR #173, merge `30f203a6`), propagata qui in PR: stessa chiave in `X-TPS-Analytics-Key`. Prossimo passo: CI verde, ok di Antonio, merge (pubblica su www.trasys.it), rotazione chiave parzialmente esposta in chat, nuovo connettore Muse con header personalizzato e verifica live `status`/`keywords`/`gsc-summary`.
@@ -21,7 +23,7 @@
 
 ## Da fare
 1. TPS Core con plugin SEO Manager (dashboard SEO e Analytics) installato su www.trasys.it, come su uPakk.
-2. Attività pianificata: 3 guide al giorno (branch `guide/AAAA-MM-GG` → PR → merge).
+2. ~~Attività pianificata: 3 guide al giorno via Git~~ — superata il 30/12/2026: le guide arrivano da Muse tramite le bozze dell'editor.
 3. SEO Autopilot periodico su trasys.it (Search Console via OpenSEO).
 4. La lista delle guide non ha paginazione né categorie: con 3 guide al giorno serve presto (modifica da proporre al tema nel master).
 

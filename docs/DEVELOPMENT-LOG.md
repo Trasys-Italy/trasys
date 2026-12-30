@@ -232,3 +232,11 @@
 - File dal master: public/preview, review-api/core/view, content-review, test, docs; integrazioni minime rbac/index(cookie path /)/operational-auth/view/release-package (unico PHP in dist: preview).
 - Import guide esistenti: backend/tools/review-import-guides.php + manifest 18 guide (16 pubblicate con ack, nessuna redistribuzione; 2 bozze 30/12 pending).
 - Newsletter: plugin newsletter non presente in Trasys (tps/plugins senza newsletter); attivazione da fare con plugin Core, nessuna lista inventata.
+
+## 30/12/2026 — Allineamento al master: post dall'editor, bozze di Muse, newsletter (master editor)
+- Richiesta del titolare: sistemare il sistema dei post di Trasys allineandolo al Core del master, compresa la newsletter. Base `main` @ `140747a` (PR #37), branch `allinea/post-editor-newsletter`.
+- **Bozze**: la PR #37 non rendeva usabile la sezione (azioni Approva/Richiedi modifiche/Impostazioni escluse dalle azioni ammesse e passate a `staffManage`, sezione senza dati). Corretto `backend/operational-auth.php` come nel master; copiati dal master `content-review.php`, `review-api-core.php`, `review-view.php`, test e guida (interruttori di PR master #182: auto-approvazione default attiva, avviso diretto a Muse default spento). Nuovo test `tests/review-wiring.php`.
+- **Post dal database**: `deploy.yml` con job `contenuti` (sync Markdown → database, export, build da export) e controlli HTML identico / nessuna pagina persa; nuovo workflow `contenuti-pubblica.yml` (richieste del pannello ogni 10 minuti). Script dal master: `content-export-md.mjs`, `content-from-server.sh` (percorsi Trasys), `content-removed.mjs`, `html-identity.mjs`, `pages-kept.mjs`. Prova locale: build da Markdown e da export **identiche** (117 file).
+- Tolti `backend/tools/review-import-guides.php` e `guides-import.json` (copia manuale delle guide, sostituita dalla sincronizzazione).
+- **Newsletter**: plugin `tps-newsletter-social` 0.2.1 dal master, adattatore `public/api/newsletter.php`, pagina `/newsletter/`, link nel footer, sezione privacy; invio automatico di ogni nuova guida dopo 2 ore. Prova locale: 16 guide registrate al primo giro, una guida nuova genera la campagna "Nuova guida: …". `release-package.sh` ammette `api/newsletter.php`.
+- Social affidati a Muse tramite l'iscrizione alla newsletter (decisione del titolare). Guida: `docs/POST-E-NEWSLETTER.md`.
