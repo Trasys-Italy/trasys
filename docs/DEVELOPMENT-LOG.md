@@ -240,3 +240,11 @@
 - Tolti `backend/tools/review-import-guides.php` e `guides-import.json` (copia manuale delle guide, sostituita dalla sincronizzazione).
 - **Newsletter**: plugin `tps-newsletter-social` 0.2.1 dal master, adattatore `public/api/newsletter.php`, pagina `/newsletter/`, link nel footer, sezione privacy; invio automatico di ogni nuova guida dopo 2 ore. Prova locale: 16 guide registrate al primo giro, una guida nuova genera la campagna "Nuova guida: …". `release-package.sh` ammette `api/newsletter.php`.
 - Social affidati a Muse tramite l'iscrizione alla newsletter (decisione del titolare). Guida: `docs/POST-E-NEWSLETTER.md`.
+
+## 2026-12-31 — Claude (master editor) — Allineamento al master: SEO Manager 0.7.0 con Google Analytics 4
+
+- Base `main` @ `f09d93c`, branch `claude/project-thread-1tgm2g`. Segnalazione upakk #183, PR master #184. Richiesta del titolare: aggiornare il master e tutti i siti TPS.
+- Copiati dal master senza modifiche: `tps/plugins/tps-seo-manager` (0.6.2 locale → 0.7.0), `backend/analytics-api-core.php`, `backend/analytics-api.php`, `backend/seo-oauth-return.php`, `public/api/ga4.php`, `tests/ga4-tag.php`.
+- Locali: `backend/site.php` (`langs`), caricamento dello script GA4 in `public/tps-avviso.js`, evento `tps:lead` in `src/views/Contatti.astro`, informativa privacy, `scripts/release-package.sh`, `tests/analytics-api.php`.
+- La misurazione è spenta alla pubblicazione: nessun cookie nuovo finché il titolare non la attiva.
+- Prossimo passo: ok del titolare, merge, collegamento della proprietà GA4.

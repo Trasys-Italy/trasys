@@ -3,18 +3,21 @@ declare(strict_types=1);
 /**
  * TPS Core — API di lettura Analytics/SEO (sola lettura).
  *
- * Espone a un client macchina (Muse) i dati aggregati già raccolti dal
+ * Espone a un client macchina (agenti AI: Muse, Claude) i dati aggregati già raccolti dal
  * plugin TPS SEO Manager nelle tabelle twc_p_tps_seo_manager_*: traffico dai
  * log, Search Console, indicizzazione, salute del sito, crawler, Bing e
  * PageSpeed. Nessuna scrittura sulle tabelle dati, nessun dato personale,
- * nessun contenuto dei lead. GA4 non è una fonte del plugin: la rotta
- * ga4-summary risponde not_configured finché non verrà collegata.
+ * nessun contenuto dei lead. GA4 (SEO Manager 0.7.0) si legge dai dati già
+ * raccolti: la rotta ga4-summary non chiama mai Google e risponde
+ * not_configured finché la proprietà non è collegata dal pannello.
  *
  * Autenticazione: stessa chiave in Authorization Bearer oppure in X-TPS-Analytics-Key;
  * lato server si conserva solo l'hash SHA-256 in analytics-api.json nella cartella privata dell'ambiente
  * (0600, fuori dal webroot, pattern meta-smm.json). La chiave si genera con
  * backend/tools/analytics-api-key.php e si mostra una sola volta.
- * Vedi docs/analytics-readonly-api.md.
+ * Host del sito e prefisso della chiave dalla definizione del sito (backend/site.php: slug,
+ * environments.<ambiente>.host), mai scritti nel Core. Portata nel master dalla scheda D1
+ * (Trasys, 20/12/2026). Vedi docs/tps/ANALYTICS-API.md.
  */
 final class TpsAnalyticsApi
 {
@@ -26,7 +29,28 @@ final class TpsAnalyticsApi
         private readonly ?PDO $pdo,
         private readonly string $privateDir,
         private readonly string $pluginDataDir,
+        private readonly ?string $siteHost = null,
     ) {}
+
+    /** Slug del sito (backend/site.php) con trattini → trattini bassi: prefisso della chiave e nome della fonte di status. */
+    public static function siteSlug(): string
+    {
+        try { return function_exists('webCoreSiteDefinition') ? str_replace('-', '_', (string)webCoreSiteDefinition()['slug']) : 'tps'; }
+        catch (Throwable) { return 'tps'; }
+    }
+
+    /** Host pubblico dell'ambiente corrente (production salvo WEB_CORE_ENVIRONMENT diverso), dalla definizione del sito. */
+    public static function defaultHost(): string
+    {
+        try {
+            if (!function_exists('webCoreSiteDefinition')) return '';
+            $env = defined('WEB_CORE_ENVIRONMENT') ? (string)WEB_CORE_ENVIRONMENT : 'production';
+            $envs = webCoreSiteDefinition()['environments'];
+            return (string)($envs[$env]['host'] ?? $envs['production']['host'] ?? '');
+        } catch (Throwable) { return ''; }
+    }
+
+    private function host(): string { return $this->siteHost ?? self::defaultHost(); }
 
     // ------------------------------------------------------------------ chiave
 
@@ -67,7 +91,7 @@ final class TpsAnalyticsApi
 
     public static function generateKey(): string
     {
-        return 'trasys_' . rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+        return self::siteSlug() . '_' . rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
     }
 
     /**
@@ -192,10 +216,6 @@ final class TpsAnalyticsApi
             $route = $query['route'] ?? 'status';
             if (!is_string($route) || !in_array($route, self::ROUTES, true)) {
                 return $this->error(400, 'bad_request', 'rotta non valida');
-            }
-            if ($route === 'ga4-summary') {
-                return $this->ok($this->envelope('google_analytics_4', null, 'not_configured',
-                    ['note' => 'GA4 non è collegato al TPS SEO Manager: nessun dato da leggere'], [], []));
             }
             if ($this->pdo === null) return $this->error(503, 'source_unavailable', 'fonte dati non disponibile');
             $period = $this->period($query, $now);
@@ -350,6 +370,8 @@ final class TpsAnalyticsApi
                         'not_found' => array_map(static fn(array $x): array => ['path' => (string)$x['path'], 'hits' => (int)$x['hits'],
                             'humans' => (int)$x['humans'], 'last_day' => (string)$x['last_day']], $r->notFound($p['from'], $p['to'], $limit)),
                     ], $cmp);
+            case 'ga4-summary':
+                return $this->ga4($r, $p, $limit, $compare, $cmp);
             case 'gsc-summary':
                 $totals = $r->gscTotals($p['from'], $p['to']);
                 if ($compare) $totals['previous'] = $r->gscTotals($p['pfrom'], $p['pto']);
@@ -381,8 +403,8 @@ final class TpsAnalyticsApi
                 $rows = $r->indexStatus();
                 if (isset($query['url'])) {
                     $url = $query['url'];
-                    if (!is_string($url) || parse_url($url, PHP_URL_HOST) !== 'www.trasys.it') {
-                        throw new InvalidArgumentException('url non valida: solo www.trasys.it');
+                    if (!is_string($url) || $this->host() === '' || parse_url($url, PHP_URL_HOST) !== $this->host()) {
+                        throw new InvalidArgumentException('url non valida: solo ' . ($this->host() ?: 'il sito'));
                     }
                     $rows = array_values(array_filter($rows, static fn(array $x): bool => $x['url'] === $url));
                 }
@@ -450,15 +472,47 @@ final class TpsAnalyticsApi
                     ]));
             case 'keywords':
                 $last = $r->gscLastDay();
-                $rows = $last === null ? [] : array_map(static fn(array $k): array => [
-                    'keyword' => (string)$k['keyword'], 'target' => (string)$k['target'], 'position' => $k['position'],
-                    'prev_position' => $k['prev'], 'impressions' => (int)$k['impressions'], 'clicks' => (int)$k['clicks'],
-                    'page' => (string)$k['page'], 'series' => $k['series'],
-                ], $r->keywordRanks($last, min(90, $p['days'])));
-                return $this->withProperty($this->envelope('search_console', $p, $this->statusFor($rows !== [], $last, $p),
+                // Senza dati Search Console l'elenco delle parole seguite resta leggibile (posizioni null): serve a chi
+                // sceglie le parole di una pagina nuova per evitare doppioni e pagine in concorrenza (operazione track).
+                $rows = array_map(static fn(array $k): array => [
+                    'keyword' => (string)$k['keyword'], 'target' => (string)$k['target'], 'created_at' => (string)($k['created_at'] ?? ''),
+                    'created_by' => (string)($k['created_by'] ?? ''), 'position' => $k['position'] ?? null,
+                    'prev_position' => $k['prev'] ?? null, 'impressions' => (int)($k['impressions'] ?? 0), 'clicks' => (int)($k['clicks'] ?? 0),
+                    'page' => (string)($k['page'] ?? ''), 'series' => $k['series'] ?? [],
+                ], $last === null ? $r->keywords() : $r->keywordRanks($last, min(90, $p['days'])));
+                return $this->withProperty($this->envelope('search_console', $p, $last === null ? ($rows === [] ? 'empty' : 'partial') : $this->statusFor($rows !== [], $last, $p),
                     ['last_data_date' => $last], [], $rows));
         }
         throw new InvalidArgumentException('rotta non valida');
+    }
+
+    /** GA4 dalle tabelle del SEO Manager (raccolta notturna): nessuna chiamata a Google da qui. */
+    private function ga4(TpsSeoReport $r, array $p, int $limit, bool $compare, ?array $cmp): array
+    {
+        $st = $this->pluginJson('ga4-state.json');
+        $last = $this->lastDay('ga4_days');
+        $connected = ($st['connected'] ?? false) === true;
+        if ($last === null && !$connected) {
+            return $this->envelope('google_analytics_4', $p, 'not_configured', ['last_data_date' => null,
+                'note' => 'GA4 non è collegato al TPS SEO Manager: nessun dato da leggere'], [], []);
+        }
+        $fresh = ['last_data_date' => $last, 'synced_at' => isset($st['synced_at']) ? str_replace(' ', 'T', (string)$st['synced_at']) . '+00:00' : null,
+            'synced_through' => $st['synced_through'] ?? null, 'connected' => $connected,
+            'note' => 'Solo visitatori che hanno accettato i cookie statistici. users = somma degli utenti giornalieri. Google elabora i dati in 24-48 ore'];
+        if ($last === null) return ['property' => (string)($st['property'] ?? '')] + $this->envelope('google_analytics_4', $p, 'empty', $fresh, [], []);
+        $totals = $r->ga4Totals($p['from'], $p['to']) + ['leads' => $r->ga4Leads($p['from'], $p['to'])];
+        if ($compare) $totals['previous'] = $r->ga4Totals($p['pfrom'], $p['pto']) + ['leads' => $r->ga4Leads($p['pfrom'], $p['pto'])];
+        $daily = [];
+        foreach ($r->ga4Daily($p['from'], $p['to']) as $day => $v) $daily[] = ['day' => $day] + $v;
+        // completezza misurata sulla raccolta: un giorno senza visite consenzienti non ha righe
+        $status = $this->statusFor($daily !== [], max($last, (string)($st['synced_through'] ?? '')), $p);
+        return ['property' => (string)($st['property'] ?? '')] + $this->envelope('google_analytics_4', $p, $status, $fresh, $totals, [
+            'daily' => $daily,
+            'channels' => $r->ga4Top('c', $p['from'], $p['to'], $limit),
+            'sources' => $r->ga4Top('s', $p['from'], $p['to'], $limit),
+            'landing_pages' => $r->ga4Top('l', $p['from'], $p['to'], $limit),
+            'events' => $r->ga4Events($p['from'], $p['to'], $limit),
+        ], $cmp);
     }
 
     /** Aggiunge la proprietà Search Console configurata, per confrontare endpoint e dashboard. */
@@ -470,6 +524,7 @@ final class TpsAnalyticsApi
     private function status(TpsSeoReport $r): array
     {
         $health = $this->pluginJson('health.json');
+        $ga4 = $this->pluginJson('ga4-state.json');
         $sources = [
             'server_log' => ['last_data_date' => $this->lastDay('daily')],
             'search_console' => ['last_data_date' => $r->gscLastDay(), 'property' => $this->property()],
@@ -477,7 +532,7 @@ final class TpsAnalyticsApi
             'site_health' => ['last_data_date' => isset($health['checked_at']) ? substr((string)$health['checked_at'], 0, 10) : null],
             'bing_webmaster' => ['last_data_date' => $this->lastDay('bing_days')],
             'pagespeed_insights' => ['last_data_date' => $this->lastDay('psi', 'run_at')],
-            'google_analytics_4' => ['last_data_date' => null, 'note' => 'GA4 non è collegato al TPS SEO Manager'],
+            'google_analytics_4' => ['last_data_date' => $this->lastDay('ga4_days'), 'connected' => ($ga4['connected'] ?? false) === true, 'synced_at' => $ga4['synced_at'] ?? null],
         ];
         foreach ($sources as $name => &$s) {
             $s = ['configured' => $s['last_data_date'] !== null] + $s;
@@ -492,7 +547,7 @@ final class TpsAnalyticsApi
         } catch (Throwable) {
         }
         $any = array_filter($sources, static fn(array $s): bool => $s['configured']);
-        return $this->envelope('trasys_analytics', null, $any ? 'complete' : 'not_configured',
+        return $this->envelope(self::siteSlug() . '_analytics', null, $any ? 'complete' : 'not_configured',
             ['note' => 'ultimo giorno con dati per fonte'], ['routes' => self::ROUTES], ['sources' => $sources, 'last_runs' => $runs]);
     }
 

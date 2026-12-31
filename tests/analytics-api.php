@@ -1,24 +1,29 @@
 <?php
 declare(strict_types=1);
 /** Test API di lettura Analytics/SEO: auth, metodi, parametri, busta, rotte sui dati aggregati (SQLite). */
+require __DIR__ . '/../backend/site-config.php';
 require __DIR__ . '/../backend/analytics-api-core.php';
 require __DIR__ . '/../tps/plugins/tps-seo-manager/src/Db.php';
 require __DIR__ . '/../tps/plugins/tps-seo-manager/src/SiteHealth.php';
 require __DIR__ . '/../tps/plugins/tps-seo-manager/src/Report.php';
+
+// Host e prefisso della chiave dalla definizione del sito (backend/site.php): il test vale per ogni Template.
+$H = webCoreSiteDefinition()['environments']['production']['host'];
+$P = str_replace('-', '_', webCoreSiteDefinition()['slug']) . '_';
 
 function apiCheck(bool $valid, string $test): void
 {
     if (!$valid) throw new RuntimeException($test);
 }
 
-$base = sys_get_temp_dir() . '/trasys-analytics-api-test-' . bin2hex(random_bytes(4));
+$base = sys_get_temp_dir() . '/tps-analytics-api-test-' . bin2hex(random_bytes(4));
 $private = $base . '/private';
 $pluginData = $private . '/plugin-data/tps-seo-manager';
 mkdir($pluginData, 0700, true);
-file_put_contents($pluginData . '/settings.json', json_encode(['property' => 'sc-domain:trasys.it']));
+file_put_contents($pluginData . '/settings.json', json_encode(['property' => 'sc-domain:example.test']));
 file_put_contents($pluginData . '/health.json', json_encode([
-    'checked_at' => '2026-12-18 03:00:00', 'pages' => 20, 'urls' => ['https://www.trasys.it/'],
-    'issues' => ['desc_missing' => [['url' => 'https://www.trasys.it/guide/', 'detail' => '']]],
+    'checked_at' => '2026-12-18 03:00:00', 'pages' => 20, 'urls' => ['https://' . $H . '/'],
+    'issues' => ['desc_missing' => [['url' => 'https://' . $H . '/guide/', 'detail' => '']]],
     'counts' => ['desc_missing' => 1],
 ]));
 
@@ -35,16 +40,16 @@ $db->put('bots', ['day' => '2026-12-18', 'bot' => 'Google'], ['hits' => 30, 'pag
 $db->put('gsc_days', ['day' => '2026-12-16'], ['clicks' => 10, 'impressions' => 200, 'position' => 8.5]);
 $db->put('gsc_days', ['day' => '2026-12-17'], ['clicks' => 12, 'impressions' => 220, 'position' => 8.0]);
 $pdo->exec("INSERT INTO twc_p_tps_seo_manager_gsc_rows (day,query,page,clicks,impressions,position) VALUES
-    ('2026-12-17','automazione processi pmi','https://www.trasys.it/guide/',5,100,7.5),
-    ('2026-12-17','sito web aziendale costi','https://www.trasys.it/guide/',2,80,12.0)");
+    ('2026-12-17','automazione processi pmi','https://$H/guide/',5,100,7.5),
+    ('2026-12-17','sito web aziendale costi','https://$H/guide/',2,80,12.0)");
 $db->put('gsc_dims', ['day' => '2026-12-17', 'dim' => 'device', 'val' => 'MOBILE'], ['clicks' => 7, 'impressions' => 150, 'position' => 8.0]);
-$db->put('gsc_index', ['uh' => sha1('https://www.trasys.it/')], [
-    'url' => 'https://www.trasys.it/', 'verdict' => 'PASS', 'coverage' => 'Inviata e indicizzata',
-    'last_crawl' => '2026-12-15', 'google_canonical' => 'https://www.trasys.it/', 'checked_at' => '2026-12-17 04:00:00',
+$db->put('gsc_index', ['uh' => sha1('https://' . $H . '/')], [
+    'url' => 'https://' . $H . '/', 'verdict' => 'PASS', 'coverage' => 'Inviata e indicizzata',
+    'last_crawl' => '2026-12-15', 'google_canonical' => 'https://' . $H . '/', 'checked_at' => '2026-12-17 04:00:00',
 ]);
 $db->put('bing_days', ['day' => '2026-12-17'], ['clicks' => 3, 'impressions' => 40]);
 $pdo->exec("INSERT INTO twc_p_tps_seo_manager_psi (url,run_at,perf,seo,a11y,bp,lcp,cls,tbt,fcp,device)
-    VALUES ('https://www.trasys.it/','2026-12-15 03:00:00',88,95,90,92,2.1,0.01,120,1.4,'mobile')");
+    VALUES ('https://$H/','2026-12-15 03:00:00',88,95,90,92,2.1,0.01,120,1.4,'mobile')");
 $db->logRun('gsc', true, 'Search Console 2026-12-13 → 2026-12-18: 2 giorni, 3 righe ricerca/pagina', '2026-12-18 03:10:00');
 
 $now = (new DateTimeImmutable('2026-12-19 10:30:00', new DateTimeZone('Europe/Rome')))->getTimestamp();
@@ -106,7 +111,7 @@ apiCheck(TpsAnalyticsApi::apiKeyHeader([], []) === '', 'apiKeyHeader assente');
 $res = $api->handle('GET', ['route' => 'status'], $auth, '203.0.113.3', $now);
 apiCheck($res['code'] === 200 && $res['body']['data_status'] === 'complete', 'status ok');
 $sources = $res['body']['rows']['sources'];
-apiCheck($sources['search_console']['configured'] === true && $sources['search_console']['last_data_date'] === '2026-12-17' && $sources['search_console']['property'] === 'sc-domain:trasys.it', 'status GSC proprietà e freschezza');
+apiCheck($sources['search_console']['configured'] === true && $sources['search_console']['last_data_date'] === '2026-12-17' && $sources['search_console']['property'] === 'sc-domain:example.test', 'status GSC proprietà e freschezza');
 apiCheck($sources['google_analytics_4']['configured'] === false, 'status GA4 non configurato');
 apiCheck($res['body']['rows']['last_runs'][0]['job'] === 'gsc' && str_contains($res['body']['rows']['last_runs'][0]['message'], 'righe'), 'status ultimo run con dettaglio job');
 
@@ -118,17 +123,32 @@ apiCheck($res['body']['compare_period']['to'] === '2026-12-16' && $res['body']['
 // Search Console: riepilogo, query, pagine, query di pagina.
 $res = $api->handle('GET', ['route' => 'gsc-summary', 'from' => '2026-12-16', 'to' => '2026-12-18'], $auth, '203.0.113.3', $now);
 apiCheck($res['body']['totals']['clicks'] === 22 && $res['body']['data_status'] === 'partial', 'gsc-summary totali e freschezza');
-apiCheck($res['body']['property'] === 'sc-domain:trasys.it', 'gsc-summary proprietà');
+apiCheck($res['body']['property'] === 'sc-domain:example.test', 'gsc-summary proprietà');
 $res = $api->handle('GET', ['route' => 'gsc-queries', 'from' => '2026-12-17', 'to' => '2026-12-17', 'limit' => '1'], $auth, '203.0.113.3', $now);
-apiCheck(count($res['body']['rows']) === 1 && $res['body']['rows'][0]['key'] === 'automazione processi pmi' && $res['body']['property'] === 'sc-domain:trasys.it' && $res['body']['freshness']['last_data_date'] === '2026-12-17', 'gsc-queries limit, proprietà e freschezza');
-$res = $api->handle('GET', ['route' => 'gsc-page-queries', 'page' => 'https://www.trasys.it/guide/', 'from' => '2026-12-17', 'to' => '2026-12-17'], $auth, '203.0.113.3', $now);
+apiCheck(count($res['body']['rows']) === 1 && $res['body']['rows'][0]['key'] === 'automazione processi pmi' && $res['body']['property'] === 'sc-domain:example.test' && $res['body']['freshness']['last_data_date'] === '2026-12-17', 'gsc-queries limit, proprietà e freschezza');
+$res = $api->handle('GET', ['route' => 'gsc-page-queries', 'page' => 'https://' . $H . '/guide/', 'from' => '2026-12-17', 'to' => '2026-12-17'], $auth, '203.0.113.3', $now);
 apiCheck(count($res['body']['rows']) === 2, 'gsc-page-queries');
 $res = $api->handle('GET', ['route' => 'gsc-page-queries', 'from' => '2026-12-17', 'to' => '2026-12-17'], $auth, '203.0.113.3', $now);
 apiCheck($res['code'] === 400, 'gsc-page-queries senza page 400');
 
+// Parole chiave seguite: con dati Search Console posizione e pagina obiettivo; senza dati l'elenco resta leggibile
+// (serve alla scelta delle parole di una pagina nuova, operazione track).
+$pdo->exec("INSERT INTO twc_p_tps_seo_manager_keywords (keyword, target, created_at, created_by) VALUES ('automazione processi pmi', '/guide/', '2026-12-10 10:00:00', 'claude')");
+$res = $api->handle('GET', ['route' => 'keywords'], $auth, '203.0.113.3', $now);
+apiCheck($res['code'] === 200 && $res['body']['rows'][0]['keyword'] === 'automazione processi pmi' && $res['body']['rows'][0]['target'] === '/guide/'
+    && $res['body']['rows'][0]['created_by'] === 'claude' && $res['body']['rows'][0]['impressions'] === 100, 'keywords con Search Console');
+$pdo2k = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$dbk = new TpsSeoDb($pdo2k, static fn(string $n): string => 'twc_p_tps_seo_manager_' . $n);
+TpsSeoDb::migrate1($pdo2k, static fn(string $n): string => 'twc_p_tps_seo_manager_' . $n);
+foreach (['migrate2', 'migrate3'] as $mg) if (method_exists('TpsSeoDb', $mg)) TpsSeoDb::$mg($pdo2k, static fn(string $n): string => 'twc_p_tps_seo_manager_' . $n);
+$pdo2k->exec("INSERT INTO twc_p_tps_seo_manager_keywords (keyword, target, created_at, created_by) VALUES ('fileja', '/ricette/fileja/', '2026-12-10 10:00:00', 'claude')");
+$resk = (new TpsAnalyticsApi($pdo2k, $private, $pluginData))->handle('GET', ['route' => 'keywords'], $auth, '203.0.113.3', $now);
+apiCheck($resk['code'] === 200 && $resk['body']['data_status'] === 'partial' && $resk['body']['rows'][0]['keyword'] === 'fileja'
+    && $resk['body']['rows'][0]['position'] === null && $resk['body']['rows'][0]['target'] === '/ricette/fileja/', 'keywords senza Search Console: elenco leggibile ' . json_encode($resk['body']));
+
 // Indicizzazione, salute, crawler, Bing, PageSpeed, opportunità, GA4.
-$res = $api->handle('GET', ['route' => 'indexing', 'url' => 'https://www.trasys.it/'], $auth, '203.0.113.3', $now);
-apiCheck($res['body']['rows'][0]['verdict'] === 'PASS' && $res['body']['property'] === 'sc-domain:trasys.it', 'indexing con proprietà');
+$res = $api->handle('GET', ['route' => 'indexing', 'url' => 'https://' . $H . '/'], $auth, '203.0.113.3', $now);
+apiCheck($res['body']['rows'][0]['verdict'] === 'PASS' && $res['body']['property'] === 'sc-domain:example.test', 'indexing con proprietà');
 $res = $api->handle('GET', ['route' => 'indexing', 'url' => 'https://example.com/'], $auth, '203.0.113.3', $now);
 apiCheck($res['code'] === 400, 'indexing url fuori dominio 400');
 $res = $api->handle('GET', ['route' => 'health'], $auth, '203.0.113.3', $now);
@@ -143,6 +163,26 @@ $res = $api->handle('GET', ['route' => 'opportunities', 'from' => '2026-12-17', 
 apiCheck($res['code'] === 200 && array_key_exists('striking_distance', $res['body']['rows']), 'opportunities');
 $res = $api->handle('GET', ['route' => 'ga4-summary'], $auth, '203.0.113.3', $now);
 apiCheck($res['code'] === 200 && $res['body']['data_status'] === 'not_configured', 'ga4 not_configured');
+// GA4 collegato ma senza dati: empty; con dati: totali, contatti, righe e freschezza.
+$ga4 = ['route' => 'ga4-summary', 'from' => '2026-12-17', 'to' => '2026-12-17', 'compare' => 'previous'];
+$ga4State = ['property' => '123456789', 'connected' => true, 'synced_at' => '2026-12-19 02:10:00', 'synced_through' => '2026-12-18'];
+file_put_contents($pluginData . '/ga4-state.json', json_encode($ga4State));
+TpsSeoDb::ensure5($pdo, $table); TpsSeoDb::ensure5($pdo, $table);
+$res = $api->handle('GET', $ga4, $auth, '203.0.113.5', $now);
+apiCheck($res['body']['data_status'] === 'empty' && $res['body']['rows'] === [] && $res['body']['freshness']['connected'] === true, 'ga4 collegato senza dati: empty');
+$db->put('ga4_days', ['day' => '2026-12-17'], ['sessions' => 10, 'users' => 8, 'new_users' => 5, 'engaged' => 6, 'engagement_sec' => 300, 'key_events' => 2]);
+$pdo->exec("INSERT INTO {$table('ga4_rows')} (day,kind,k,sessions,users,engaged,events,key_events) VALUES
+    ('2026-12-17','c','Organic Search',7,6,5,0,2),('2026-12-17','s','google / organic',7,6,5,0,2),
+    ('2026-12-17','l','/contatti/',3,2,2,0,1),('2026-12-17','e','generate_lead',0,0,0,2,2)");
+$res = $api->handle('GET', $ga4, $auth, '203.0.113.5', $now);
+$b = $res['body'];
+apiCheck($b['source'] === 'google_analytics_4' && $b['property'] === '123456789' && $b['data_status'] === 'complete' && $b['period']['from'] === '2026-12-17' && isset($b['generated_at']), 'ga4 busta ' . json_encode($b));
+apiCheck($b['totals']['sessions'] === 10 && $b['totals']['leads']['generate_lead'] === 2 && $b['totals']['previous']['sessions'] === 0, 'ga4 totali');
+apiCheck($b['rows']['channels'][0]['key'] === 'Organic Search' && $b['rows']['landing_pages'][0]['key'] === '/contatti/' && $b['rows']['events'][0]['lead'] === true && count($b['rows']['daily']) === 1, 'ga4 righe');
+apiCheck($b['freshness']['last_data_date'] === '2026-12-17' && $b['freshness']['synced_at'] === '2026-12-19T02:10:00+00:00' && $b['freshness']['synced_through'] === '2026-12-18', 'ga4 freschezza');
+apiCheck($api->handle('GET', ['to' => '2026-12-19'] + $ga4, $auth, '203.0.113.5', $now)['body']['data_status'] === 'partial', 'ga4 periodo oltre la raccolta: partial');
+apiCheck($api->handle('GET', ['route' => 'status'], $auth, '203.0.113.5', $now)['body']['rows']['sources']['google_analytics_4']['configured'] === true, 'status GA4 configurato');
+apiCheck($api->handle('GET', $ga4, 'Bearer ' . str_repeat('x', 40), '203.0.113.6', $now)['code'] === 401, 'ga4 senza chiave valida: 401');
 
 // Periodo vuoto: empty, nessun numero inventato.
 $res = $api->handle('GET', ['route' => 'traffic', 'from' => '2025-01-01', 'to' => '2025-01-31'], $auth, '203.0.113.3', $now);
@@ -186,7 +226,7 @@ apiCheck(count(tpsSeoAnalyticsKeys($manager) ?? []) === 2, 'pannello: stato chia
 
 // UI tecnica: riquadro API con stato e pulsanti, hash mai in pagina.
 $html = tpsSeoTechnical($manager);
-apiCheck(str_contains($html, 'API di lettura per Muse') && str_contains($html, 'Ruota la chiave API')
+apiCheck(str_contains($html, 'API di lettura per gli agenti (Muse, Claude)') && str_contains($html, 'Ruota la chiave API')
     && str_contains($html, 'Revoca le chiavi API') && str_contains($html, 'test0002'), 'pannello: riquadro chiave API');
 apiCheck(!str_contains($html, hash('sha256', $key2)), 'pannello: hash non mostrato');
 apiCheck(str_contains($html, 'name="csrf" value="csrf-test"') && str_contains($html, 'name="current_password"')
@@ -199,9 +239,9 @@ apiCheck(str_contains($html, 'name="csrf" value="csrf-test"') && str_contains($h
 // finché non viene chiusa o scade il TTL. Hash 0600, rotazione mantiene la precedente.
 unset($_SESSION['seo_analytics_key_once']);
 $msg = tpsSeoTechAction($manager, 'seo_analytics_key_generate', []);
-apiCheck(!str_contains($msg, 'trasys_'), 'pannello: chiave fuori dal notice generico');
+apiCheck(!str_contains($msg, $P), 'pannello: chiave fuori dal notice generico');
 $panelKey = (string)($_SESSION['seo_analytics_key_once']['key'] ?? '');
-apiCheck(preg_match('/^trasys_[A-Za-z0-9_-]{40,}$/D', $panelKey) === 1, 'pannello: chiave nello slot di sessione');
+apiCheck(preg_match('/^' . preg_quote($P, '/') . '[A-Za-z0-9_-]{40,}$/D', $panelKey) === 1, 'pannello: chiave nello slot di sessione');
 // GET dopo redirect: chiave visibile nel riquadro, campo readonly, ID distinto.
 $html = tpsSeoTechnical($manager);
 apiCheck(str_contains($html, 'Chiave API da copiare ora') && str_contains($html, '>' . $panelKey . '</textarea>')
@@ -240,7 +280,7 @@ apiCheck($res['code'] === 503 && $res['body']['error']['code'] === 'not_configur
 // Generazione da zero dopo revoca (primo collegamento di Antonio) e chiusura esplicita.
 $msg = tpsSeoTechAction($manager, 'seo_analytics_key_generate', []);
 $panelKey2 = (string)($_SESSION['seo_analytics_key_once']['key'] ?? '');
-apiCheck(preg_match('/^trasys_[A-Za-z0-9_-]{40,}$/D', $panelKey2) === 1
+apiCheck(preg_match('/^' . preg_quote($P, '/') . '[A-Za-z0-9_-]{40,}$/D', $panelKey2) === 1
     && count(TpsAnalyticsApi::loadKeys($private)) === 1, 'pannello: prima generazione dopo revoca');
 $html = tpsSeoTechnical($manager);
 apiCheck(str_contains($html, '1 chiave/i attiva/e') && str_contains($html, '>' . $panelKey2 . '</textarea>'),

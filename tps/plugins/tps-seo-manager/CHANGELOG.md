@@ -1,15 +1,36 @@
 # Changelog — TPS SEO Manager
 
-## Allineamento locale al core 0.6.2 — 21/12/2026
+## 0.7.0 — 31/12/2026
 
-- Audit email: errori 5xx divisi per codice e percorso (tabella `server_errors`, schema 4); il 503 dell'endpoint analytics senza chiave è «atteso» e non fa scattare «Da guardare». Overlay locali invariati.
+- **Google Analytics 4** (segnalazione #183), nuovo riquadro nel pannello tecnico → SEO Manager:
+  - collegamento in sola lettura (`analytics.readonly`) con OAuth 2.0 o account di servizio; si può riusare quello di Search Console senza incollare di nuovo il JSON;
+  - campo con l'ID numerico della proprietà; password e Authenticator per collegare, cambiare, scollegare; credenziali cifrate nella cartella privata (0600); collegamenti e scollegamenti nel registro dei lavori;
+  - raccolta notturna con una sola chiamata alla Data API (sessioni, utenti, canali, sorgente/mezzo, pagine di ingresso, interazione, eventi); il primo giro scarica un anno; il comando manuale non richiama Google prima di 10 minuti;
+  - i parametri degli indirizzi non si salvano; cambiando proprietà i dati della precedente si cancellano.
+- **Analytics → Google Analytics**: nuova scheda con contatti, canali, sorgenti, pagine di ingresso ed eventi.
+- **Misurazione sul sito** in Basic Consent Mode, spenta finché non la si attiva: `public/api/ga4.php` e `assets/ga4-consent.js`. Prima di «Accetta» nessuna richiesta a Google; solo in produzione. Eventi: `generate_lead`, `click_phone`, `click_email`, `click_whatsapp`.
+- Rotta `ga4-summary` dell'API di lettura con dati veri (`backend/analytics-api-core.php`).
+- **Riportate dal sito Trasys** le differenze locali, così tutti i siti usano lo stesso plugin: nome del sito al posto di «uPakk» nei testi (`brand` o `project` in `backend/site.php`), lingue del sito da `langs`, adozione della chiave IndexNow già pubblicata, blocco delle letture contemporanee del log.
+- Tabelle nuove `ga4_days` e `ga4_rows` (schema 5), create al bisogno e fuori dalle transazioni: MySQL chiude la transazione a ogni `CREATE TABLE`.
 
-## Allineamento locale al core 0.6.1 — 20/12/2026
+## 0.6.4 — 22/12/2026
 
-- Plugin riallineato a `Trasys-Italy/upakk` 0.6.1 (audit giornaliero email 01:00 Europe/Rome via `$tps->mailAdmin()`, accessi totali hits, OAuth Search Console).
-- Overlay locali preservati: API di lettura Analytics/SEO con chiave dal pannello, default lingue `it`, adozione file chiave IndexNow, lock lettura log, campo chiave CSP-safe.
-- Runtime Core: `mailAdmin()` (Runtime 1.7) aggiunto.
+- **API di lettura per gli agenti (Muse, Claude)**: nel pannello tecnico → SEO Manager il nuovo riquadro genera, ruota e revoca la chiave Bearer dell'endpoint del Core `backend/analytics-api.php`. Genera e revoca chiedono la riautenticazione.
+  - La chiave si vede una sola volta, intera, in un campo a tutta larghezza con pulsante «Copia la chiave». Stile e script sono negli asset del plugin (`assets/seo.css`, `assets/seo-key.js`), compatibili con la CSP del pannello.
+  - Resta in sessione per 10 minuti; sul server resta solo l'hash. L'«ID chiave» indicato nel riquadro non è la chiave.
+- Portato da Trasys (scheda D1, 0.5.8) con host del sito e prefisso della chiave presi da `backend/site.php`.
 
+## 0.6.3 — 22/12/2026
+
+- **Servizio `seo.keywords`** per gli altri componenti: `list` (parole seguite) e `track` (seguire parole per una pagina).
+- Lo usa la nuova operazione `track` delle richieste all'editor del Core: quando Claude crea o aggiorna una pagina, le parole chiave scelte entrano nella dashboard SEO nella stessa transazione, con autore `claude`.
+- Regole di `track`: parola nuova aggiunta; parola già seguita senza pagina collegata alla pagina indicata; parola già seguita per un'altra pagina **non cambiata** e restituita come conflitto.
+- Normalizzazione di parole e pagina obiettivo in un solo punto (`TpsSeoManager::normalizeKeyword()` e `normalizeTarget()`), usata anche dal modulo «Aggiungi» del pannello: comportamento invariato.
+
+## 0.6.2 — 21/12/2026
+
+- **Audit email: errori 5xx divisi per codice e percorso.** Nuova tabella `server_errors` (schema 4, creata al bisogno): ogni risposta 5xx del log si registra per giorno, codice HTTP e percorso senza query string. Nell'email, sotto gli accessi totali, compaiono i principali percorsi in errore con conteggi.
+- Il **503 dell'endpoint analytics** (`/backend/analytics-api.php`, chiave non ancora generata) è etichettato «atteso» e non fa scattare l'avviso «Da guardare»; gli altri 5xx restano segnalati.
 
 ## 0.6.1 — 18/12/2026
 
