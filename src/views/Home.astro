@@ -4,6 +4,7 @@
 import Base from '@edomea/tps-theme/layouts/Base.astro';
 import { postsFor } from '@edomea/tps-theme/lib/content';
 import { type Lang, href, alternates, dateIn } from '../i18n/config';
+import NewsletterBox from '../components/NewsletterBox.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const page = (id: string) => href(lang, 'page', id);
@@ -267,6 +268,9 @@ const projects = ['Edomea', 'IperNatura', 'Fotovoltaico Pro', 'uPakk'];
       </section>
     )}
 
+    <!-- Newsletter: compare solo con il plugin acceso -->
+    <div class="hm-wrap hm-newsletter"><NewsletterBox lang={lang} source="home" /></div>
+
     <!-- Chi siamo -->
     <section id="chi-siamo" class="hm-band hm-band-soft" aria-labelledby="chi-siamo-titolo">
       <div class="hm-wrap hm-section">
@@ -442,6 +446,8 @@ const projects = ['Edomea', 'IperNatura', 'Fotovoltaico Pro', 'uPakk'];
   .hm-subcard h3 a:hover { color: var(--hm-blue); }
   .hm-subcard p { margin: 0; color: var(--hm-muted); line-height: 1.58; font-size: 0.96rem; }
   .hm-center { text-align: center; margin: 36px 0 0; }
+
+  .hm-newsletter :global(.nlb) { margin-bottom: clamp(48px, 7vw, 88px); }
 
   /* Metodo */
   .hm-band { background: radial-gradient(ellipse at 100% 0%, rgba(18, 183, 149, 0.1), transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(109, 79, 194, 0.09), transparent 55%), #fbfdff; border-block: 1px solid var(--hm-line); }
