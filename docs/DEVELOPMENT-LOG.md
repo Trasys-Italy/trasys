@@ -302,3 +302,8 @@
 - Base: `main` @ `80c8030`, branch `claude/project-thread-xnxq0q`, PR #50. Segnalazione upakk#199.
 - Tema 0.6.4 in `vendor/tps/` (impronta in `ci.yml` e `deploy.yml`), `tps-seo-manager` 0.8.1 identico al master, testo del titolare in `newsletter.article`, informativa privacy (memoria «già iscritto», evento di iscrizione).
 - Prove in locale: 16 articoli su 16 con un solo modulo, test PHP; iscrizione, conferma, cancellazione, consenso GA4 accettato e rifiutato a 1280 e 390 px con posta simulata. Non provato sul server né con Turnstile acceso.
+
+## 01/01/2027 — Link interni a /aree-servite/
+- Base `main` @ `80c8030`, ramo `claude/project-thread-xj3vbk`. Riprende la parte locale della PR #48, annullata su `main`.
+- `/aree-servite/` era già collegata dal footer di ogni pagina e dal testo di Servizi, Servizi offerti, Contatti e delle tre pagine servizio. Aggiunto il link nel testo di homepage, Chi siamo e landing 200 €.
+- Prove: build di produzione in locale.

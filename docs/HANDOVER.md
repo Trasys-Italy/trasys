@@ -1,6 +1,8 @@
 # HANDOVER — sito Trasys
 
-> **Riquadro newsletter a fine articolo (01/01/2027, ramo `claude/project-thread-xnxq0q`, PR #50, NON pubblicato)**: dal master, tema 0.6.4 e SEO Manager 0.8.1; informativa aggiornata. Prossimo passo: ok del titolare, unire le PR del master (#198, #201), poi questa (pubblica su www.trasys.it); verificare online un articolo e un'iscrizione vera.
+> **Riquadro newsletter a fine articolo (01/01/2027, ramo `claude/project-thread-xnxq0q`, PR #50, pubblicazione approvata dal titolare il 01/01/2027)**: dal master, tema 0.6.4 e SEO Manager 0.8.1; informativa aggiornata. Prossimo passo: ok del titolare, unire le PR del master (#198, #201), poi questa (pubblica su www.trasys.it); verificare online un articolo e un'iscrizione vera.
+
+> **Link a `/aree-servite/` (01/01/2027, ramo `claude/project-thread-xj3vbk`, pubblicazione approvata dal titolare il 01/01/2027)**: link nel testo di homepage, Chi siamo e landing 200 € (segnalazione upakk #197). Sostituisce la PR #48, finita su `main` per errore e annullata con `80c8030`; il SEO Manager è nella PR #50. Prossimo passo: ok del titolare e unione (pubblica); poi in Search Console inviare di nuovo la sitemap e chiedere l'indicizzazione di `/aree-servite/`.
 
 > **Newsletter 0.3.0 e tema 0.6.3 (01/01/2027, ramo `claude/project-thread-eug3sl`, PR #47, pubblicazione approvata dal titolare)**: dal master, eliminazione dopo 30 giorni delle iscrizioni mai confermate, elenco degli iscritti nel pannello con reinvio della conferma e cancellazione dalla riga; «Cancellati quando vuoi» nel riquadro del sito con conferma via email. Tolto l'adattamento temporaneo della favicon, ora nel tema. Contiene anche AntiSpam 1.1.0 e Foto 0.2.0. Prossimo passo: dopo la pubblicazione, Foto → «Controlla le pagine adesso».
 
