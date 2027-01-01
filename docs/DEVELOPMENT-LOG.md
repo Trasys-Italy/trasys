@@ -302,3 +302,8 @@
 - Con questa versione la velocità si misura sulle sezioni di Trasys (`/blog/`) e sulle pagine più viste; prima cercava pagine di uPakk.
 - `/aree-servite/` era già collegata dal footer di ogni pagina e dal testo di Servizi, Servizi offerti, Contatti e delle tre pagine servizio. Aggiunto il link nel testo di homepage, Chi siamo e landing 200 €.
 - Prove: test PHP e build di produzione in locale (34 pagine, 30 URL in sitemap, nessuno in `/guide/`); homepage guardata su computer e telefono.
+
+## 01/01/2027 — Riquadro newsletter in fondo agli articoli, dal master
+- Base: ramo `claude/project-thread-xj3vbk` @ `1bfbc82`, branch `claude/project-thread-xnxq0q`, PR #. Segnalazione upakk#199.
+- Tema 0.6.4 in `vendor/tps/` (impronta in `ci.yml` e `deploy.yml`), `tps-seo-manager` 0.8.1 identico al master, testo del titolare in `newsletter.article`, informativa privacy (memoria «già iscritto», evento di iscrizione).
+- Prove in locale: 16 articoli su 16 con un solo modulo, iscrizione, conferma, cancellazione, consenso GA4 accettato e rifiutato, 1280 e 390 px, posta simulata. Non provato sul server né con Turnstile acceso.
