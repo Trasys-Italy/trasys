@@ -5,7 +5,7 @@ declare(strict_types=1);
  *
  * Correzioni applicate alla pagina pubblicata (file statico), in modo reversibile e registrato:
  *  - img_alt: alt descrittivo dal titolo della pagina o dal nome file ripulito (mai keyword stuffing);
- *  - img_dims: width/height reali del file (niente CLS);
+ *  - img_dims: width/height reali del file, SVG compresi (niente CLS);
  *  - lcp_lazy / lcp_priority: prima foto grande eager + fetchpriority="high";
  *  - offscreen_eager: loading="lazy" + decoding="async";
  *  - heavy / oversized / no_modern: variante WebP ridimensionata e compressa accanto all'originale
@@ -13,7 +13,7 @@ declare(strict_types=1);
  * Non correggibili in sicurezza dal plugin: broken_img / broken_source (il file manca: va ricaricato
  * o va cambiato il riferimento nell'editor) — il pulsante lo spiega invece di inventare una foto.
  * Le pagine statiche vengono sovrascritte a ogni pubblicazione: la correzione automatica
- * (preabilitata, disattivabile) le riapplica a ogni controllo notturno.
+ * (spenta all'inizio, si attiva nelle Impostazioni) le riapplica a ogni controllo notturno.
  */
 final class TpsImgFixer
 {
@@ -80,9 +80,9 @@ final class TpsImgFixer
                 return [self::setAttr($tag, 'alt', $alt), 'Alt aggiunto: "' . $alt . '".'];
             case 'img_dims':
                 $local = (new TpsImgAudit($this->docroot, $this->host))->local($img);
-                $info = $local ? @getimagesize($local) : false;
-                if (!$info) return [$tag, 'Dimensioni del file non leggibili: correzione non applicata.'];
-                [$w, $h] = [(int)$info[0], (int)$info[1]];
+                $dims = $local ? TpsImgAudit::dimensions($local) : null;
+                if (!$dims) return [$tag, 'Dimensioni del file non leggibili: correzione non applicata.'];
+                [$w, $h] = $dims;
                 $attrW = preg_match('/\bwidth\s*=\s*"(\d+)"/i', $tag, $m) ? (int)$m[1] : 0;
                 if ($attrW > 0 && $w > 0) { $h = max(1, (int)round($attrW * $h / $w)); $w = $attrW; }
                 $t = self::setAttr(self::setAttr($tag, 'width', (string)$w), 'height', (string)$h);
