@@ -39,5 +39,5 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: sodium, zip, curl, mbstring
+          extensions: sodium, zip, pdo_sqlite, curl, mbstring, gd
       - run: sh scripts/test-php.sh

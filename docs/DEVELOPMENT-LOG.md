@@ -281,3 +281,8 @@
 
 ## 01/01/2027 — Voce «Blog» nel menu e nel footer
 - Richiesta del titolare. Solo `src/i18n/locales/it.json`: etichette di navigazione. Indirizzi, titolo e H1 di `/blog/` invariati. Controllato in locale su computer e telefono.
+
+## 01/01/2027 — Foto 0.2.0 dal master: misure degli SVG
+- Base `main` @ `c5172e1`, branch `claude/project-thread-84bc0c`. Dopo la correzione automatica restavano 11 «Foto senza width e height» (5 articoli, 6 in `/servizi/`): sono SVG con il solo `viewBox`, che PHP non misura.
+- `tps/plugins/tps-image-optimizer` copiato dal master, identico; non ci sono più modifiche locali. CI: estensioni `gd` e `pdo_sqlite`, così il test del plugin gira davvero invece di essere saltato.
+- Prove sulle pagine compilate in locale: 55 correzioni, nessuna segnalazione residua (prima 11); misura mostrata delle foto SVG identica su computer e telefono in `/servizi/` e in un articolo. Non provato sul server.

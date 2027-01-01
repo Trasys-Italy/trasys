@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **Foto 0.2.0 (01/01/2027, ramo `claude/project-thread-84bc0c`, NON pubblicato)**: plugin Foto identico al master, che ora misura anche gli SVG. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica su www.trasys.it); dopo la pubblicazione Foto → «Controlla le pagine adesso», perché ogni pubblicazione riscrive le pagine.
+
 > **Voce «Blog» nel menu (01/01/2027, stessa PR delle copertine, NON pubblicata)**: su richiesta del titolare le voci «Guide» (menu) e «Magazine e guide» (footer) diventano «Blog». Titolo della pagina `/blog/` e testi invariati.
 
 > **Copertine rotte nel Magazine (01/01/2027, ramo `claude/project-thread-tawhbt`, NON pubblicato)**: file dei contenuti copiati dal master (`backend/content/content-body.php`) e `moved_sections` in `backend/site.php`. Alla pubblicazione il comando `sync` porta in cima la foto già caricata dei sei articoli dal 30/12 al 01/01 e corregge i quattro link a `/guide/`; ogni modifica è annullabile dall'editor. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa; verificare online `/blog/` e i sei articoli. Restano i segnaposto `[immagine: …]`: aspettano l'indicazione di Muse.

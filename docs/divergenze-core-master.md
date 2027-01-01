@@ -102,7 +102,8 @@ Image Optimizer: FVP 0.1.0 con Fixer (divergenza non versionata) / master
 - Accettazione: PluginTest verde; «Correggi errore» su una foto, verifica
   HTML live e `fixes.json`, redeploy e verifica riapplicazione; assert in
   `release-package.sh` (`Fixer.php`, «Correggi errore»).
-- Stato gate: APERTA.
+- Stato gate: in chiusura, versione 0.2.0 assegnata nel master (PR del ramo
+  `claude/project-thread-84bc0c`); CHIUSA quando le due PR sono unite.
 
 ### D5. Attivazione con `activation-key.txt` ed etichette generiche (Core)
 - Origine: Trasys (vedi `docs/tps-core-trasys.md`).
