@@ -1,5 +1,9 @@
 # HANDOVER — sito Trasys
 
+> **Voce «Blog» nel menu (01/01/2027, stessa PR delle copertine, NON pubblicata)**: su richiesta del titolare le voci «Guide» (menu) e «Magazine e guide» (footer) diventano «Blog». Titolo della pagina `/blog/` e testi invariati.
+
+> **Copertine rotte nel Magazine (01/01/2027, ramo `claude/project-thread-tawhbt`, NON pubblicato)**: file dei contenuti copiati dal master (`backend/content/content-body.php`) e `moved_sections` in `backend/site.php`. Alla pubblicazione il comando `sync` porta in cima la foto già caricata dei sei articoli dal 30/12 al 01/01 e corregge i quattro link a `/guide/`; ogni modifica è annullabile dall'editor. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa; verificare online `/blog/` e i sei articoli. Restano i segnaposto `[immagine: …]`: aspettano l'indicazione di Muse.
+
 > **SEO Manager 0.7.1 (01/01/2027, ramo `claude/project-thread-1tgm2g`, NON pubblicato)**: plugin `tps-seo-manager` identico al master (PR upakk #188) e correzione delle transazioni in `backend/content/content-store.php`. Nessun cambiamento alle pagine. Prossimo passo: ok del titolare e merge (pubblica su www.trasys.it).
 
 > **Articoli da `/guide/` a `/blog/` (01/01/2027, ramo `claude/project-thread-tawhbt`, NON pubblicato)**: directory comune dei siti TPS, redirect 301 permanenti per l'elenco e per ogni articolo, collegamenti interni e newsletter aggiornati. Prossimo passo: ok del titolare, unione della PR del master, poi di questa (pubblica su www.trasys.it). Dopo la pubblicazione: inviare di nuovo la sitemap in Search Console; nel SEO Manager aggiornare le pagine obiettivo `/guide/…` delle parole chiave; Muse usa i nuovi indirizzi.
