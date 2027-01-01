@@ -1,9 +1,5 @@
 # HANDOVER — sito Trasys
 
-> **Riquadro newsletter a fine articolo (01/01/2027, ramo `claude/project-thread-xnxq0q`, PR #, sopra `claude/project-thread-xj3vbk`, NON pubblicato)**: dal master, tema 0.6.4 e SEO Manager 0.8.1; informativa aggiornata. Prossimo passo: ok del titolare, unire le PR del master (#198, #201), poi la #48 e questa (pubblica su www.trasys.it); verificare online un articolo e un'iscrizione vera.
-
-> **SEO Manager 0.8.0 e link a `/aree-servite/` (01/01/2027, ramo `claude/project-thread-xj3vbk`, NON pubblicato)**: plugin identico al master (segnalazione upakk #197): riquadri GA4 in SEO → Panoramica, indicizzazione controllata sugli indirizzi della sitemap pubblicata (`/blog/`). Link alle aree servite nel testo di homepage, Chi siamo e landing 200 €. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica); in Search Console inviare di nuovo la sitemap e chiedere l'indicizzazione di `/aree-servite/`.
-
 > **Newsletter 0.3.0 e tema 0.6.3 (01/01/2027, ramo `claude/project-thread-eug3sl`, PR #47, pubblicazione approvata dal titolare)**: dal master, eliminazione dopo 30 giorni delle iscrizioni mai confermate, elenco degli iscritti nel pannello con reinvio della conferma e cancellazione dalla riga; «Cancellati quando vuoi» nel riquadro del sito con conferma via email. Tolto l'adattamento temporaneo della favicon, ora nel tema. Contiene anche AntiSpam 1.1.0 e Foto 0.2.0. Prossimo passo: dopo la pubblicazione, Foto → «Controlla le pagine adesso».
 
 > **AntiSpam 1.1.0 (01/01/2027, ramo `claude/project-thread-ft25je`, sopra `claude/project-thread-84bc0c`, NON pubblicato)**: dal master, chiavi, domini e servizi con un solo salvataggio, link a Cloudflare, «Registro sicurezza» chiuso all'apertura. Le chiavi già salvate restano valide. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa, che contiene anche Foto 0.2.0 e pubblica tutto insieme; poi provare un salvataggio con le chiavi vere.
@@ -38,7 +34,7 @@
 
 ## Stato (17/12/2026)
 - `Trasys-Italy/trasys` (pubblico, trasferito da `edomea/trasys` il 19/12/2026), ramo `main`. Ogni push su `main` pubblica su **www.trasys.it** (workflow `deploy.yml`, ZIP + API cPanel, cartella `~/trasys.it`). Niente staging (decisione del titolare).
-- Tema `@edomea/tps-theme` 0.6.4 da `vendor/tps/` (release del master `edomea/upakk`).
+- Tema `@edomea/tps-theme` 0.6.3 da `vendor/tps/` (release del master `edomea/upakk`).
 - Marchio, palette e caratteri Trasys applicati (`brand/`, `src/styles/`). Sito solo in italiano.
 - Pagine: Home, Chi siamo, Servizi, Progetti, Contatti, Guide, Privacy. Regole delle guide: `docs/guide-editoriali.md`.
 - Collegamento cPanel verificato (`cpanel-test.yml`, sola lettura). L'account cPanel ospita anche altri siti (upakk, ipernatura, studio.trasys.it): non toccarli.

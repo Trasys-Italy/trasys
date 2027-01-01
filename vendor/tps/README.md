@@ -2,7 +2,7 @@
 
 | Pacchetto | Versione | Origine | SHA-256 |
 |---|---|---|---|
-| `@edomea/tps-theme` | 0.6.4 | `npm pack` di `Trasys-Italy/upakk` → `tps/themes/tps-base` al commit `8434b9371f468263f7c0f6a402fabe93a0ea5e47` | `f47470ec8a0b8389bb77b1adf46c0399c796540581249312823fd38fbb18fd90` |
+| `@edomea/tps-theme` | 0.6.3 | `npm pack` di `Trasys-Italy/upakk` → `tps/themes/tps-base` al commit `f2352752581ac66025f788342c699a674b29f379` | `07f454d356150f9a264be4c8e2e1883a31ca50dd7174a9810cd423157a9f5418` |
 
 Il sito usa questa release identificabile del master, senza token.
 Non modificare il pacchetto: per aggiornare il tema, nuovo `npm pack` dal master, nuova riga qui, `package.json` e `package-lock.json` aggiornati.
