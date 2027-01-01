@@ -15,6 +15,10 @@ try {
     ok(str_starts_with($ht, TRS_CANONICAL_BEGIN), 'blocco in testa');
     ok(str_contains($ht, 'RewriteCond %{HTTP_HOST} ^trasys\\.it$ [NC]'), 'condizione host senza www');
     ok(str_contains($ht, 'RewriteRule ^ https://www.trasys.it%{REQUEST_URI} [R=301,L]'), 'redirect 301 con percorso');
+    ok(str_contains($ht, 'RewriteRule ^guide/?$ https://www.trasys.it/blog/ [R=301,L]')
+        && str_contains($ht, 'RewriteRule ^guide/([a-z0-9-]+)/?$ https://www.trasys.it/blog/$1/ [R=301,L]')
+        && strpos($ht, '^guide/?$') < strpos($ht, 'RewriteCond %{HTTP_HOST}'), '301 da /guide/ a /blog/ prima del redirect dell\'host');
+    ok(str_starts_with((string)file_get_contents(__DIR__ . '/../public/.htaccess'), trsCanonicalBlock('trasys.it', 'www.trasys.it')), 'public/.htaccess ha lo stesso blocco');
     ok(str_contains($ht, '!^/\\.well-known/'), 'well-known escluso');
     ok(str_ends_with($ht, $base) && is_file("$d/.htaccess.tps-bak"), 'regole esistenti intatte e copia di sicurezza');
     ok(trsCanonicalApply($d, 'trasys.it', 'www.trasys.it') === false, 'idempotente');

@@ -57,7 +57,7 @@ Come ultima risorsa, Google prevede di disinstallare e scaricare di nuovo Chrome
 - Guida di Google Chrome, [Aggiornare Google Chrome](https://support.google.com/chrome/answer/95414?hl=it).
 - Guida di Google Chrome, [Risolvere problemi di aggiornamento di Chrome](https://support.google.com/chrome/answer/111996?hl=it).
 
-Se in ufficio diversi computer restano fermi a versioni vecchie di Chrome, il problema è di gestione degli aggiornamenti, non dei singoli utenti: puoi [scriverci dal modulo di contatto](/contatti/#modulo) indicando sistemi operativi e versioni rilevate. Per la sicurezza del telefono, invece, può esserti utile la guida sulla [memoria piena dello smartphone](/guide/memoria-piena-smartphone-come-liberare-spazio/).
+Se in ufficio diversi computer restano fermi a versioni vecchie di Chrome, il problema è di gestione degli aggiornamenti, non dei singoli utenti: puoi [scriverci dal modulo di contatto](/contatti/#modulo) indicando sistemi operativi e versioni rilevate. Per la sicurezza del telefono, invece, può esserti utile la guida sulla [memoria piena dello smartphone](/blog/memoria-piena-smartphone-come-liberare-spazio/).
 
 ## FAQ rapide
 

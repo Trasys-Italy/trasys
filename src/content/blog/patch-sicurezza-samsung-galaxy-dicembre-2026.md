@@ -41,7 +41,7 @@ Il bollettino Samsung del mese parla di quasi 100 vulnerabilità corrette in tot
 
 - Attiva il download automatico in Wi-Fi, se il tuo modello lo prevede: le patch arrivano senza che tu debba ricordartene.
 - Fai un controllo manuale una volta al mese in `Impostazioni > Aggiornamento software`, anche senza notifiche: il rilascio per ondate può far arrivare la patch in ritardo rispetto alle notizie.
-- Se lo spazio libero è poco, libera prima memoria: un download da diverse centinaia di MB può bloccarsi su un telefono quasi pieno. Puoi partire dalla nostra guida su [come liberare spazio sullo smartphone](/guide/memoria-piena-smartphone-come-liberare-spazio/).
+- Se lo spazio libero è poco, libera prima memoria: un download da diverse centinaia di MB può bloccarsi su un telefono quasi pieno. Puoi partire dalla nostra guida su [come liberare spazio sullo smartphone](/blog/memoria-piena-smartphone-come-liberare-spazio/).
 
 ## Cosa fare se l'aggiornamento non compare?
 

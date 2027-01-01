@@ -60,7 +60,7 @@ Senza cifre inventate, i fattori che spostano il costo di un sito istituzionale 
 
 Partire dalla grafica e riempire le pagine dopo. Copiare la struttura del sito di un concorrente senza chiedersi se i vostri visitatori cercano le stesse cose. Nascondere i contatti dietro moduli lunghi. Pubblicare notizie e poi lasciarle invecchiare. Dimenticare smartphone e accessibilità fino alla fine. Non decidere chi aggiorna il sito.
 
-Se state ripensando il vostro sito, la guida su [come digitalizzare i processi di una PMI](/guide/digitalizzare-processi-pmi-da-dove-iniziare/) può aiutare a inquadrare il sito nel percorso più ampio dell'azienda; la pagina su [siti web ed e-commerce](/siti-web-e-commerce/) descrive come affrontiamo questi progetti. Per un confronto sul vostro caso potete [scriverci dal modulo di contatto](/contatti/#modulo), indicando l'indirizzo del sito attuale e cosa oggi non funziona.
+Se state ripensando il vostro sito, la guida su [come digitalizzare i processi di una PMI](/blog/digitalizzare-processi-pmi-da-dove-iniziare/) può aiutare a inquadrare il sito nel percorso più ampio dell'azienda; la pagina su [siti web ed e-commerce](/siti-web-e-commerce/) descrive come affrontiamo questi progetti. Per un confronto sul vostro caso potete [scriverci dal modulo di contatto](/contatti/#modulo), indicando l'indirizzo del sito attuale e cosa oggi non funziona.
 
 ## Fonti
 

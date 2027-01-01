@@ -51,7 +51,7 @@ Se non ricordi il modello esatto, apri `Impostazioni > Generali > Info`: trovi n
 ## Consigli per restare aggiornato senza pensarci
 
 - Attiva gli aggiornamenti automatici in `Impostazioni > Generali > Aggiornamento software > Aggiornamenti automatici`: Apple indica l'installazione automatica notturna, con iPad in carica e in Wi-Fi, come il modo migliore per ricevere correzioni di sicurezza e bug.
-- Se in casa hai anche un iPhone, controlla pure quello: la stessa correzione è arrivata con iOS 27.3.1, come spieghiamo nella guida su [come aggiornare l'iPhone a iOS 27.3.1](/guide/aggiornare-iphone-ios-27-3-1-sicurezza/).
+- Se in casa hai anche un iPhone, controlla pure quello: la stessa correzione è arrivata con iOS 27.3.1, come spieghiamo nella guida su [come aggiornare l'iPhone a iOS 27.3.1](/blog/aggiornare-iphone-ios-27-3-1-sicurezza/).
 - Se lo spazio libero è poco, l'aggiornamento può chiedere di rimuovere temporaneamente alcune app: Apple spiega che, toccando Continua, le app vengono reinstallate automaticamente al termine; in alternativa puoi liberare spazio manualmente prima di riprovare.
 
 ## Cosa fare se l'aggiornamento non compare?

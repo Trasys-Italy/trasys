@@ -41,8 +41,9 @@ function trasysNewsletterConfig(string $envName, string $home): array {
       'delay_hours' => 2,
       'title_suffix' => ' | Trasys',
       'prefixes' => [
-        'guide' => ['it' => 'Nuova guida'],
+        'blog' => ['it' => 'Nuova guida'],
       ],
+      'moved' => ['guide' => 'blog'], // articoli spostati da /guide/ a /blog/: niente email per quelli già noti
       'subject' => ['it' => '%s: %s'],
       'outro' => [
         'it' => 'Ti serve una mano con un problema simile? Rispondi a questa email o scrivici dal sito: www.trasys.it/contatti/',
