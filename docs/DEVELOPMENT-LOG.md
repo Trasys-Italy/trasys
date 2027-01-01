@@ -296,3 +296,8 @@
 - `tps/plugins/tps-newsletter-social` identico al master; tema 0.6.3 in `vendor/tps/` (impronta aggiornata in `ci.yml` e `deploy.yml`); tolto `faviconOverlay` da `astro.config.mjs`, come previsto con il tema 0.6.2. Locali: testi in `src/i18n/locales/it.json`, adattatore `public/api/newsletter.php` (cancellazione possibile anche con il plugin spento).
 - Prove: build, test PHP, percorso completo nel browser in locale con posta simulata. Non provato sul server né con Turnstile acceso.
 - Iscrizioni mai confermate eliminate dopo 30 giorni dal giro orario; informativa precisata con il termine.
+
+## 01/01/2027 — Link interni a /aree-servite/
+- Base `main` @ `80c8030`, ramo `claude/project-thread-xj3vbk`. Riprende la parte locale della PR #48, annullata su `main`.
+- `/aree-servite/` era già collegata dal footer di ogni pagina e dal testo di Servizi, Servizi offerti, Contatti e delle tre pagine servizio. Aggiunto il link nel testo di homepage, Chi siamo e landing 200 €.
+- Prove: build di produzione in locale.

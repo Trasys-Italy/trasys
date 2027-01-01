@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **Link a `/aree-servite/` (01/01/2027, ramo `claude/project-thread-xj3vbk`, NON pubblicato)**: link nel testo di homepage, Chi siamo e landing 200 € (segnalazione upakk #197). Sostituisce la PR #48, finita su `main` per errore e annullata con `80c8030`; il SEO Manager è nella PR #50. Prossimo passo: ok del titolare e unione (pubblica); poi in Search Console inviare di nuovo la sitemap e chiedere l'indicizzazione di `/aree-servite/`.
+
 > **Newsletter 0.3.0 e tema 0.6.3 (01/01/2027, ramo `claude/project-thread-eug3sl`, PR #47, pubblicazione approvata dal titolare)**: dal master, eliminazione dopo 30 giorni delle iscrizioni mai confermate, elenco degli iscritti nel pannello con reinvio della conferma e cancellazione dalla riga; «Cancellati quando vuoi» nel riquadro del sito con conferma via email. Tolto l'adattamento temporaneo della favicon, ora nel tema. Contiene anche AntiSpam 1.1.0 e Foto 0.2.0. Prossimo passo: dopo la pubblicazione, Foto → «Controlla le pagine adesso».
 
 > **AntiSpam 1.1.0 (01/01/2027, ramo `claude/project-thread-ft25je`, sopra `claude/project-thread-84bc0c`, NON pubblicato)**: dal master, chiavi, domini e servizi con un solo salvataggio, link a Cloudflare, «Registro sicurezza» chiuso all'apertura. Le chiavi già salvate restano valide. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa, che contiene anche Foto 0.2.0 e pubblica tutto insieme; poi provare un salvataggio con le chiavi vere.
