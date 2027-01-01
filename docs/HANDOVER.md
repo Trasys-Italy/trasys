@@ -4,6 +4,8 @@
 
 > **AntiSpam 1.1.0 (01/01/2027, ramo `claude/project-thread-ft25je`, sopra `claude/project-thread-84bc0c`, NON pubblicato)**: dal master, chiavi, domini e servizi con un solo salvataggio, link a Cloudflare, «Registro sicurezza» chiuso all'apertura. Le chiavi già salvate restano valide. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa, che contiene anche Foto 0.2.0 e pubblica tutto insieme; poi provare un salvataggio con le chiavi vere.
 
+> **Modulo contatti con Cloudflare (01/01/2027, ramo `claude/project-thread-ft25je`, NON pubblicato)**: `/contatti/` usa il servizio AntiSpam «Form di contatto»; se Cloudflare non risponde compaiono email, telefono e WhatsApp. Privacy aggiornata. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa; dopo la pubblicazione spuntare «Form di contatto» in Sicurezza → AntiSpam e inviare una richiesta di prova.
+
 > **Foto 0.2.0 (01/01/2027, ramo `claude/project-thread-84bc0c`, NON pubblicato)**: plugin Foto identico al master, che ora misura anche gli SVG. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica su www.trasys.it); dopo la pubblicazione Foto → «Controlla le pagine adesso», perché ogni pubblicazione riscrive le pagine.
 
 > **Voce «Blog» nel menu (01/01/2027, stessa PR delle copertine, NON pubblicata)**: su richiesta del titolare le voci «Guide» (menu) e «Magazine e guide» (footer) diventano «Blog». Titolo della pagina `/blog/` e testi invariati.

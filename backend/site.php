@@ -4,6 +4,8 @@
 return [
  'project' => 'Trasys',
  'langs' => 'it', // lingue pubblicate: hreflang attesi dal controllo di salute del SEO Manager
+ // Moduli di questo sito collegati all'AntiSpam (facoltativo, senza = tutti): gli altri servizi non si possono accendere dal pannello.
+ 'antispam_services' => ['login', 'password_recovery', 'registration', 'contact', 'newsletter'],
  'slug' => 'trasys',
  'owner' => 'Trasys S.r.l.',
  'domain' => 'trasys.it',

@@ -10,10 +10,13 @@ declare(strict_types=1);
 // utm_source, utm_medium, utm_campaign, utm_content, utm_term,
 // campaign_id, adset_id, ad_id, landing_page). L'email resta il canale
 // garantito: un errore della coda non blocca mai la risposta del modulo.
-// Anti-spam: honeypot, controllo origine, rate-limit per IP (hash) e globale.
+// Anti-spam: honeypot, controllo origine, rate-limit per IP (hash) e globale e, se il
+// servizio «Form di contatto» è acceso nel pannello (Sicurezza → AntiSpam), Cloudflare
+// Turnstile. GET ?action=antispam -> {site_key} (null = nessun controllo).
 // Nessun dato personale viene scritto in log o su disco: il rate-limit conserva solo
 // hash dell'IP e istanti di invio nella cartella privata.
 // Risposte JSON generiche: {ok:true} oppure {ok:false,error:"...",fields:{...}}.
+// contatti:true = il modulo mostra email, telefono e WhatsApp in alternativa.
 
 /** Campi del form: nome => [obbligatorio, lunghezza massima]. */
 function trsContactFields(): array
@@ -264,6 +267,22 @@ function trsContactRateAllow(string $privateDir, string $ip, int $now, int $perI
     }
 }
 
+/**
+ * Controllo Cloudflare del modulo. Ritorna null se si può inviare, altrimenti
+ * [codice HTTP, messaggio]: il visitatore ha sempre un altro modo per scriverci.
+ */
+function trsContactAntispam(?TpsSecurity $sec, string $token, string $ip): ?array
+{
+    if ($sec === null) return null;
+    $r = $sec->verify('contact', $token, $ip);
+    if ($r->allowed) return null;
+    return match ($r->reason) {
+        'unavailable' => [503, 'Il controllo di sicurezza non risponde e la richiesta non è partita. Riprova fra poco oppure contattaci direttamente:'],
+        'missing' => [422, 'Completa il controllo di sicurezza sopra il pulsante e invia di nuovo. Se non lo vedi, contattaci direttamente:'],
+        default => [422, 'Il controllo di sicurezza non è riuscito e la richiesta non è partita. Riprova oppure contattaci direttamente:'],
+    };
+}
+
 /** true se l'origine dichiarata (Origin/Referer) è assente o è l'host del sito. */
 function trsContactOriginOk(array $server, string $host): bool
 {
@@ -287,8 +306,24 @@ if (realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
         echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
     };
+    // Protezione spenta, plugin sospeso o non leggibile: nessun controllo, il modulo resta utilizzabile.
+    $antispam = static function (string $env): ?TpsSecurity {
+        try {
+            if (!defined('WEB_CORE_ENVIRONMENT')) define('WEB_CORE_ENVIRONMENT', $env);
+            require_once __DIR__ . '/security/tps-security.php';
+            return tpsSecurity();
+        } catch (Throwable $e) {
+            error_log('TPS contact form antispam: ' . get_class($e));
+            return null;
+        }
+    };
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && ($_GET['action'] ?? '') === 'antispam') {
+        require __DIR__ . '/site-config.php';
+        $env = webCoreEnvironmentFor($_SERVER);
+        $send(200, ['site_key' => $env === null ? null : $antispam($env)?->publicSiteKey('contact')]);
+    }
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
-        header('Allow: POST');
+        header('Allow: GET, POST');
         $send(405, ['ok' => false, 'error' => 'Metodo non consentito.']);
     }
     require __DIR__ . '/site-config.php';
@@ -307,6 +342,9 @@ if (realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
         $send(422, ['ok' => false, 'error' => 'Controlla i campi evidenziati.', 'fields' => $errors]);
     }
     try {
+        $token = $_POST['cf-turnstile-response'] ?? '';
+        $blocked = trsContactAntispam($antispam($env), is_string($token) ? $token : '', (string)($_SERVER['REMOTE_ADDR'] ?? ''));
+        if ($blocked !== null) $send($blocked[0], ['ok' => false, 'error' => $blocked[1], 'contatti' => true]);
         $dir = webCorePrivateDir($env);
         if (!trsContactRateAllow($dir, (string)($_SERVER['REMOTE_ADDR'] ?? ''), time())) {
             $send(429, ['ok' => false, 'error' => 'Hai inviato troppe richieste in poco tempo. Riprova più tardi oppure scrivici a info@trasys.it.']);

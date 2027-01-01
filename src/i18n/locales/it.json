@@ -144,6 +144,12 @@
         ]
       },
       {
+        "h": "Protezione dei moduli dai robot",
+        "p": [
+          "Per proteggere il modulo contatti e quello della newsletter dai robot usiamo Cloudflare Turnstile: quando inizi a compilare, Cloudflare riceve dati tecnici del browser (come indirizzo IP e caratteristiche del dispositivo) solo per distinguere una persona da un programma automatico, senza cookie di profilazione. Base giuridica: legittimo interesse alla sicurezza del servizio (art. 6, par. 1, lett. f, GDPR). Informativa di Cloudflare: https://www.cloudflare.com/privacypolicy/"
+        ]
+      },
+      {
         "h": "Cookie",
         "p": [
           "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo e, per la durata della sessione di navigazione, dei dati di provenienza di un'eventuale campagna pubblicitaria da allegare a una richiesta inviata tramite il modulo contatti. Non usiamo cookie pubblicitari o di profilazione. I cookie statistici di Google Analytics 4 si usano solo se dai il consenso, come spiegato qui sotto."
@@ -166,7 +172,7 @@
       {
         "h": "Destinatari",
         "p": [
-          "I dati possono essere trattati dal fornitore di hosting e di posta elettronica, che agiscono come responsabili del trattamento e, solo con il tuo consenso, da Google per Google Analytics 4. Non vendiamo né cediamo i tuoi dati a terzi."
+          "I dati possono essere trattati dal fornitore di hosting e di posta elettronica, che agiscono come responsabili del trattamento, da Cloudflare per la protezione dei moduli e, solo con il tuo consenso, da Google per Google Analytics 4. Non vendiamo né cediamo i tuoi dati a terzi."
         ]
       },
       {
@@ -178,7 +184,7 @@
       {
         "h": "Aggiornamenti",
         "p": [
-          "Ultimo aggiornamento: 31 dicembre 2026."
+          "Ultimo aggiornamento: 1 gennaio 2027."
         ]
       }
     ]
