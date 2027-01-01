@@ -2,7 +2,6 @@
 declare(strict_types=1);
 // TPS Image Optimizer: runtime, varianti (editor ed e-commerce), contratto images.variants del Core, servizio subito dopo
 // il caricamento, varianti orfane, scadenze, regole Google sulle pagine, pannello e azioni.
-if (!extension_loaded('gd') || !extension_loaded('pdo_sqlite')) { echo "SKIP PluginTest Foto: estensioni gd/pdo_sqlite assenti (aggiungerle alla CI come nel master upakk)\n"; return; }
 $repo = dirname(__DIR__, 4);
 require $repo . '/backend/plugin-runtime.php';
 require $repo . '/backend/image-variants.php';
@@ -186,13 +185,13 @@ iok($a['pages'] === 2 && $a['images'] >= 7, 'pagine e foto controllate: ' . json
 foreach (['lcp_lazy', 'img_dims', 'heavy', 'oversized', 'broken_source', 'broken_img', 'img_alt', 'offscreen_eager', 'no_modern'] as $code) iok(($a['counts'][$code] ?? 0) > 0, "regola $code trovata: " . json_encode($a['counts']));
 $good = array_filter(array_merge(...array_values($a['issues'])), fn($x) => $x['page'] === '/buona/');
 iok(!$good, 'pagina fatta bene: nessuna segnalazione (' . json_encode(array_values($good)) . ')');
-// pulsante «Correggi errore» singolo (validato contro il controllo) + correzione automatica preabilitata
+// pulsante «Correggi errore» singolo (validato contro il controllo) + correzione automatica
 $fix = $o->fixOne('img_alt', '/ricette/fileja/', '/foto/mare.jpg');
 iok($fix['ok'] && str_contains((string)file_get_contents("$site/ricette/fileja/index.html"), 'alt="Mare"'), 'Correggi errore: alt aggiunto ' . json_encode($fix));
 iok(!$o->fixOne('img_alt', '/ricette/fileja/', '/foto/mai-vista.jpg')['ok'], 'correzione rifiutata fuori dal controllo');
 iok(!$o->fixOne('broken_img', '/ricette/fileja/', '/foto/non-esiste.jpg')['ok'], 'foto mancante: spiegazione, nessuna invenzione');
 $o->saveSettings(['auto_fix' => 1]);
-iok(!empty($o->settings()['auto_fix']), 'auto-correzione preabilitata');
+iok(!empty($o->settings()['auto_fix']), 'auto-correzione accesa dalle impostazioni');
 $msg = $o->job('audit');
 $a2 = $o->readJson('audit.json');
 $html2 = (string)file_get_contents("$site/ricette/fileja/index.html");
@@ -202,6 +201,26 @@ iok(isset($a2['counts']['broken_img']), 'errori non correggibili restano segnala
 iok(str_contains($html2, 'fetchpriority="high"') && str_contains($html2, 'loading="lazy"'), 'priorità LCP e lazy applicati');
 iok(glob("$site/foto/pesante-opt-*.webp") && is_file($bigJpg), 'variante WebP creata, originale intatto');
 iok($o->readJson('fixes.json') !== [], 'registro correzioni scritto');
+
+// ---------------------------------------------------------------- misure degli SVG (getimagesize non le legge)
+@mkdir("$site/corporate", 0755, true); @mkdir("$site/servizi", 0755, true);
+$svg = function (string $name, string $attrs) use ($site): string { $f = "$site/corporate/$name.svg"; file_put_contents($f, "<?xml version=\"1.0\"?>\n<!-- <svg width=\"1\" height=\"1\"> -->\n<svg xmlns=\"http://www.w3.org/2000/svg\" $attrs><rect width=\"5\" height=\"5\"/></svg>"); return $f; };
+foreach ([
+    ['viewBox="0 0 800 450" role="img" aria-label="a > b"', [800, 450]], ['width="64" height="32px"', [64, 32]], ["viewBox='0,0,300,150'", [300, 150]],
+    ['width="400" viewBox="0 0 800 450"', [400, 225]], ['height="90" viewBox="0 0 800 450"', [160, 90]], ['width="100%" height="100%" viewBox="0 0 24 24"', [24, 24]],
+    ['stroke-width="3"', null], ['viewBox="0 0 0 0"', null], ['width="100%"', null],
+] as $i => [$attrs, $want]) iok(TpsImgAudit::dimensions($svg("m$i", $attrs)) === $want, "misure SVG: $attrs → " . json_encode(TpsImgAudit::dimensions("$site/corporate/m$i.svg")));
+file_put_contents("$site/corporate/finto.svg", 'non è un svg'); iok(TpsImgAudit::dimensions("$site/corporate/finto.svg") === null, 'SVG non valido: nessuna misura inventata');
+iok(TpsImgAudit::dimensions($bigJpg) === [2400, 1600], 'misure JPG invariate');
+$svg('servizio', 'viewBox="0 0 800 450"');
+file_put_contents("$site/servizi/index.html", $pageHtml('<h1>Servizi</h1><img src="/corporate/servizio.svg" alt="Servizio"><img src="/corporate/servizio.svg" alt="Largo" width="400"><img src="/corporate/m6.svg" alt="Senza misure">'));
+file_put_contents("$site/sitemap.xml", '<?xml version="1.0"?><urlset><url><loc>https://www.example.test/servizi/</loc></url></urlset>');
+$o->saveSettings(['auto_fix' => 0]); $o->job('audit');
+iok(($o->readJson('audit.json')['counts']['img_dims'] ?? 0) === 3, 'SVG senza misure segnalati');
+$o->saveSettings(['auto_fix' => 1]); $o->job('audit');
+$svgHtml = (string)file_get_contents("$site/servizi/index.html");
+iok(str_contains($svgHtml, 'alt="Servizio" width="800" height="450">') && str_contains($svgHtml, 'width="400" height="225">'), 'SVG corretti dal viewBox');
+iok(($o->readJson('audit.json')['counts']['img_dims'] ?? 0) === 1 && !$o->fixOne('img_dims', '/servizi/', '/corporate/m6.svg')['ok'], 'SVG senza alcuna misura: resta segnalato');
 iok(TpsImgAudit::shownWidth('(max-width: 760px) 100vw, 50vw', 412, 0) === 412 && TpsImgAudit::shownWidth('(max-width: 760px) 100vw, 50vw', 1350, 0) === 675 && TpsImgAudit::shownWidth('', 1350, 300) === 300, 'misura mostrata da sizes');
 
 // ---------------------------------------------------------------- pannello e azioni

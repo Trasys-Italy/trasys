@@ -281,3 +281,18 @@
 
 ## 01/01/2027 — Voce «Blog» nel menu e nel footer
 - Richiesta del titolare. Solo `src/i18n/locales/it.json`: etichette di navigazione. Indirizzi, titolo e H1 di `/blog/` invariati. Controllato in locale su computer e telefono.
+
+## 01/01/2027 — Foto 0.2.0 dal master: misure degli SVG
+- Base `main` @ `c5172e1`, branch `claude/project-thread-84bc0c`. Dopo la correzione automatica restavano 11 «Foto senza width e height» (5 articoli, 6 in `/servizi/`): sono SVG con il solo `viewBox`, che PHP non misura.
+- `tps/plugins/tps-image-optimizer` copiato dal master, identico; non ci sono più modifiche locali. CI: estensioni `gd` e `pdo_sqlite`, così il test del plugin gira davvero invece di essere saltato.
+- Prove sulle pagine compilate in locale: 55 correzioni, nessuna segnalazione residua (prima 11); misura mostrata delle foto SVG identica su computer e telefono in `/servizi/` e in un articolo. Non provato sul server.
+
+## 01/01/2027 — AntiSpam 1.1.0 dal master
+- Base: ramo `claude/project-thread-84bc0c` @ `ec554b7` (Foto 0.2.0), branch `claude/project-thread-ft25je`. Richieste del titolare: link a Cloudflare, un solo salvataggio per chiavi e servizi, registro chiuso all'apertura.
+- Copiati identici dal master: `tps/plugins/tps-security`, `backend/tps-security-v1.js`, `backend/security/tps-security.php`, `backend/dashboard-v020.css`, `backend/webcore-ui-v100.css`, `tests/tps-security-panel.php`. Stesse modifiche del master in `backend/index.php`, `backend/rbac-core.php`, `backend/dashboard-view.php`. Non provato sul server né con chiavi vere.
+
+## 01/01/2027 — Newsletter 0.3.0 e tema 0.6.3 dal master
+- Base: ramo `claude/project-thread-ft25je` @ `dead04d` (AntiSpam 1.1.0), branch `claude/project-thread-eug3sl`. Richiesta del titolare: iscritti visibili, reinvio della conferma, cancellazione dal pannello e dal sito.
+- `tps/plugins/tps-newsletter-social` identico al master; tema 0.6.3 in `vendor/tps/` (impronta aggiornata in `ci.yml` e `deploy.yml`); tolto `faviconOverlay` da `astro.config.mjs`, come previsto con il tema 0.6.2. Locali: testi in `src/i18n/locales/it.json`, adattatore `public/api/newsletter.php` (cancellazione possibile anche con il plugin spento).
+- Prove: build, test PHP, percorso completo nel browser in locale con posta simulata. Non provato sul server né con Turnstile acceso.
+- Iscrizioni mai confermate eliminate dopo 30 giorni dal giro orario; informativa precisata con il termine.

@@ -1,5 +1,11 @@
 # HANDOVER — sito Trasys
 
+> **Newsletter 0.3.0 e tema 0.6.3 (01/01/2027, ramo `claude/project-thread-eug3sl`, PR #47, pubblicazione approvata dal titolare)**: dal master, eliminazione dopo 30 giorni delle iscrizioni mai confermate, elenco degli iscritti nel pannello con reinvio della conferma e cancellazione dalla riga; «Cancellati quando vuoi» nel riquadro del sito con conferma via email. Tolto l'adattamento temporaneo della favicon, ora nel tema. Contiene anche AntiSpam 1.1.0 e Foto 0.2.0. Prossimo passo: dopo la pubblicazione, Foto → «Controlla le pagine adesso».
+
+> **AntiSpam 1.1.0 (01/01/2027, ramo `claude/project-thread-ft25je`, sopra `claude/project-thread-84bc0c`, NON pubblicato)**: dal master, chiavi, domini e servizi con un solo salvataggio, link a Cloudflare, «Registro sicurezza» chiuso all'apertura. Le chiavi già salvate restano valide. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa, che contiene anche Foto 0.2.0 e pubblica tutto insieme; poi provare un salvataggio con le chiavi vere.
+
+> **Foto 0.2.0 (01/01/2027, ramo `claude/project-thread-84bc0c`, NON pubblicato)**: plugin Foto identico al master, che ora misura anche gli SVG. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica su www.trasys.it); dopo la pubblicazione Foto → «Controlla le pagine adesso», perché ogni pubblicazione riscrive le pagine.
+
 > **Voce «Blog» nel menu (01/01/2027, stessa PR delle copertine, NON pubblicata)**: su richiesta del titolare le voci «Guide» (menu) e «Magazine e guide» (footer) diventano «Blog». Titolo della pagina `/blog/` e testi invariati.
 
 > **Copertine rotte nel Magazine (01/01/2027, ramo `claude/project-thread-tawhbt`, NON pubblicato)**: file dei contenuti copiati dal master (`backend/content/content-body.php`) e `moved_sections` in `backend/site.php`. Alla pubblicazione il comando `sync` porta in cima la foto già caricata dei sei articoli dal 30/12 al 01/01 e corregge i quattro link a `/guide/`; ogni modifica è annullabile dall'editor. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa; verificare online `/blog/` e i sei articoli. Restano i segnaposto `[immagine: …]`: aspettano l'indicazione di Muse.
@@ -28,7 +34,7 @@
 
 ## Stato (17/12/2026)
 - `Trasys-Italy/trasys` (pubblico, trasferito da `edomea/trasys` il 19/12/2026), ramo `main`. Ogni push su `main` pubblica su **www.trasys.it** (workflow `deploy.yml`, ZIP + API cPanel, cartella `~/trasys.it`). Niente staging (decisione del titolare).
-- Tema `@edomea/tps-theme` 0.6.1 da `vendor/tps/` (release del master `edomea/upakk`).
+- Tema `@edomea/tps-theme` 0.6.3 da `vendor/tps/` (release del master `edomea/upakk`).
 - Marchio, palette e caratteri Trasys applicati (`brand/`, `src/styles/`). Sito solo in italiano.
 - Pagine: Home, Chi siamo, Servizi, Progetti, Contatti, Guide, Privacy. Regole delle guide: `docs/guide-editoriali.md`.
 - Collegamento cPanel verificato (`cpanel-test.yml`, sola lettura). L'account cPanel ospita anche altri siti (upakk, ipernatura, studio.trasys.it): non toccarli.

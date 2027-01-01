@@ -14,7 +14,7 @@ declare(strict_types=1);
  */
 final class TpsImgOptimizer
 {
-    public const DEFAULTS = ['widths' => '480,800,1200,1600', 'webp_q' => 75, 'avif_q' => 50, 'avif' => 1, 'max_kb' => 200, 'batch_seconds' => 120, 'host' => '', 'docroot' => '', 'auto_fix' => 0]; // Trasys: primo giro manuale, automatico solo su decisione del titolare
+    public const DEFAULTS = ['widths' => '480,800,1200,1600', 'webp_q' => 75, 'avif_q' => 50, 'avif' => 1, 'max_kb' => 200, 'batch_seconds' => 120, 'host' => '', 'docroot' => '', 'auto_fix' => 0]; // auto_fix riscrive le pagine pubblicate: si accende solo dal pannello
     /** Dal pannello al massimo 20 secondi (la sessione resta bloccata): il resto lo fa il cron. */
     public const MANUAL_SECONDS = 20;
     /** Subito dopo un caricamento (servizio images.optimize). */
@@ -299,7 +299,7 @@ final class TpsImgOptimizer
         $audit = new TpsImgAudit($s['docroot'], $s['host'], (int)$s['max_kb']);
         $a = $audit->run($this->now(), $deadline);
         $fixed = 0;
-        // Correzione automatica preabilitata (parametri Google): applica le correzioni sicure
+        // Correzione automatica, se accesa nelle Impostazioni (parametri Google): applica le correzioni sicure
         // e ricontrolla, così il pannello mostra solo gli errori residui veri.
         if (!empty($s['auto_fix']) && $a['counts']) {
             $r = (new TpsImgFixer($s['docroot'], $s['host'], (int)$s['webp_q']))->fixAll($a);
