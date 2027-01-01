@@ -1,0 +1,22 @@
+---
+// Riquadro d'iscrizione alla newsletter per le viste locali (homepage e Magazine). Il modulo è quello del tema TPS:
+// con il plugin spento nel pannello il riquadro resta nascosto (data-nl-box hidden), come nella pagina /newsletter/.
+import NewsletterForm from '@edomea/tps-theme/components/NewsletterForm.astro';
+import { type Lang, dict } from '../i18n/config';
+interface Props { lang: Lang; source: string }
+const { lang, source } = Astro.props;
+const t = dict(lang).newsletter;
+---
+<section class="nlb" aria-labelledby={`nlb-${source}`} data-nl-box hidden>
+  <div>
+    <h2 id={`nlb-${source}`}>{t.boxTitle}</h2>
+    <p>{t.boxText}</p>
+  </div>
+  <NewsletterForm lang={lang} source={source} compact />
+</section>
+<style>
+  .nlb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(20px, 4vw, 56px); padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(115deg, #eef2ff, #fff 60%); }
+  .nlb h2 { margin: 0 0 10px; color: var(--ink); font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -0.025em; }
+  .nlb p { margin: 0; color: var(--ink-muted); line-height: 1.6; }
+  @media (max-width: 760px) { .nlb { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -241,6 +241,12 @@
 - **Newsletter**: plugin `tps-newsletter-social` 0.2.1 dal master, adattatore `public/api/newsletter.php`, pagina `/newsletter/`, link nel footer, sezione privacy; invio automatico di ogni nuova guida dopo 2 ore. Prova locale: 16 guide registrate al primo giro, una guida nuova genera la campagna "Nuova guida: …". `release-package.sh` ammette `api/newsletter.php`.
 - Social affidati a Muse tramite l'iscrizione alla newsletter (decisione del titolare). Guida: `docs/POST-E-NEWSLETTER.md`.
 
+## 31/12/2026 — Iscrizione alla newsletter in homepage e Magazine (PR #39)
+- Segnalazione del titolare: plugin newsletter attivato, ma la mailing list non si vede sul sito.
+- Causa: live `api/newsletter.php?action=status` risponde `enabled:true` e il modulo compare su `/newsletter/`; homepage e Magazine sono viste locali (`src/views/`) che, a differenza della `Landing` del tema, non includevano il modulo. L'unico accesso era il link nel footer.
+- Modifica (personalizzazione locale, nessun cambio a tema, Core o plugin): `src/components/NewsletterBox.astro`, che usa `NewsletterForm` del tema, in homepage dopo le guide e in fondo a `/guide/`; con il plugin spento resta nascosto. Testo corretto: "Al massimo un paio di volte al mese" non corrispondeva all'invio automatico a ogni nuova guida.
+- Per il master: riquadro in fondo agli articoli (`views/Post.astro` del tema), così arriva a tutti i siti TPS.
+
 ## 31/12/2026 — Magazine/guide: doppie foto e copertine card (correzione CSS locale)
 - Rimossi da `src/styles/theme.css` i `::before` globali che duplicavano la foto hero (`apertura-guide.webp`) e le copertine delle 6 card vecchie già rese come `<img>` da `src/views/Blog.astro`, e gli override `padding:22px !important` sulle card.
 - `Blog.astro`: copertina di ogni card ricavata dalla prima immagine del corpo della guida (fallback blocchi foto / mappa storica), così anche le guide nuove 25–29/12 e le future mostrano la copertina fotografica; titolo card con `overflow-wrap:anywhere` (caso errore 0x800f081f).
