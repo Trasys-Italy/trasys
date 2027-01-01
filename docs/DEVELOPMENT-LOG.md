@@ -240,3 +240,8 @@
 - Tolti `backend/tools/review-import-guides.php` e `guides-import.json` (copia manuale delle guide, sostituita dalla sincronizzazione).
 - **Newsletter**: plugin `tps-newsletter-social` 0.2.1 dal master, adattatore `public/api/newsletter.php`, pagina `/newsletter/`, link nel footer, sezione privacy; invio automatico di ogni nuova guida dopo 2 ore. Prova locale: 16 guide registrate al primo giro, una guida nuova genera la campagna "Nuova guida: …". `release-package.sh` ammette `api/newsletter.php`.
 - Social affidati a Muse tramite l'iscrizione alla newsletter (decisione del titolare). Guida: `docs/POST-E-NEWSLETTER.md`.
+
+## 31/12/2026 — Magazine/guide: doppie foto e copertine card (correzione CSS locale)
+- Rimossi da `src/styles/theme.css` i `::before` globali che duplicavano la foto hero (`apertura-guide.webp`) e le copertine delle 6 card vecchie già rese come `<img>` da `src/views/Blog.astro`, e gli override `padding:22px !important` sulle card.
+- `Blog.astro`: copertina di ogni card ricavata dalla prima immagine del corpo della guida (fallback blocchi foto / mappa storica), così anche le guide nuove 25–29/12 e le future mostrano la copertina fotografica; titolo card con `overflow-wrap:anywhere` (caso errore 0x800f081f).
+- Indicazione titolare 01/01/2027: voce topmenu «Magazine» sostituita con «Guide» (`chrome.nav.blog` in `src/i18n/locales/it.json`); menu condiviso, quindi etichetta aggiornata su tutte le pagine, URL invariato.

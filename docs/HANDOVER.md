@@ -115,3 +115,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 
 ## 30/12/2026 — /preview propagata su Trasys
 - Prossimo punto: CI verde, merge autorizzato, verifica live /preview (redirect login, noindex), generazione chiave review nel pannello da parte di Antonio, import guide esistenti sul server, collaudo deposito guida auto-approvata, attivazione newsletter TPS.
+
+## 31/12/2026 — Magazine/guide CSS doppie foto (PR in attesa ok merge)
+- Correzione locale Muse su indicazione titolare: rimossi `::before` duplicanti hero/copertine, copertina card da prima immagine guida per tutte le guide. Prossimo punto: ok Antonio al merge, deploy, verifica live /guide/.
+- Aggiornamento 01/01/2027: stessa PR include voce topmenu «Guide» al posto di «Magazine» (menu condiviso, URL invariato). Prossimo punto invariato: ok Antonio al merge.
