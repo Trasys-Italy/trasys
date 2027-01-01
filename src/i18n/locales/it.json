@@ -139,7 +139,7 @@
       {
         "h": "Newsletter",
         "p": [
-          "Se ti iscrivi alla newsletter trattiamo il tuo indirizzo email, la data e la versione del consenso e un'impronta non reversibile dell'indirizzo IP usata solo contro gli abusi. L'iscrizione avviene con doppio consenso: casella non spuntata e conferma tramite il link che ti inviamo per email; senza conferma l'indirizzo viene cancellato.",
+          "Se ti iscrivi alla newsletter trattiamo il tuo indirizzo email, la data e la versione del consenso e un'impronta non reversibile dell'indirizzo IP usata solo contro gli abusi. L'iscrizione avviene con doppio consenso: casella non spuntata e conferma tramite il link che ti inviamo per email; senza conferma l'indirizzo viene cancellato dopo 30 giorni.",
           "Usiamo questi dati solo per inviarti la newsletter di {owner}, con le nuove guide e le novità del sito. La base giuridica è il tuo consenso (art. 6, par. 1, lett. a, GDPR), che puoi revocare in qualsiasi momento con il link di cancellazione presente in ogni email: l'indirizzo viene allora rimosso dalla lista. I dati sono conservati sui nostri server, in un archivio non accessibile dal web, e non sono ceduti a terzi."
         ]
       },

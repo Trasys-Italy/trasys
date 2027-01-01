@@ -295,3 +295,4 @@
 - Base: ramo `claude/project-thread-ft25je` @ `dead04d` (AntiSpam 1.1.0), branch `claude/project-thread-eug3sl`. Richiesta del titolare: iscritti visibili, reinvio della conferma, cancellazione dal pannello e dal sito.
 - `tps/plugins/tps-newsletter-social` identico al master; tema 0.6.3 in `vendor/tps/` (impronta aggiornata in `ci.yml` e `deploy.yml`); tolto `faviconOverlay` da `astro.config.mjs`, come previsto con il tema 0.6.2. Locali: testi in `src/i18n/locales/it.json`, adattatore `public/api/newsletter.php` (cancellazione possibile anche con il plugin spento).
 - Prove: build, test PHP, percorso completo nel browser in locale con posta simulata. Non provato sul server né con Turnstile acceso.
+- Iscrizioni mai confermate eliminate dopo 30 giorni dal giro orario; informativa precisata con il termine.
