@@ -286,3 +286,7 @@
 - Base `main` @ `c5172e1`, branch `claude/project-thread-84bc0c`. Dopo la correzione automatica restavano 11 «Foto senza width e height» (5 articoli, 6 in `/servizi/`): sono SVG con il solo `viewBox`, che PHP non misura.
 - `tps/plugins/tps-image-optimizer` copiato dal master, identico; non ci sono più modifiche locali. CI: estensioni `gd` e `pdo_sqlite`, così il test del plugin gira davvero invece di essere saltato.
 - Prove sulle pagine compilate in locale: 55 correzioni, nessuna segnalazione residua (prima 11); misura mostrata delle foto SVG identica su computer e telefono in `/servizi/` e in un articolo. Non provato sul server.
+
+## 01/01/2027 — AntiSpam 1.0.2 dal master: link a Cloudflare
+- Base: ramo `claude/project-thread-84bc0c` @ `ec554b7` (Foto 0.2.0), branch `claude/project-thread-ft25je`. Richiesta del titolare: nel riquadro AntiSpam mancava il link a Cloudflare.
+- Copiati identici dal master: `tps/plugins/tps-security`, `backend/dashboard-v020.css`, `backend/webcore-ui-v100.css` (campi di testo lunghi allineati agli altri), `tests/tps-security-panel.php`. Non provato sul server.

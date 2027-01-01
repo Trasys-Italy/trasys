@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **AntiSpam 1.0.2 (01/01/2027, ramo `claude/project-thread-ft25je`, sopra `claude/project-thread-84bc0c`, NON pubblicato)**: dal master, link a Cloudflare Turnstile nel riquadro AntiSpam e campo «Domini autorizzati» allineato. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa, che contiene anche Foto 0.2.0 e pubblica tutto insieme.
+
 > **Foto 0.2.0 (01/01/2027, ramo `claude/project-thread-84bc0c`, NON pubblicato)**: plugin Foto identico al master, che ora misura anche gli SVG. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica su www.trasys.it); dopo la pubblicazione Foto → «Controlla le pagine adesso», perché ogni pubblicazione riscrive le pagine.
 
 > **Voce «Blog» nel menu (01/01/2027, stessa PR delle copertine, NON pubblicata)**: su richiesta del titolare le voci «Guide» (menu) e «Magazine e guide» (footer) diventano «Blog». Titolo della pagina `/blog/` e testi invariati.
