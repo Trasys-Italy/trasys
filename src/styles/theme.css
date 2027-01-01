@@ -101,42 +101,17 @@ body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul > l
   padding:10px 16px; border-radius:12px; background:#eef2ff; text-decoration:none; overflow-wrap:anywhere;
 }
 body article.tps-page[data-tps-content="pages/contatti"] .tps-page-body > ul > li a[href^="https://wa.me/"] {background:#25d366;color:#06351f;border-radius:999px;font-weight:700}
-body main > section:has(> ul.posts) {position:relative;padding-block:clamp(32px,5vw,64px)}
-body main > section:has(> ul.posts) > h1, body main > section:has(> ul.posts) > p.lead {max-width:60%}
-body main > section:has(> ul.posts) > p.lead {min-height:110px; color:var(--ink-muted); font-size:1.15rem; line-height:1.55; margin:0 0 30px}
-body main > section:has(> ul.posts)::before {
-  content:""; position:absolute; top:clamp(32px,5vw,64px); right:var(--gutter); width:32%; height:180px; border-radius:20px;
-  background:#e9efff url('/corporate/apertura-guide.webp') center/cover no-repeat; 
-}
-body main > section > ul.posts {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0; margin:16px 0 0; list-style:none;
-}
-body main > section > ul.posts > li {
-  min-width:0; padding:22px; margin:0; border:1px solid var(--line); border-top:4px solid #2355ef; border-radius:18px;
-  overflow:hidden; box-shadow:0 5px 16px #203a6b0a; background:white;
-}
-body main > section > ul.posts > li:nth-child(3n+2){border-top-color:#7847f2}
-body main > section > ul.posts > li:nth-child(3n+3){border-top-color:#008e91}
-body main > section > ul.posts > li > h2 {font-size:1.35rem; line-height:1.25; margin:0 0 12px; letter-spacing:-.02em}
-body main > section > ul.posts > li > p {line-height:1.6; color:var(--ink-muted)}
-body main > section > ul.posts > li > p.meta {font-size:.875rem; margin-top:12px}
 @media (max-width:1000px) {
-  body article.tps-page[data-tps-content="pages/servizi"] .tps-page-body > ul, body main > section > ul.posts {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body article.tps-page[data-tps-content="pages/servizi"] .tps-page-body > ul {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:680px) {
-  body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) .tps-page-body > ul, body main > section > ul.posts {grid-template-columns:1fr}
+  body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) .tps-page-body > ul {grid-template-columns:1fr}
   body article.tps-page .tps-page-body > p:first-child:has(> img) > img {float:none; display:block; width:100%; max-width:none; height:auto; margin:0 0 20px}
-  body main > section:has(> ul.posts)::before {position:static; display:block; width:100%; height:auto; aspect-ratio:16/7; margin:0 0 24px}
-  body main > section:has(> ul.posts) > h1, body main > section:has(> ul.posts) > p.lead {max-width:none; min-height:0}
 }
-
+/* Magazine/guide: hero e card sono resi da src/views/Blog.astro con stili propri;
+ * niente ::before globali qui, duplicavano foto hero e copertine. */
 /* Collaudo LIVE: il CSS scoped di TPS limita le righe del Magazine a 760px
  * e sovrascrive i margini delle schede. Manteniamo il contenitore generale. */
-body main > section > ul.posts {max-width:none !important; width:100%}
-body main > section > ul.posts > li {padding:22px !important; border-top:4px solid #2355ef !important}
-body main > section > ul.posts > li:nth-child(3n+2){border-top-color:#7847f2 !important}
-body main > section > ul.posts > li:nth-child(3n+3){border-top-color:#008e91 !important}
-body main > section > ul.posts > li > h2 {font-size:1.35rem !important}
 body article.tps-page:is([data-tps-content="pages/chi-siamo"],[data-tps-content="pages/servizi"],[data-tps-content="pages/progetti"],[data-tps-content="pages/trasys-labs"],[data-tps-content="pages/contatti"]) > .tps-page-body > p:first-child:has(> img) {max-width:none}
 
 /* P1 coerenza grafica (20/12/2026): stesso trattamento Bright Corporate per le
@@ -181,24 +156,6 @@ body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tp
   body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) .tps-page-body > ul {grid-template-columns:1fr}
   body article.tps-page:is([data-tps-content="pages/siti-web-e-commerce"],[data-tps-content="pages/sviluppo-software"],[data-tps-content="pages/ai-automazione"]) > .tps-page-body > p:first-child:has(> img) > img {float:none; display:block; width:100%; max-width:none; height:auto; margin:0 0 20px}
 }
-/* Copertine Magazine: la stessa illustrazione in homepage e indice /guide/
- * (coerenza richiesta il 20/12/2026), distinta per ogni guida. Sfondo
- * decorativo CSS: il titolo della card resta il testo accessibile. */
-body main > section > ul.posts > li:has(a[href*="automazione-ai-processi-controllo-umano"])::before,
-body main > section > ul.posts > li:has(a[href*="digitalizzare-processi-pmi"])::before,
-body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-come-progettarlo"])::before,
-body main > section > ul.posts > li:has(a[href*="memoria-piena-smartphone"])::before,
-body main > section > ul.posts > li:has(a[href*="pc-windows-lento"])::before,
-body main > section > ul.posts > li:has(a[href*="wifi-connesso-senza-internet"])::before {
-  content:""; display:block; margin:-22px -22px 18px; aspect-ratio:16/9; background:#eef2ff center/cover no-repeat;
-}
-body main > section > ul.posts > li:has(a[href*="automazione-ai-processi-controllo-umano"])::before {background-image:url('/corporate/apertura-ai-automazione.webp')}
-body main > section > ul.posts > li:has(a[href*="digitalizzare-processi-pmi"])::before {background-image:url('/corporate/articolo-digitalizzare-pmi.svg')}
-body main > section > ul.posts > li:has(a[href*="sito-istituzionale-aziendale-come-progettarlo"])::before {background-image:url('/corporate/articolo-sito-istituzionale.svg')}
-body main > section > ul.posts > li:has(a[href*="memoria-piena-smartphone"])::before {background-image:url('/corporate/articolo-memoria-smartphone.svg')}
-body main > section > ul.posts > li:has(a[href*="pc-windows-lento"])::before {background-image:url('/corporate/articolo-pc-lento.svg')}
-body main > section > ul.posts > li:has(a[href*="wifi-connesso-senza-internet"])::before {background-image:url('/corporate/articolo-wifi.svg')}
-
 /* Header mobile (20/12/2026): logo, ricerca e menu su una riga, placeholder
  * «Cerca…» sempre leggibile per intero, niente overflow. */
 @media (max-width: 680px) {

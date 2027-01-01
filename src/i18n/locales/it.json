@@ -15,7 +15,7 @@
       "about": "Chi siamo",
       "services": "Servizi",
       "projects": "Progetti",
-      "blog": "Magazine",
+      "blog": "Guide",
       "contact": "Contatti"
     },
     "whatsappOrder": "Scrivici su WhatsApp",
@@ -71,11 +71,11 @@
   },
   "newsletter": {
     "title": "Newsletter | Trasys",
-    "description": "Iscriviti alla newsletter.",
+    "description": "Iscriviti alla newsletter di Trasys: ricevi via email le nuove guide pratiche su PC, smartphone e strumenti digitali. Ti cancelli con un clic.",
     "h1": "Newsletter",
     "lead": "Una mail quando pubblichiamo qualcosa di nuovo. Cancellazione con un clic.",
-    "boxTitle": "Ricevi le novità",
-    "boxText": "Al massimo un paio di volte al mese.",
+    "boxTitle": "Ricevi le nuove guide via email",
+    "boxText": "Una mail quando pubblichiamo una nuova guida. Ti cancelli con un clic, quando vuoi.",
     "email": "La tua email",
     "submit": "Iscriviti",
     "consent": "Acconsento a ricevere la newsletter. Ho letto l'informativa privacy.",
