@@ -31,7 +31,7 @@ Quando invece serve uno strumento nuovo, i criteri di scelta contano più delle 
 
 Estendere un cambiamento a tutta l'azienda in una volta sola moltiplica i rischi: se il processo nuovo ha un difetto, lo scoprite ovunque contemporaneamente. Meglio un progetto pilota su un perimetro ristretto — un reparto, una categoria di richieste, un gruppo di utenti — con criteri di successo scritti prima: la misura scelta all'inizio deve migliorare, gli errori non devono aumentare, le persone devono riuscire a usarlo senza scorciatoie parallele. Durante il pilota raccogliete i problemi veri, correggete il processo e solo dopo estendete. Un pilota che "fallisce" in piccolo è un successo economico: vi ha risparmiato un fallimento in grande.
 
-Lo stesso vale quando nel processo entra l'intelligenza artificiale: prima si riordina e si misura, poi si automatizza, con i controlli descritti nella guida su [automazione con AI e controllo umano](/guide/automazione-ai-processi-controllo-umano/).
+Lo stesso vale quando nel processo entra l'intelligenza artificiale: prima si riordina e si misura, poi si automatizza, con i controlli descritti nella guida su [automazione con AI e controllo umano](/blog/automazione-ai-processi-controllo-umano/).
 
 ## Sicurezza e privacy non sono un capitolo a parte
 

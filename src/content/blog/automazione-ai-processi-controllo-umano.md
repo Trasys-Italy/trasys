@@ -72,7 +72,7 @@ Risposte vaghe su approvazioni, dati e registro sono un segnale da prendere sul 
 
 Automatizzare un processo che nessuno ha descritto, sperando che lo strumento lo riordini da solo. Partire dall'attività più delicata invece che da quella più ripetitiva e verificabile. Dare al sistema accessi ampi "per comodità", invece di quelli strettamente necessari. Misurare solo il tempo risparmiato e non gli errori introdotti. Dimenticare che il processo manuale resta il piano B e va tenuto praticabile.
 
-Se state valutando da dove iniziare in azienda, la guida su [come digitalizzare i processi di una PMI](/guide/digitalizzare-processi-pmi-da-dove-iniziare/) aiuta a mettere in ordine le priorità prima di scegliere gli strumenti; la pagina dedicata ad [AI e automazione](/ai-automazione/) descrive invece come affrontiamo questi progetti. Per un confronto sul vostro caso, potete [scriverci dal modulo di contatto](/contatti/#modulo) indicando l'attività che vorreste automatizzare e chi oggi la svolge.
+Se state valutando da dove iniziare in azienda, la guida su [come digitalizzare i processi di una PMI](/blog/digitalizzare-processi-pmi-da-dove-iniziare/) aiuta a mettere in ordine le priorità prima di scegliere gli strumenti; la pagina dedicata ad [AI e automazione](/ai-automazione/) descrive invece come affrontiamo questi progetti. Per un confronto sul vostro caso, potete [scriverci dal modulo di contatto](/contatti/#modulo) indicando l'attività che vorreste automatizzare e chi oggi la svolge.
 
 ## Fonti
 

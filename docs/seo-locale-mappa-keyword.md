@@ -32,7 +32,7 @@ per le query locali qui sotto.
 | `/aree-servite/` | servizi digitali Bergamo Brescia Monza Milano | web agency Bergamo e provincia, partner tecnologico Lombardia | transazionale locale |
 | `/contatti/` | contatti Trasys Bergamo | preventivo sito web Bergamo, consulenza digitale Bergamo | transazionale contatto |
 | `/chi-siamo/` | Trasys azienda IT Bergamo dal 2011 | azienda informatica Bergamo | brand/fiducia |
-| `/guide/` + guide | intenti informativi per settore | vedi piano editoriale sotto | informativo |
+| `/blog/` + guide | intenti informativi per settore | vedi piano editoriale sotto | informativo |
 
 ## Parole chiave seme del titolare: dove sono assegnate
 

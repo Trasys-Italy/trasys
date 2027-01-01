@@ -1,6 +1,6 @@
 # Guide di Trasys — regole editoriali
 
-Sezione **Guide** (`/guide/`): soluzioni pratiche ai problemi informatici di tutti i giorni. Obiettivo: farci conoscere e portare traffico organico.
+Sezione **Magazine e guide** (`/blog/`, prima `/guide/`): soluzioni pratiche ai problemi informatici di tutti i giorni. Obiettivo: farci conoscere e portare traffico organico.
 
 ## Frequenza
 3 guide al giorno, pubblicate in automatico (attività pianificata di Claude), in italiano. Una guida per file in `src/content/blog/<slug>.md`.

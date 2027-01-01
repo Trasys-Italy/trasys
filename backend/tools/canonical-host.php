@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 // Host canonico Trasys: inserisce nel .htaccess del sito il redirect 301 dal dominio
-// senza "www" all'host di produzione (www.trasys.it), dove gira il pannello TPS.
+// senza "www" all'host di produzione (www.trasys.it), dove gira il pannello TPS, e i 301
+// permanenti degli articoli da /guide/ a /blog/ (non toglierli: i motori di ricerca li usano).
 // Il deploy cPanel non sovrascrive il .htaccess di root (regole di dominio e blocchi
 // del Core restano sul server): questo strumento, avviato dal .cpanel.yml dopo la
 // sincronizzazione, mantiene aggiornato solo il blocco marcato qui sotto.
@@ -19,6 +20,9 @@ function trsCanonicalBlock(string $domain, string $canonicalHost): string
     return TRS_CANONICAL_BEGIN . "\n"
         . "<IfModule mod_rewrite.c>\n"
         . "RewriteEngine On\n"
+        // Articoli spostati da /guide/ a /blog/ (directory comune TPS): un solo 301, anche senza www o senza barra finale.
+        . "RewriteRule ^guide/?\$ https://{$canonicalHost}/blog/ [R=301,L]\n"
+        . "RewriteRule ^guide/([a-z0-9-]+)/?\$ https://{$canonicalHost}/blog/\$1/ [R=301,L]\n"
         . "RewriteCond %{HTTP_HOST} ^{$pattern}\$ [NC]\n"
         . "RewriteCond %{REQUEST_URI} !^/\\.well-known/\n"
         . "RewriteRule ^ https://{$canonicalHost}%{REQUEST_URI} [R=301,L]\n"

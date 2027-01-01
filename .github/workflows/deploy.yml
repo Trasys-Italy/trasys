@@ -200,7 +200,9 @@ jobs:
           sleep 5; ok=1
           v=$(curl -fsS --max-time 20 "$SITE_URL/version.txt" || true); echo "Versione online: ${v:-—}"
           [ "$v" = "$GITHUB_SHA" ] || { echo "::error::la versione online non è questo commit"; ok=0; }
-          for p in / /guide/ /servizi/ /sitemap.xml; do c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL$p" || echo 000); echo "$p: HTTP $c"; [ "$c" = 200 ] || ok=0; done
+          for p in / /blog/ /servizi/ /sitemap.xml; do c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL$p" || echo 000); echo "$p: HTTP $c"; [ "$c" = 200 ] || ok=0; done
+          # Articoli spostati da /guide/ a /blog/ (01/01/2027): il 301 deve restare, lo usano i motori di ricerca
+          for s in '' wifi-connesso-senza-internet/; do r=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "$SITE_URL/guide/$s" || echo 000); echo "/guide/$s: $r"; [ "$r" = "301 $SITE_URL/blog/$s" ] || { echo "::error::redirect 301 mancante per /guide/$s"; ok=0; }; done
           echo "/backend/: HTTP $(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/backend/" || echo errore)"
           c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/backend/tools/content-run.php" || echo 000); echo "/backend/tools/ (deve essere 403): HTTP $c"; [ "$c" = 403 ] || ok=0
           c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/backend/plugins/tps-security/src/TpsSecurity.php" || echo 000); echo "/backend/plugins/ (deve essere 403): HTTP $c"; [ "$c" = 403 ] || ok=0

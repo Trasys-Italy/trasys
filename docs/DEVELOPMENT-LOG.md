@@ -259,3 +259,11 @@
 - Locali: `backend/site.php` (`langs`), caricamento dello script GA4 in `public/tps-avviso.js`, evento `tps:lead` in `src/views/Contatti.astro`, informativa privacy, `scripts/release-package.sh`, `tests/analytics-api.php`.
 - La misurazione è spenta alla pubblicazione: nessun cookie nuovo finché il titolare non la attiva.
 - Prossimo passo: ok del titolare, merge, collegamento della proprietà GA4.
+
+## 2027-01-01 — Claude (master editor) — Articoli da /guide/ a /blog/ con redirect 301
+
+- Base `main` @ `675552f`, branch `claude/project-thread-tawhbt`. Richiesta del titolare: directory comune `/blog/` per tutti i siti TPS, redirect per i motori di ricerca.
+- `src/i18n/config.ts`: elenco in `/blog/`, articoli in `/blog/<slug>/`. L'etichetta «Magazine e guide» non cambia. Collegamenti interni aggiornati in 11 articoli.
+- `backend/tools/canonical-host.php` e `public/.htaccess`: 301 da `/guide/` e `/guide/<slug>/`, in un solo passaggio anche senza www o senza barra finale. Il deploy li scrive nel `.htaccess` del server e poi li verifica (`deploy.yml`).
+- Newsletter: sezione `blog` e `moved` da `guide`, così gli iscritti non ricevono di nuovo gli articoli già noti. Plugin 0.2.2 e `content-review.php` copiati dal master (PR con lo stesso nome di ramo).
+- Prove: 34 pagine prima e dopo, stessi contenuti con il solo cambio di directory; sitemap coerente; redirect provati con Apache in locale; test PHP verdi. Live non ancora provato.
