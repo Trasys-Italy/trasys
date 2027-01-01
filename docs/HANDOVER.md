@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **SEO Manager 0.8.0 e link a `/aree-servite/` (01/01/2027, ramo `claude/project-thread-xj3vbk`, NON pubblicato)**: plugin identico al master (segnalazione upakk #197): riquadri GA4 in SEO → Panoramica, indicizzazione controllata sugli indirizzi della sitemap pubblicata (`/blog/`). Link alle aree servite nel testo di homepage, Chi siamo e landing 200 €. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica); in Search Console inviare di nuovo la sitemap e chiedere l'indicizzazione di `/aree-servite/`.
+
 > **Voce «Blog» nel menu (01/01/2027, stessa PR delle copertine, NON pubblicata)**: su richiesta del titolare le voci «Guide» (menu) e «Magazine e guide» (footer) diventano «Blog». Titolo della pagina `/blog/` e testi invariati.
 
 > **Copertine rotte nel Magazine (01/01/2027, ramo `claude/project-thread-tawhbt`, NON pubblicato)**: file dei contenuti copiati dal master (`backend/content/content-body.php`) e `moved_sections` in `backend/site.php`. Alla pubblicazione il comando `sync` porta in cima la foto già caricata dei sei articoli dal 30/12 al 01/01 e corregge i quattro link a `/guide/`; ogni modifica è annullabile dall'editor. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa; verificare online `/blog/` e i sei articoli. Restano i segnaposto `[immagine: …]`: aspettano l'indicazione di Muse.

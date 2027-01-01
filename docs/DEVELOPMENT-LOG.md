@@ -281,3 +281,8 @@
 
 ## 01/01/2027 — Voce «Blog» nel menu e nel footer
 - Richiesta del titolare. Solo `src/i18n/locales/it.json`: etichette di navigazione. Indirizzi, titolo e H1 di `/blog/` invariati. Controllato in locale su computer e telefono.
+
+## 01/01/2027 — SEO Manager 0.8.0 e link interni a /aree-servite/
+- Base `main` @ `c5172e1`, ramo `claude/project-thread-xj3vbk`. `tps/plugins/tps-seo-manager` copiato dal master, identico.
+- `/aree-servite/` era già collegata dal footer di ogni pagina e dal testo di Servizi, Servizi offerti, Contatti e delle tre pagine servizio. Aggiunto il link nel testo di homepage, Chi siamo e landing 200 €.
+- Prove: test PHP e build di produzione in locale (34 pagine, 30 URL in sitemap, nessuno in `/guide/`); homepage guardata su computer e telefono.
