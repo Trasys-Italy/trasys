@@ -1,6 +1,6 @@
 # HANDOVER — sito Trasys
 
-> **AntiSpam 1.0.2 (01/01/2027, ramo `claude/project-thread-ft25je`, sopra `claude/project-thread-84bc0c`, NON pubblicato)**: dal master, link a Cloudflare Turnstile nel riquadro AntiSpam e campo «Domini autorizzati» allineato. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa, che contiene anche Foto 0.2.0 e pubblica tutto insieme.
+> **AntiSpam 1.1.0 (01/01/2027, ramo `claude/project-thread-ft25je`, sopra `claude/project-thread-84bc0c`, NON pubblicato)**: dal master, chiavi, domini e servizi con un solo salvataggio, link a Cloudflare, «Registro sicurezza» chiuso all'apertura. Le chiavi già salvate restano valide. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa, che contiene anche Foto 0.2.0 e pubblica tutto insieme; poi provare un salvataggio con le chiavi vere.
 
 > **Foto 0.2.0 (01/01/2027, ramo `claude/project-thread-84bc0c`, NON pubblicato)**: plugin Foto identico al master, che ora misura anche gli SVG. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica su www.trasys.it); dopo la pubblicazione Foto → «Controlla le pagine adesso», perché ogni pubblicazione riscrive le pagine.
 
