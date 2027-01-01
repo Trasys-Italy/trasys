@@ -36,7 +36,7 @@
 
 ## Stato (17/12/2026)
 - `Trasys-Italy/trasys` (pubblico, trasferito da `edomea/trasys` il 19/12/2026), ramo `main`. Ogni push su `main` pubblica su **www.trasys.it** (workflow `deploy.yml`, ZIP + API cPanel, cartella `~/trasys.it`). Niente staging (decisione del titolare).
-- Tema `@edomea/tps-theme` 0.6.3 da `vendor/tps/` (release del master `edomea/upakk`).
+- Tema `@edomea/tps-theme` 0.6.4 da `vendor/tps/` (release del master `edomea/upakk`).
 - Marchio, palette e caratteri Trasys applicati (`brand/`, `src/styles/`). Sito solo in italiano.
 - Pagine: Home, Chi siamo, Servizi, Progetti, Contatti, Guide, Privacy. Regole delle guide: `docs/guide-editoriali.md`.
 - Collegamento cPanel verificato (`cpanel-test.yml`, sola lettura). L'account cPanel ospita anche altri siti (upakk, ipernatura, studio.trasys.it): non toccarli.

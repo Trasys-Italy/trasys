@@ -76,6 +76,10 @@
     "lead": "Una mail quando pubblichiamo qualcosa di nuovo. Cancellazione con un clic.",
     "boxTitle": "Ricevi le nuove guide via email",
     "boxText": "Una mail quando pubblichiamo una nuova guida.",
+    "article": {
+      "title": "Vuoi ricevere il nostro blog nella tua email?",
+      "text": "Lasciaci il tuo indirizzo: ricevi le nuove guide appena escono. Puoi cancellarti quando vuoi, con un clic."
+    },
     "email": "La tua email",
     "submit": "Iscriviti",
     "consent": "Acconsento a ricevere la newsletter. Ho letto l'informativa privacy.",
@@ -146,14 +150,14 @@
       {
         "h": "Cookie",
         "p": [
-          "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo e, per la durata della sessione di navigazione, dei dati di provenienza di un'eventuale campagna pubblicitaria da allegare a una richiesta inviata tramite il modulo contatti. Non usiamo cookie pubblicitari o di profilazione. I cookie statistici di Google Analytics 4 si usano solo se dai il consenso, come spiegato qui sotto."
+          "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo, del fatto che hai confermato l'iscrizione alla newsletter (senza il tuo indirizzo, per non riproporti il modulo a fine articolo) e, per la durata della sessione di navigazione, dei dati di provenienza di un'eventuale campagna pubblicitaria da allegare a una richiesta inviata tramite il modulo contatti. Non usiamo cookie pubblicitari o di profilazione. I cookie statistici di Google Analytics 4 si usano solo se dai il consenso, come spiegato qui sotto."
         ]
       },
       {
         "h": "Google Analytics 4 (solo con il tuo consenso)",
         "p": [
           "Se accetti i cookie statistici usiamo Google Analytics 4, fornito da Google Ireland Limited, per capire come viene usato il sito e quante richieste di contatto arrivano. La base giuridica è il tuo consenso (art. 6, par. 1, lett. a, GDPR). Prima della scelta, e se rifiuti, non carichiamo nulla da Google Analytics e non inviamo dati.",
-          "Con il consenso Google riceve dati sulla navigazione: pagine visitate, provenienza, tipo di dispositivo e browser, area geografica approssimativa, un identificativo casuale salvato nei cookie _ga (si cancellano 180 giorni dopo l'ultima visita) e il tipo di contatto usato, ad esempio modulo inviato o clic sul telefono. Non inviamo nome, recapiti o testo delle richieste. Le funzioni pubblicitarie sono disattivate. Google può trattare i dati anche negli Stati Uniti, sulla base del Data Privacy Framework UE-USA e delle clausole contrattuali tipo.",
+          "Con il consenso Google riceve dati sulla navigazione: pagine visitate, provenienza, tipo di dispositivo e browser, area geografica approssimativa, un identificativo casuale salvato nei cookie _ga (si cancellano 180 giorni dopo l'ultima visita) e il tipo di contatto usato, ad esempio modulo inviato, clic sul telefono o richiesta di iscrizione alla newsletter. Non inviamo nome, recapiti o testo delle richieste. Le funzioni pubblicitarie sono disattivate. Google può trattare i dati anche negli Stati Uniti, sulla base del Data Privacy Framework UE-USA e delle clausole contrattuali tipo.",
           "La scelta vale 180 giorni. Puoi cambiarla o ritirare il consenso quando vuoi con \"Riapri informativa cookie\" in fondo a ogni pagina: i cookie di Google Analytics vengono cancellati dal browser."
         ]
       },
@@ -178,7 +182,7 @@
       {
         "h": "Aggiornamenti",
         "p": [
-          "Ultimo aggiornamento: 31 dicembre 2026."
+          "Ultimo aggiornamento: 1 gennaio 2027."
         ]
       }
     ]
