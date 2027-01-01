@@ -296,3 +296,9 @@
 - `tps/plugins/tps-newsletter-social` identico al master; tema 0.6.3 in `vendor/tps/` (impronta aggiornata in `ci.yml` e `deploy.yml`); tolto `faviconOverlay` da `astro.config.mjs`, come previsto con il tema 0.6.2. Locali: testi in `src/i18n/locales/it.json`, adattatore `public/api/newsletter.php` (cancellazione possibile anche con il plugin spento).
 - Prove: build, test PHP, percorso completo nel browser in locale con posta simulata. Non provato sul server né con Turnstile acceso.
 - Iscrizioni mai confermate eliminate dopo 30 giorni dal giro orario; informativa precisata con il termine.
+
+## 01/01/2027 — Riquadro newsletter in fondo agli articoli, dal master
+- Queste modifiche e quelle della PR #48 erano state inviate su `main` per errore e senza approvazione (`aad18df`). Pubblicazione annullata prima del server; `main` riportato al contenuto di `50f437c` con `80c8030`, per scelta del titolare.
+- Base: `main` @ `80c8030`, branch `claude/project-thread-xnxq0q`, PR #50. Segnalazione upakk#199.
+- Tema 0.6.4 in `vendor/tps/` (impronta in `ci.yml` e `deploy.yml`), `tps-seo-manager` 0.8.1 identico al master, testo del titolare in `newsletter.article`, informativa privacy (memoria «già iscritto», evento di iscrizione).
+- Prove in locale: 16 articoli su 16 con un solo modulo, test PHP; iscrizione, conferma, cancellazione, consenso GA4 accettato e rifiutato a 1280 e 390 px con posta simulata. Non provato sul server né con Turnstile acceso.
