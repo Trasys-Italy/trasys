@@ -141,4 +141,28 @@ try {
 } finally {
     exec('rm -rf ' . escapeshellarg($d));
 }
+// AntiSpam Cloudflare (simulato): spento = si invia; acceso = serve un controllo valido; non risponde = messaggio con contatti.
+require_once __DIR__ . '/../tps/plugins/tps-security/src/TpsSecurity.php';
+$tsDir = sys_get_temp_dir() . '/trs-cf-' . bin2hex(random_bytes(4)); mkdir($tsDir, 0700);
+file_put_contents($tsDir . '/app.key', base64_encode(random_bytes(32))); chmod($tsDir . '/app.key', 0600);
+$cfAction = 'tps_security_test'; $cfDown = false;
+$tsSec = TpsSecurity::forInstall($tsDir, ['www.trasys.it'], function ($u, $f) use (&$cfAction, &$cfDown) {
+    if ($cfDown) throw new RuntimeException('rete');
+    return ['status' => 200, 'body' => json_encode(['success' => str_starts_with($f['response'], 'good'), 'hostname' => 'www.trasys.it', 'action' => $cfAction])];
+});
+okc(trsContactAntispam(null, '', '') === null && trsContactAntispam($tsSec, '', '') === null, 'protezione spenta: nessun blocco');
+okc($tsSec->save('0x4AAAAAAAB_cdEfGhIjKlMn', '0x4AAAAAAAB_cdEfGhIjKlMnOpQrStUvWxYz012345', [], ['contact' => true], 'good-1', '')->allowed, 'protezione accesa');
+$cfAction = 'contact';
+okc(trsContactAntispam($tsSec, 'good-2', '') === null, 'controllo valido');
+foreach (['' => 422, 'good-2' => 422, 'bad' => 422] as $tokenIn => $code) {
+    $b = trsContactAntispam($tsSec, (string)$tokenIn, '');
+    okc($b !== null && $b[0] === $code && str_contains($b[1], 'contattaci'), 'bloccato: ' . $tokenIn);
+}
+$cfAction = 'newsletter';
+okc(trsContactAntispam($tsSec, 'good-3', '') !== null, 'controllo di un altro modulo rifiutato');
+$cfDown = true;
+okc((trsContactAntispam($tsSec, 'good-4', '')[0] ?? 0) === 503, 'Cloudflare non risponde');
+foreach (glob($tsDir . '/{,.}*', GLOB_BRACE) as $f) if (is_file($f)) unlink($f);
+rmdir($tsDir);
+
 echo "Modulo contatti: validazione, email, origine, rate-limit — OK\n";

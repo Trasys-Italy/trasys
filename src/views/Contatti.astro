@@ -77,7 +77,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
               </label>
               <span class="field-error" id="err-privacy" hidden></span>
             </p>
+            <div class="antispam" id="cf-antispam"></div>
             <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+            <p class="form-alt" id="form-alt" hidden>
+              <a id="form-alt-mail" href="mailto:info@trasys.it">Scrivi a info@trasys.it</a>
+              <a href="tel:+393510009000">Chiama +39 351 000 9000</a>
+              <a href={wa} target="_blank" rel="noopener">WhatsApp</a>
+            </p>
             <button class="up-btn up-btn-primary submit-btn" type="submit">Invia la richiesta</button>
             <noscript><p class="muted">Per inviare il modulo serve JavaScript attivo; in alternativa scrivici a <a href="mailto:info@trasys.it">info@trasys.it</a> o chiamaci al <a href="tel:+393510009000">+39 351 000 9000</a>.</p></noscript>
           </form>
@@ -136,7 +142,15 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
         if (input && typeof v === 'string') input.value = v.slice(0, 200);
       }
     } catch { /* provenienza facoltativa: il modulo funziona comunque */ }
+    const alt = document.getElementById('form-alt')!;
+    const altMail = document.getElementById('form-alt-mail') as HTMLAnchorElement;
+    // Contatti diretti sotto il messaggio; l'email riprende il testo già scritto, così non va perso.
+    const showAlt = () => {
+      altMail.href = 'mailto:info@trasys.it?subject=' + encodeURIComponent('Richiesta dal sito trasys.it') + '&body=' + encodeURIComponent(value('messaggio').slice(0, 1500));
+      alt.hidden = false;
+    };
     const showStatus = (text: string, ok: boolean) => {
+      alt.hidden = true;
       status.hidden = false;
       status.textContent = text;
       status.className = 'form-status ' + (ok ? 'is-ok' : 'is-error');
@@ -175,11 +189,49 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
       if (name) setError(name, '');
       if (name === 'email' || name === 'telefono') { setError('email', ''); setError('telefono', ''); }
     });
+    // TPS Security — AntiSpam: Cloudflare Turnstile si carica solo quando qualcuno inizia a compilare il modulo.
+    type TS = { render: (el: Element, o: Record<string, unknown>) => string; reset: (id: string) => void };
+    const ts = () => (window as unknown as { turnstile: TS }).turnstile;
+    const box = document.getElementById('cf-antispam')!;
+    const KO = 'Il controllo di sicurezza non si carica, quindi il modulo non può partire. Ricarica la pagina oppure contattaci direttamente:';
+    let guard: 'off' | 'wait' | 'ok' | 'ko' = 'off';
+    let widget: string | null = null;
+    let armed: Promise<void> | null = null;
+    const fail = () => { guard = 'ko'; showStatus(KO, false); showAlt(); };
+    const arm = () => (armed ??= (async () => {
+      const key = await fetch(form.action + '?action=antispam', { headers: { Accept: 'application/json' } })
+        .then((r) => r.json()).then((j) => j.site_key ?? null).catch(() => null);
+      if (!key) return; // protezione spenta, o decide il server
+      guard = 'wait';
+      try {
+        if (!ts()) await new Promise<void>((ok, ko) => {
+          const s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
+          const timer = setTimeout(ko, 15000);
+          s.onload = () => { clearTimeout(timer); ok(); }; s.onerror = () => { clearTimeout(timer); ko(); };
+          document.head.appendChild(s);
+        });
+        widget = ts().render(box, {
+          sitekey: key, action: 'contact', size: 'flexible', theme: 'light', language: 'it',
+          callback: () => { if (guard === 'ko') { status.hidden = true; alt.hidden = true; } guard = 'ok'; },
+          'expired-callback': () => { guard = 'wait'; },
+          'error-callback': () => { fail(); return true; },
+        });
+      } catch { fail(); }
+    })());
+    form.addEventListener('focusin', arm, { once: true });
+    form.addEventListener('pointerdown', arm, { once: true });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       status.hidden = true;
+      alt.hidden = true;
       const first = validate();
       if (first) { showStatus('Controlla i campi evidenziati.', false); first.focus(); return; }
+      button.disabled = true;
+      await arm();
+      button.disabled = false;
+      if ((guard as string) === 'ko') { fail(); return; }
+      if ((guard as string) === 'wait') { showStatus('Completa il controllo di sicurezza qui sopra, poi invia di nuovo.', false); return; }
       button.disabled = true;
       button.textContent = 'Invio in corso…';
       try {
@@ -200,10 +252,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
           if (el && !firstErr) firstErr = el;
         }
         showStatus(body.error || 'Invio non riuscito. Riprova fra poco oppure scrivici a info@trasys.it.', false);
+        if (body.contatti) showAlt();
         firstErr?.focus();
       } catch {
         showStatus('Invio non riuscito. Controlla la connessione e riprova, oppure scrivici a info@trasys.it.', false);
       } finally {
+        // Ogni controllo vale per un solo invio: se ne chiede subito uno nuovo.
+        if (widget !== null) { guard = 'wait'; ts().reset(widget); }
         button.disabled = false;
         button.textContent = 'Invia la richiesta';
       }
@@ -235,6 +290,10 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
   .form-status { margin:20px 0 0; padding:14px 18px; border-radius:14px; font-weight:650; line-height:1.55; }
   .form-status.is-ok { background:#e7f6ee; color:#0d5c31; border:1px solid #128c4a55; }
   .form-status.is-error { background:#fdecea; color:#8f1d14; border:1px solid #b4231855; }
+  .antispam:not(:empty) { margin-top:20px; }
+  .form-alt { display:flex; flex-wrap:wrap; gap:4px 20px; margin:10px 0 0; }
+  .form-alt[hidden] { display:none; }
+  .form-alt a { display:inline-flex; min-height:44px; align-items:center; font-weight:650; }
   .submit-btn { margin-top:24px; min-height:52px; padding-inline:30px; font-size:1.05rem; cursor:pointer; }
   .submit-btn:disabled { opacity:.65; cursor:wait; }
   .contact-aside { padding:24px; border:1px solid var(--line); border-radius:20px; background:#fff; box-shadow:0 5px 16px #203a6b0a; }
