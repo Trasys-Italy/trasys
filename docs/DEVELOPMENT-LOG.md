@@ -267,3 +267,10 @@
 - `backend/tools/canonical-host.php` e `public/.htaccess`: 301 da `/guide/` e `/guide/<slug>/`, in un solo passaggio anche senza www o senza barra finale. Il deploy li scrive nel `.htaccess` del server e poi li verifica (`deploy.yml`).
 - Newsletter: sezione `blog` e `moved` da `guide`, così gli iscritti non ricevono di nuovo gli articoli già noti. Plugin 0.2.2 e `content-review.php` copiati dal master (PR con lo stesso nome di ramo).
 - Prove: 34 pagine prima e dopo, stessi contenuti con il solo cambio di directory; sitemap coerente; redirect provati con Apache in locale; test PHP verdi. Live non ancora provato.
+
+## 2027-01-01 — Claude (master editor) — SEO Manager 0.7.1 dal master
+
+- Base `main` @ `5b54372`, branch `claude/project-thread-1tgm2g`. Allineamento alla PR #188 di `Trasys-Italy/upakk`.
+- `tps/plugins/tps-seo-manager` copiato dal master, identico: nessuna tabella creata dentro una transazione aperta (su MySQL la chiuderebbe a metà).
+- `backend/content/content-store.php`: se una transazione viene chiusa a metà, l'errore lo dice chiaramente. L'operazione `track` delle richieste all'editor resta solo nel master.
+- Prove: test PHP e build in locale. Nessuna pagina modificata.
