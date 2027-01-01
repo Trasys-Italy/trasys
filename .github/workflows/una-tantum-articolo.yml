@@ -1,0 +1,42 @@
+name: Una tantum - sostituzione articolo Agent Skill
+# Chiesta dal titolare (01/01/2027, segnalazione upakk#203). Usa il comando "apply" già presente nel Core, parte solo da questo
+# ramo e non va unita a main. La versione precedente resta nello storico dell'editor (revisione annullabile).
+on:
+  push:
+    branches: [claude/project-thread-5k57c1]
+    paths: ['.github/workflows/una-tantum-articolo.yml']
+permissions:
+  contents: read
+concurrency:
+  group: deploy-www
+  cancel-in-progress: false
+jobs:
+  sostituisci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: cpanel-trasys
+    env:
+      CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+      CPANEL_USER: ${{ secrets.CPANEL_USER }}
+      CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+      SLUG: creare-agent-skill-claude-skill-md
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          H=$(printf '%s' "$CPANEL_HOST" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#[/?].*$##; s#:[0-9]+$##'); echo "::add-mask::$H"
+          AUTH="Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN"; BASE="https://$H:2083/execute"
+          home=$(curl -sS --max-time 120 -H "$AUTH" "$BASE/Variables/get_user_information" | jq -r '.data.home'); echo "::add-mask::$home"
+          [ -n "$home" ] && [ "$home" != null ] || { echo "::error::home non disponibile"; exit 1; }
+          priv="$home/trasys-private/production"
+          tool=(bash scripts/cpanel-run-once.sh trasys.it/backend/tools/content-run.php trasys-private/production/content.log)
+          leggi() { "${tool[@]}" export; curl -sS --max-time 120 -H "$AUTH" "$BASE/Fileman/get_file_content" --data-urlencode "dir=$priv" --data-urlencode "file=content-export.json" | jq -er '.data.content' > "$1"; }
+          leggi /tmp/prima.json
+          info=$(node contenuti-una-tantum/richiesta.mjs /tmp/prima.json "contenuti-una-tantum/$SLUG.md" "$SLUG" /tmp/richiesta.json); echo "::notice title=prima::$info"
+          r=$(curl -sS --max-time 120 -H "$AUTH" "$BASE/Fileman/save_file_content" --data-urlencode "dir=$priv" --data-urlencode "file=content-request.json" --data-urlencode "content@/tmp/richiesta.json")
+          [ "$(jq -r '.status' <<<"$r")" = 1 ] || { echo "::error::caricamento non riuscito"; exit 1; }
+          "${tool[@]}" apply
+          leggi /tmp/dopo.json
+          sel='.collections.blog[] | select(.id == $s)'
+          diff <(jq -S --arg s "$SLUG" "$sel | {data, body}" /tmp/dopo.json) <(jq -S '.ops[0] | {data, body}' /tmp/richiesta.json) || { echo "::error::il testo salvato non coincide"; exit 1; }
+          diff <(jq -S --arg s "$SLUG" 'del(.collections.blog[] | select(.id == $s)) | .collections' /tmp/prima.json) <(jq -S --arg s "$SLUG" 'del(.collections.blog[] | select(.id == $s)) | .collections' /tmp/dopo.json) >/dev/null && echo "::notice title=dopo::sostituito solo $SLUG" || echo "::warning title=dopo::altri contenuti cambiati nel frattempo"
