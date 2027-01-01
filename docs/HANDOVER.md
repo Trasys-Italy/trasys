@@ -1,6 +1,6 @@
 # HANDOVER — sito Trasys
 
-> **Iscrizione alla newsletter visibile in homepage e Magazine (31/12/2026, candidato, NON mergiato)**: plugin acceso e modulo funzionante live su `/newsletter/`, ma raggiungibile solo dal link nel footer. Nuovo `src/components/NewsletterBox.astro` nelle due viste locali. Prossimo passo: ok di Antonio, merge (pubblica su www.trasys.it), verifica live. Da proporre nel master `Trasys-Italy/upakk`: riquadro in fondo agli articoli (`views/Post.astro` del tema).
+> **Iscrizione alla newsletter visibile in homepage e Magazine (PR #39, pubblicazione approvata da Antonio il 01/01/2027)**: plugin acceso e modulo funzionante live su `/newsletter/`, ma raggiungibile solo dal link nel footer. Nuovo `src/components/NewsletterBox.astro` nelle due viste locali. Prossimo passo: verifica live. Da proporre nel master `Trasys-Italy/upakk`: riquadro in fondo agli articoli (`views/Post.astro` del tema).
 
 > **Post, bozze e newsletter allineati al master (30/12/2026, master editor)**: guide dal database dell'editor (sezione Post), bozze di Muse con auto-approvazione (default attiva), pubblicazione automatica dal pannello ogni 10 minuti, newsletter con invio automatico delle nuove guide; social a Muse tramite iscrizione alla newsletter. Guida: `docs/POST-E-NEWSLETTER.md`. Prossimo passo (titolare): attivare il plugin newsletter, generare la chiave bozze per Muse, iscrivere Muse alla newsletter. Le "3 guide al giorno via Git" non si fanno più: le guide arrivano da Muse.
 
@@ -117,3 +117,7 @@ Creare client OAuth di tipo Web nel progetto Google Cloud con Search Console API
 
 ## 30/12/2026 — /preview propagata su Trasys
 - Prossimo punto: CI verde, merge autorizzato, verifica live /preview (redirect login, noindex), generazione chiave review nel pannello da parte di Antonio, import guide esistenti sul server, collaudo deposito guida auto-approvata, attivazione newsletter TPS.
+
+## 31/12/2026 — Magazine/guide CSS doppie foto (PR in attesa ok merge)
+- Correzione locale Muse su indicazione titolare: rimossi `::before` duplicanti hero/copertine, copertina card da prima immagine guida per tutte le guide. Prossimo punto: ok Antonio al merge, deploy, verifica live /guide/.
+- Aggiornamento 01/01/2027: stessa PR include voce topmenu «Guide» al posto di «Magazine» (menu condiviso, URL invariato). Prossimo punto invariato: ok Antonio al merge.
