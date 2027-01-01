@@ -125,7 +125,7 @@ function tpsImgPanel(TpsImgOptimizer $o): string
         $body .= '<details class="img-issue img-issue-' . $sev . '"><summary><strong>' . (int)$counts[$code] . '</strong> · ' . tpsImgE($label) . '</summary>'
             . tpsImgTable(['Pagina', 'Foto', 'Dettaglio', 'Azione'], $ex, '') . '</details>';
     }
-    $body .= '<p class="img-muted">Correzione automatica secondo i parametri Google: <strong>' . (!empty($s['auto_fix']) ? 'attiva' : 'disattivata') . '</strong> — a ogni controllo applica alt descrittivo, width/height, priorità alla prima foto grande, lazy loading per le altre e varianti WebP ridimensionate/compresse, senza toccare gli originali. Ogni errore residuo ha il pulsante «Correggi errore». Si disattiva nelle Impostazioni.</p>'
+    $body .= '<p class="img-muted">Correzione automatica secondo i parametri Google: <strong>' . (!empty($s['auto_fix']) ? 'attiva' : 'disattivata') . '</strong> — a ogni controllo applica alt descrittivo, width/height, priorità alla prima foto grande, lazy loading per le altre e varianti WebP ridimensionate/compresse, senza toccare gli originali. Ogni errore residuo ha il pulsante «Correggi errore». Si attiva e si disattiva nelle Impostazioni.</p>'
         . '<div class="img-buttons">' . $run('audit', 'Controlla le pagine adesso') . '</div>';
     $h .= tpsImgBox('regole', 'Regole Google nelle pagine', $tone, !$audit ? 'mai controllate' : ($errs ? $errs . ' errori' : ($counts ? array_sum($counts) . ' segnalazioni' : 'tutto in regola')),
         $audit ? tpsImgE(($audit['pages'] ?? 0) . ' pagine, ' . ($audit['images'] ?? 0) . ' foto · ' . substr((string)($audit['checked_at'] ?? ''), 0, 16) . ' UTC' . (!empty($audit['partial']) ? ' · parziale' : '')) : '',
