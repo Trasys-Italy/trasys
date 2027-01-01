@@ -186,6 +186,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: pag
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         const body = await res.json().catch(() => ({ ok: false }));
         if (body.ok) {
+          // Contatto riuscito: lo conta Google Analytics, solo se attivo e con consenso (nessun dato della richiesta).
+          document.dispatchEvent(new CustomEvent('tps:lead', { detail: { form: 'contatti' } }));
           form.reset();
           if (servizio) select.value = servizio;
           showStatus('Richiesta inviata, grazie. Ti ricontattiamo sul canale che hai indicato.', true);

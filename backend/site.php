@@ -3,6 +3,7 @@
 // nella cartella privata fuori dal webroot: <home>/<private_dir>/<ambiente>/config.php (vedi config.example.php).
 return [
  'project' => 'Trasys',
+ 'langs' => 'it', // lingue pubblicate: hreflang attesi dal controllo di salute del SEO Manager
  'slug' => 'trasys',
  'owner' => 'Trasys S.r.l.',
  'domain' => 'trasys.it',

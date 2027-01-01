@@ -35,3 +35,10 @@ try{
   window.sessionStorage.setItem(key,JSON.stringify(prov));
 }catch{}
 })();
+
+// Google Analytics 4 (facoltativo, si attiva dal pannello): /api/ga4.php risponde vuoto se è spento.
+// Il consenso e il tag arrivano da lì; in staging e nelle anteprime non si carica.
+(()=>{ 'use strict';
+if(!document.getElementById('upk-info')||document.querySelector('.env-banner')||window.self!==window.top)return;
+const s=document.createElement('script');s.src='/api/ga4.php';s.async=true;document.head.append(s);
+})();

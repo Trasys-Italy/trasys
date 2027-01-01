@@ -138,19 +138,27 @@
       {
         "h": "Cookie",
         "p": [
-          "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo e, per la durata della sessione di navigazione, dei dati di provenienza di un'eventuale campagna pubblicitaria da allegare a una richiesta inviata tramite il modulo contatti. Non usiamo cookie pubblicitari, di profilazione o di analisi di terze parti."
+          "Il sito usa solo strumenti tecnici necessari al funzionamento, compresa la memorizzazione nel browser della chiusura dell'avviso informativo e, per la durata della sessione di navigazione, dei dati di provenienza di un'eventuale campagna pubblicitaria da allegare a una richiesta inviata tramite il modulo contatti. Non usiamo cookie pubblicitari o di profilazione. I cookie statistici di Google Analytics 4 si usano solo se dai il consenso, come spiegato qui sotto."
         ]
       },
       {
-        "h": "Google Search Console",
+        "h": "Google Analytics 4 (solo con il tuo consenso)",
         "p": [
-          "Il pannello riservato acquisisce in sola lettura dati di ricerca e indicizzazione della proprietà autorizzata, per statistiche SEO, controlli tecnici e audit. Le credenziali OAuth sono cifrate e conservate sul server; il titolare può revocare il consenso dall'account Google. I dati sono destinati agli amministratori autorizzati."
+          "Se accetti i cookie statistici usiamo Google Analytics 4, fornito da Google Ireland Limited, per capire come viene usato il sito e quante richieste di contatto arrivano. La base giuridica è il tuo consenso (art. 6, par. 1, lett. a, GDPR). Prima della scelta, e se rifiuti, non carichiamo nulla da Google Analytics e non inviamo dati.",
+          "Con il consenso Google riceve dati sulla navigazione: pagine visitate, provenienza, tipo di dispositivo e browser, area geografica approssimativa, un identificativo casuale salvato nei cookie _ga (si cancellano 180 giorni dopo l'ultima visita) e il tipo di contatto usato, ad esempio modulo inviato o clic sul telefono. Non inviamo nome, recapiti o testo delle richieste. Le funzioni pubblicitarie sono disattivate. Google può trattare i dati anche negli Stati Uniti, sulla base del Data Privacy Framework UE-USA e delle clausole contrattuali tipo.",
+          "La scelta vale 180 giorni. Puoi cambiarla o ritirare il consenso quando vuoi con \"Riapri informativa cookie\" in fondo a ogni pagina: i cookie di Google Analytics vengono cancellati dal browser."
+        ]
+      },
+      {
+        "h": "Google Search Console e lettura delle statistiche",
+        "p": [
+          "Il pannello riservato acquisisce in sola lettura dati di ricerca e indicizzazione della proprietà autorizzata e, se collegato, dati aggregati di Google Analytics 4, per statistiche SEO, controlli tecnici e audit. Le credenziali sono cifrate e conservate sul server; il titolare può revocare il consenso dall'account Google. I dati sono destinati agli amministratori autorizzati."
         ]
       },
       {
         "h": "Destinatari",
         "p": [
-          "I dati possono essere trattati dal fornitore di hosting e di posta elettronica, che agiscono come responsabili del trattamento. Non vendiamo né cediamo i tuoi dati a terzi."
+          "I dati possono essere trattati dal fornitore di hosting e di posta elettronica, che agiscono come responsabili del trattamento e, solo con il tuo consenso, da Google per Google Analytics 4. Non vendiamo né cediamo i tuoi dati a terzi."
         ]
       },
       {
@@ -162,7 +170,7 @@
       {
         "h": "Aggiornamenti",
         "p": [
-          "Ultimo aggiornamento: 20 dicembre 2026."
+          "Ultimo aggiornamento: 31 dicembre 2026."
         ]
       }
     ]

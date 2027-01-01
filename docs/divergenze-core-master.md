@@ -417,3 +417,8 @@ con l'account `Trasys-Italy`; queste schede sono l'ordine di lavoro eseguibile d
   Trasys (offerta e posizionamento del titolare), non portare nel master.
 - Verifiche: build, sitemap 19→20 (unica aggiunta landing), controlli DOM,
   test slug; test PHP in CI. Stato: PR unica Sprint 1, verifica live dopo deploy.
+
+## Divergenze chiuse il 31/12/2026
+
+- Plugin `tps-seo-manager`: tutte le differenze locali (nome del sito, lingue, blocco del log, chiave IndexNow) sono nel master 0.7.0. Qui la cartella è identica al master.
+- API di lettura Analytics/SEO: host e prefisso della chiave da `backend/site.php`, come nel master.

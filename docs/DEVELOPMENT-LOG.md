@@ -251,3 +251,11 @@
 - Rimossi da `src/styles/theme.css` i `::before` globali che duplicavano la foto hero (`apertura-guide.webp`) e le copertine delle 6 card vecchie già rese come `<img>` da `src/views/Blog.astro`, e gli override `padding:22px !important` sulle card.
 - `Blog.astro`: copertina di ogni card ricavata dalla prima immagine del corpo della guida (fallback blocchi foto / mappa storica), così anche le guide nuove 25–29/12 e le future mostrano la copertina fotografica; titolo card con `overflow-wrap:anywhere` (caso errore 0x800f081f).
 - Indicazione titolare 01/01/2027: voce topmenu «Magazine» sostituita con «Guide» (`chrome.nav.blog` in `src/i18n/locales/it.json`); menu condiviso, quindi etichetta aggiornata su tutte le pagine, URL invariato.
+
+## 2026-12-31 — Claude (master editor) — Allineamento al master: SEO Manager 0.7.0 con Google Analytics 4
+
+- Base `main` @ `f09d93c`, branch `claude/project-thread-1tgm2g`. Segnalazione upakk #183, PR master #184. Richiesta del titolare: aggiornare il master e tutti i siti TPS.
+- Copiati dal master senza modifiche: `tps/plugins/tps-seo-manager` (0.6.2 locale → 0.7.0), `backend/analytics-api-core.php`, `backend/analytics-api.php`, `backend/seo-oauth-return.php`, `public/api/ga4.php`, `tests/ga4-tag.php`.
+- Locali: `backend/site.php` (`langs`), caricamento dello script GA4 in `public/tps-avviso.js`, evento `tps:lead` in `src/views/Contatti.astro`, informativa privacy, `scripts/release-package.sh`, `tests/analytics-api.php`.
+- La misurazione è spenta alla pubblicazione: nessun cookie nuovo finché il titolare non la attiva.
+- Prossimo passo: ok del titolare, merge, collegamento della proprietà GA4.
