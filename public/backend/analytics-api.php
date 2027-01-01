@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
-// TPS Core — API di lettura Analytics/SEO per Muse (backend/analytics-api-core.php).
+// TPS Core — API di lettura Analytics/SEO per gli agenti AI (Muse, Claude) (backend/analytics-api-core.php).
 //   GET /backend/analytics-api.php?route=status|traffic|gsc-summary|gsc-queries|gsc-pages|
 //       gsc-page-queries|indexing|health|crawlers|bing|pagespeed|opportunities|keywords|ga4-summary
 //   Header: Authorization: Bearer <chiave> oppure X-TPS-Analytics-Key: <chiave>
 //   (stessa chiave; il secondo trasporto serve dove Authorization non arriva a PHP)
 // Sola lettura sui dati aggregati del plugin TPS SEO Manager. Nessuna sessione, nessun cookie.
 // Senza chiave configurata risponde 503 not_configured; con chiave errata 401 generico.
-// Vedi docs/analytics-readonly-api.md.
+// Vedi docs/tps/ANALYTICS-API.md.
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store');

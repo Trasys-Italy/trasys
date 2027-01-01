@@ -1,4 +1,4 @@
-// Riquadro «API di lettura per Muse»: selezione totale della chiave e copia
+// Riquadro «API di lettura per gli agenti»: selezione totale della chiave e copia
 // con fallback. File asset del plugin perche' la CSP del pannello blocca
 // script inline (segnalazione titolare 20/12/2026: pulsante copia morto).
 (function () {
@@ -21,7 +21,7 @@
     }
     function done(ok) {
       status.textContent = ok
-        ? 'Copiata: ora incollala nel flusso sicuro di Muse.'
+        ? 'Copiata: ora incollala nel flusso sicuro dell\u2019agente (connettore Muse o segreto dell\u2019ambiente di Claude).'
         : 'Copia non riuscita: seleziona il campo e premi Ctrl+C (o Cmd+C).';
       btn.textContent = ok ? 'Copiata' : 'Copia la chiave';
     }
