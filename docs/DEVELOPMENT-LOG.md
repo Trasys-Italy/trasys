@@ -274,3 +274,7 @@
 - `tps/plugins/tps-seo-manager` copiato dal master, identico: nessuna tabella creata dentro una transazione aperta (su MySQL la chiuderebbe a metà).
 - `backend/content/content-store.php`: se una transazione viene chiusa a metà, l'errore lo dice chiaramente. L'operazione `track` delle richieste all'editor resta solo nel master.
 - Prove: test PHP e build in locale. Nessuna pagina modificata.
+
+## 01/01/2027 — Copertine degli articoli di Muse e collegamenti a /guide/
+- Causa nel Core, corretta nel master: la copertina delle bozze finiva in fondo all'articolo e il testo poteva citare file inesistenti. Qui: file `backend/content/` identici al master (compresa l'operazione `track`, che senza il collegamento al SEO Manager viene saltata e segnalata), nuovo test `tests/content-body.php`, `moved_sections` in `backend/site.php`.
+- Prove: test PHP verdi; build dal database simulato con un articolo rotto: copertina in cima e nella card, link corretto. Non provato sul database di produzione.
