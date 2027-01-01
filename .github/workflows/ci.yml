@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '22'
       - name: Release del tema TPS integra
-        run: echo "82218b306d9be4ade84f1e68b6162e0db98a97749c2242a2af19be84195b5cf2  vendor/tps/edomea-tps-theme-0.6.1.tgz" | sha256sum -c -
+        run: echo "07f454d356150f9a264be4c8e2e1883a31ca50dd7174a9810cd423157a9f5418  vendor/tps/edomea-tps-theme-0.6.3.tgz" | sha256sum -c -
       - run: npm ci --no-audit --no-fund
       - name: Build produzione e staging
         run: |

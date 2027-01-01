@@ -79,7 +79,7 @@ function trasysNewsletterReply(int $code, array $json): never {
 $nlAction = $_POST['action'] ?? $_GET['action'] ?? '';
 $nlOn = trasysNewsletterEnabled();
 if ($nlAction === 'status') trasysNewsletterReply(200, ['enabled' => $nlOn]);
-if (!$nlOn && $nlAction !== 'unsubscribe') trasysNewsletterReply(503, ['state' => 'disattivo', 'enabled' => false]);
+if (!$nlOn && !in_array($nlAction, ['unsubscribe', 'unsubscribe_request'], true)) trasysNewsletterReply(503, ['state' => 'disattivo', 'enabled' => false]);
 
 $plugin = null;
 foreach ([dirname(__DIR__) . '/backend/plugins/tps-newsletter-social/src', dirname(__DIR__, 2) . '/tps/plugins/tps-newsletter-social/src'] as $d) {

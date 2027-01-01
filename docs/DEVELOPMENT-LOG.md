@@ -290,3 +290,8 @@
 ## 01/01/2027 — AntiSpam 1.1.0 dal master
 - Base: ramo `claude/project-thread-84bc0c` @ `ec554b7` (Foto 0.2.0), branch `claude/project-thread-ft25je`. Richieste del titolare: link a Cloudflare, un solo salvataggio per chiavi e servizi, registro chiuso all'apertura.
 - Copiati identici dal master: `tps/plugins/tps-security`, `backend/tps-security-v1.js`, `backend/security/tps-security.php`, `backend/dashboard-v020.css`, `backend/webcore-ui-v100.css`, `tests/tps-security-panel.php`. Stesse modifiche del master in `backend/index.php`, `backend/rbac-core.php`, `backend/dashboard-view.php`. Non provato sul server né con chiavi vere.
+
+## 01/01/2027 — Newsletter 0.3.0 e tema 0.6.3 dal master
+- Base: ramo `claude/project-thread-ft25je` @ `dead04d` (AntiSpam 1.1.0), branch `claude/project-thread-eug3sl`. Richiesta del titolare: iscritti visibili, reinvio della conferma, cancellazione dal pannello e dal sito.
+- `tps/plugins/tps-newsletter-social` identico al master; tema 0.6.3 in `vendor/tps/` (impronta aggiornata in `ci.yml` e `deploy.yml`); tolto `faviconOverlay` da `astro.config.mjs`, come previsto con il tema 0.6.2. Locali: testi in `src/i18n/locales/it.json`, adattatore `public/api/newsletter.php` (cancellazione possibile anche con il plugin spento).
+- Prove: build, test PHP, percorso completo nel browser in locale con posta simulata. Non provato sul server né con Turnstile acceso.
