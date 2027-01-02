@@ -9,6 +9,7 @@ declare(strict_types=1);
 //   php backend/tools/canonical-host.php [cartella del sito]
 // Personalizzazione locale Trasys: nessuna modifica al TPS Core.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+require_once __DIR__ . '/../content/content-core.php';
 
 const TRS_CANONICAL_BEGIN = '# BEGIN Trasys host canonico (scritto dal deploy: non modificare a mano)';
 const TRS_CANONICAL_END = '# END Trasys host canonico';
@@ -20,9 +21,9 @@ function trsCanonicalBlock(string $domain, string $canonicalHost): string
     return TRS_CANONICAL_BEGIN . "\n"
         . "<IfModule mod_rewrite.c>\n"
         . "RewriteEngine On\n"
-        // Articoli spostati da /guide/ a /blog/ (directory comune TPS): un solo 301, anche senza www o senza barra finale.
-        . "RewriteRule ^guide/?\$ https://{$canonicalHost}/blog/ [R=301,L]\n"
-        . "RewriteRule ^guide/([a-z0-9-]+)/?\$ https://{$canonicalHost}/blog/\$1/ [R=301,L]\n"
+        // Articoli spostati da /guide/ a /blog/ (directory comune TPS): la regola è del Core ("moved_sections" in backend/site.php);
+        // qui sta prima del redirect dell'host, con un solo 301 anche senza www o senza barra finale.
+        . implode('', array_map(static fn(string $r): string => $r . "\n", TpsPagePublisher::movedRules(contentMovedSections(), [], "https://$canonicalHost")))
         . "RewriteCond %{HTTP_HOST} ^{$pattern}\$ [NC]\n"
         . "RewriteCond %{REQUEST_URI} !^/\\.well-known/\n"
         . "RewriteRule ^ https://{$canonicalHost}%{REQUEST_URI} [R=301,L]\n"
