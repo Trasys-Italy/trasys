@@ -325,3 +325,9 @@
 - #207: quattro domande e un invito al contatto in `/siti-web-e-commerce/`; link descrittivi da homepage, `/aree-servite/`, articolo PMI e articolo sul sito istituzionale. Titolo, H1 e indirizzo invariati: contengono già «e-commerce a Bergamo».
 - #208: sezioni «Come digitalizzare una PMI, in breve» e «Gestionale online per PMI»; link da `/ai-automazione/` e `/servizi/`, e verso `/contatti/`. Titolo e descrizione invariati.
 - Prove in locale: test PHP, build, 16 articoli del Core identici ad Astro, cambiano solo 7 pagine, controllo a 1200 e 390 px. Non provato sul server.
+
+## 02/01/2027 — Parole chiave dal pannello tecnico e operazione `track`
+- Base `main` @ `9bc0b03`, ramo `claude/project-thread-fbv8xs`. Segnalazione upakk #209.
+- Dal master: SEO Manager 0.8.2 (modulo «Aggiungi parole chiave» anche nel pannello tecnico) e ritorno alla stessa scheda in `backend/index.php`.
+- `backend/tools/content-run.php` riallineato al master: qui mancava il collegamento al SEO Manager e ogni `track` risultava «saltata».
+- Prove in locale: test PHP; con MariaDB, `apply` con le 34 parole della segnalazione (34 aggiunte, 0 alla ripetizione) e modulo via HTTP. Non provato sul server.
