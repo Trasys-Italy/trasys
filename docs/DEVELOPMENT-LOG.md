@@ -318,3 +318,9 @@
 - Dal master: `backend/content/`, `scripts/content-pages-check.php`, tema 0.6.5. Locale: viste Home e Blog in modo modello, copertine in `src/tps.config.ts`, `core_pages`, passi di `deploy.yml` e `ci.yml`.
 - Unico cambio visibile: le card degli articoli recenti in home hanno la copertina, come nell'indice.
 - Prove in locale: 16 articoli, indice, home e sitemap identici ad Astro; bozza di prova inviata con l'API e auto-approvata, online in meno di un secondo e identica alla build; bozza con un blocco di codice lasciata a GitHub senza collegamenti rotti. Non provato sul server.
+
+## 02/01/2027 — Parole chiave dal pannello tecnico e operazione `track`
+- Base `main` @ `9bc0b03`, ramo `claude/project-thread-fbv8xs`. Segnalazione upakk #209.
+- Dal master: SEO Manager 0.8.2 (modulo «Aggiungi parole chiave» anche nel pannello tecnico) e ritorno alla stessa scheda in `backend/index.php`.
+- `backend/tools/content-run.php` riallineato al master: qui mancava il collegamento al SEO Manager e ogni `track` risultava «saltata».
+- Prove in locale: test PHP; con MariaDB, `apply` con le 34 parole della segnalazione (34 aggiunte, 0 alla ripetizione) e modulo via HTTP. Non provato sul server.

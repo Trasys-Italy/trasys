@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **Parole chiave (02/01/2027, ramo `claude/project-thread-fbv8xs`, NON pubblicato)**: segnalazione upakk #209. SEO Manager 0.8.2 dal master e operazione `track` attiva in `content-run.php`. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica su www.trasys.it); a pubblicazione finita inserire le 34 parole con `track` e controllare il conteggio (attese 89, da 55).
+
 > **Articoli online subito, senza aspettare GitHub (02/01/2027, ramo `claude/project-thread-8h8ru4`, NON pubblicato)**: segnalazione upakk #204. All'approvazione il Core scrive articolo, indice `/blog/`, home e sitemap (`core_pages` in `backend/content-schemas/types.json`); file dei contenuti e tema 0.6.5 dal master. In home le card degli articoli recenti mostrano la stessa copertina dell'indice. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica su www.trasys.it); nel riepilogo della pubblicazione controllare «Pagine del Core … identiche ad Astro» e verificare che il prossimo articolo di Muse risponda 200 appena approvato.
 
 > **Riquadro newsletter a fine articolo (01/01/2027, ramo `claude/project-thread-xnxq0q`, PR #50, pubblicazione approvata dal titolare il 01/01/2027)**: dal master, tema 0.6.4 e SEO Manager 0.8.1; informativa aggiornata. Prossimo passo: ok del titolare, unire le PR del master (#198, #201), poi questa (pubblica su www.trasys.it); verificare online un articolo e un'iscrizione vera.
