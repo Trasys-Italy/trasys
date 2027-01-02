@@ -3,6 +3,7 @@ title: "Intelligenza artificiale per PMI a Bergamo"
 description: "Intelligenza artificiale e automazione per PMI, professionisti e ristorazione a Bergamo, Brescia, Monza e Milano: processi più semplici, controllo umano."
 h1: "Intelligenza artificiale e automazione"
 published: 2026-12-19
+updated: 2027-01-02
 draft: false
 ---
 
@@ -25,7 +26,7 @@ Nel nostro [Trasys Labs](/trasys-labs/) sperimentiamo strumenti di collaborazion
 
 ## Da dove si comincia
 
-Si parte da un'attività concreta e ripetitiva, si misura come viene svolta oggi e si decide dove l'automazione aiuta davvero e dove invece serve il giudizio di una persona. Solo dopo questa verifica ha senso scegliere strumenti e integrazioni: partire dalla tecnologia, senza un processo chiaro, produce quasi sempre lavoro in più.
+Si parte da un'attività concreta e ripetitiva, si misura come viene svolta oggi e si decide dove l'automazione aiuta davvero e dove invece serve il giudizio di una persona. Solo dopo questa verifica ha senso scegliere strumenti e integrazioni: partire dalla tecnologia, senza un processo chiaro, produce quasi sempre lavoro in più. Il metodo completo, passo per passo, è nella guida su [come digitalizzare una PMI](/blog/digitalizzare-processi-pmi-da-dove-iniziare/).
 
 [Parliamone dal modulo contatti](/contatti/#modulo).
 

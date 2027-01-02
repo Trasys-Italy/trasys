@@ -3,6 +3,7 @@ title: "Aree servite: Bergamo, Brescia, Monza e Milano"
 description: "Trasys ha sede a Bergamo e segue PMI, professionisti e ristorazione anche a Brescia, Monza e Brianza e Milano: siti, e-commerce, software, app e AI."
 h1: "Aree servite"
 published: 2026-12-21
+updated: 2027-01-02
 draft: false
 ---
 
@@ -10,7 +11,7 @@ draft: false
 
 ## Bergamo e provincia: la nostra sede
 
-A Bergamo e in provincia — dalla città alla Val Seriana e Val Brembana, da Dalmine e Seriate a Treviglio e Romano di Lombardia — possiamo incontrarci di persona per analisi, formazione e momenti importanti del progetto. È il territorio in cui lavoriamo da più tempo, tra imprese manifatturiere, studi professionali, negozi e locali che vogliono farsi trovare su Google, vendere online o semplificare il lavoro quotidiano con strumenti digitali su misura.
+A Bergamo e in provincia — dalla città alla Val Seriana e Val Brembana, da Dalmine e Seriate a Treviglio e Romano di Lombardia — possiamo incontrarci di persona per analisi, formazione e momenti importanti del progetto. È il territorio in cui lavoriamo da più tempo, tra imprese manifatturiere, studi professionali, negozi e locali che vogliono farsi trovare su Google, vendere online o semplificare il lavoro quotidiano con strumenti digitali su misura. Se vuoi vendere online, qui trovi come realizziamo [e-commerce e siti web a Bergamo](/siti-web-e-commerce/).
 
 ## Brescia e provincia
 

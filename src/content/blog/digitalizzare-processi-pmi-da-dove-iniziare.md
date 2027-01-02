@@ -2,6 +2,7 @@
 title: "Digitalizzare i processi di una PMI: da dove iniziare"
 description: "Metodo pratico per una PMI: descrivere il processo reale, misurare il problema, scegliere tra integrazione e nuovo strumento, partire con un pilota."
 published: 2026-12-19
+updated: 2027-01-02
 author: Redazione Trasys
 draft: false
 social: "Digitalizzare una PMI: partire dal processo reale e da una misura, non dal catalogo dei software. Metodo, errori e domande ai fornitori."
@@ -10,6 +11,19 @@ social: "Digitalizzare una PMI: partire dal processo reale e da una misura, non 
 ![Schema di un processo aziendale con passaggi tra persone e strumenti digitali](/corporate/articolo-digitalizzare-pmi.svg)
 
 Digitalizzare una piccola impresa non significa comprare un nuovo gestionale: significa capire dove il lavoro perde tempo, dove le stesse informazioni vengono inserite più volte e dove un passaggio dipende dalla memoria di una sola persona. Il software viene dopo, e spesso la soluzione giusta è collegare meglio gli strumenti che già avete. Chi parte dal catalogo dei prodotti rischia di digitalizzare il disordine esistente, rendendolo solo più veloce.
+
+## Come digitalizzare una PMI, in breve
+
+Digitalizzare una PMI vuol dire far passare il lavoro di ogni giorno (richieste, preventivi, ordini, documenti) da carta, telefonate e file sparsi a strumenti condivisi, in cui ogni informazione si scrive una volta sola. Non serve un reparto informatico e non serve cambiare tutto insieme. Il percorso è questo:
+
+1. **Scegliete una sola attività** che oggi fa perdere tempo.
+2. **Descrivetela com'è davvero**: chi fa cosa, dove scrive i dati, dove ci si blocca.
+3. **Misuratela** per due o tre settimane, anche solo contando richieste e ore.
+4. **Guardate gli strumenti che avete già**: spesso basta collegarli.
+5. **Provate la soluzione in piccolo**, con poche persone.
+6. **Confrontate i numeri** prima e dopo, poi passate all'attività successiva.
+
+Un esempio semplice: le richieste dei clienti arrivano via email, telefono e WhatsApp e ognuno le segna dove capita. Il primo intervento può essere un elenco unico e condiviso, con un responsabile e uno stato per ogni richiesta. I passi che seguono spiegano come arrivarci.
 
 ## Primo passo: descrivere il processo reale, non quello immaginato
 
@@ -32,6 +46,20 @@ Quando invece serve uno strumento nuovo, i criteri di scelta contano più delle 
 Estendere un cambiamento a tutta l'azienda in una volta sola moltiplica i rischi: se il processo nuovo ha un difetto, lo scoprite ovunque contemporaneamente. Meglio un progetto pilota su un perimetro ristretto — un reparto, una categoria di richieste, un gruppo di utenti — con criteri di successo scritti prima: la misura scelta all'inizio deve migliorare, gli errori non devono aumentare, le persone devono riuscire a usarlo senza scorciatoie parallele. Durante il pilota raccogliete i problemi veri, correggete il processo e solo dopo estendete. Un pilota che "fallisce" in piccolo è un successo economico: vi ha risparmiato un fallimento in grande.
 
 Lo stesso vale quando nel processo entra l'intelligenza artificiale: prima si riordina e si misura, poi si automatizza, con i controlli descritti nella guida su [automazione con AI e controllo umano](/blog/automazione-ai-processi-controllo-umano/).
+
+## Gestionale online per PMI: quando serve e come sceglierlo
+
+Un gestionale online è un programma che si usa dal browser, da computer o telefono, senza installarlo su ogni postazione: clienti, preventivi, ordini, magazzino e scadenze stanno in un solo posto e chi è autorizzato vede gli stessi dati, in ufficio o fuori. Serve quando le stesse informazioni vivono in più fogli di calcolo, quando per sapere a che punto è un ordine bisogna chiedere a un collega, o quando chi lavora fuori sede non vede i dati aggiornati.
+
+Le strade sono tre, e non è detto che la più grande sia la migliore:
+
+- **Un gestionale già pronto**, in abbonamento: conviene se il vostro modo di lavorare è simile a quello di molte altre aziende. Si parte prima, ma vi adattate voi al programma.
+- **Un gestionale su misura**: ha senso quando il processo è particolare, oppure quando un prodotto pronto vi costringerebbe a tenere comunque fogli di calcolo a parte. Richiede più analisi all'inizio.
+- **Un collegamento tra ciò che avete già**: se contabilità e fatturazione funzionano, può bastare aggiungere la parte che manca e far passare i dati da sola. Vale anche per chi vende online, con un [e-commerce collegato agli strumenti dell'azienda](/siti-web-e-commerce/).
+
+Prima di firmare, provate il programma con dati vostri e con le persone che lo useranno ogni giorno. Controllate che si usi bene dal telefono, che ogni persona veda solo ciò che le compete, che i dati si possano esportare e che sia chiaro chi fa i backup e quanto costa ogni utente in più.
+
+L'intelligenza artificiale può aiutare in due momenti: durante lo sviluppo, perché riduce i tempi di realizzazione di un gestionale su misura, e nell'uso quotidiano, per esempio preparando la bozza di una risposta o smistando le richieste. In entrambi i casi il controllo finale resta a una persona. È il modo in cui lavoriamo allo [sviluppo di software su misura](/sviluppo-software/). Se volete capire quale delle tre strade fa per voi, [raccontateci come lavorate oggi](/contatti/#modulo).
 
 ## Sicurezza e privacy non sono un capitolo a parte
 

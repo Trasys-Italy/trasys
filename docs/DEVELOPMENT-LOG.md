@@ -318,3 +318,10 @@
 - Dal master: `backend/content/`, `scripts/content-pages-check.php`, tema 0.6.5. Locale: viste Home e Blog in modo modello, copertine in `src/tps.config.ts`, `core_pages`, passi di `deploy.yml` e `ci.yml`.
 - Unico cambio visibile: le card degli articoli recenti in home hanno la copertina, come nell'indice.
 - Prove in locale: 16 articoli, indice, home e sitemap identici ad Astro; bozza di prova inviata con l'API e auto-approvata, online in meno di un secondo e identica alla build; bozza con un blocco di codice lasciata a GitHub senza collegamenti rotti. Non provato sul server.
+
+## 02/01/2027 — Redirect dal Core, e-commerce Bergamo e articolo PMI
+- Base `main` @ `9bc0b03`, ramo `claude/project-thread-ln9q5i`. Segnalazioni upakk #206, #207, #208.
+- #206: i 301 rispondevano già online (provati su tre indirizzi). `backend/tools/canonical-host.php` prende la regola dal Core (`content-publish.php` identico al master); blocco nel `.htaccess` invariato.
+- #207: quattro domande e un invito al contatto in `/siti-web-e-commerce/`; link descrittivi da homepage, `/aree-servite/`, articolo PMI e articolo sul sito istituzionale. Titolo, H1 e indirizzo invariati: contengono già «e-commerce a Bergamo».
+- #208: sezioni «Come digitalizzare una PMI, in breve» e «Gestionale online per PMI»; link da `/ai-automazione/` e `/servizi/`, e verso `/contatti/`. Titolo e descrizione invariati.
+- Prove in locale: test PHP, build, 16 articoli del Core identici ad Astro, cambiano solo 7 pagine, controllo a 1200 e 390 px. Non provato sul server.

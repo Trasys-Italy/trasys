@@ -3,6 +3,7 @@ title: "Servizi digitali per PMI a Bergamo e in Lombardia"
 description: "Software, siti, e-commerce, menù digitali e automazione per PMI, liberi professionisti e ristorazione: soluzioni digitali su misura da Bergamo."
 h1: "Soluzioni per la tua impresa"
 published: 2026-12-19
+updated: 2027-01-02
 draft: false
 ---
 
@@ -65,6 +66,8 @@ Sul fronte ordini, colleghiamo il sito alle **principali piattaforme di food del
 Schede dettagliate di ogni servizio — da Google Maps e identità digitale a menù digitali, delivery, software e assistenza — nella pagina [Servizi offerti](/servizi-offerti/).
 
 ## Costruiamo insieme la soluzione più adatta
+
+Se non sai da quale attività cominciare, leggi la guida su [come digitalizzare i processi di una PMI](/blog/digitalizzare-processi-pmi-da-dove-iniziare/): spiega come scegliere la prima attività e quando serve davvero un gestionale.
 
 [Parliamo del tuo progetto](/contatti/#modulo).
 
