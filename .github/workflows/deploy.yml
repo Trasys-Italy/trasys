@@ -57,6 +57,8 @@ jobs:
     needs: contenuti
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      TPS_MODELS: '1' # modelli delle pagine che il Core scrive da solo a ogni articolo
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -65,9 +67,9 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: sodium, zip, curl, mbstring
+          extensions: sodium, zip, curl, mbstring, pdo_sqlite
       - name: Release del tema TPS integra
-        run: echo "f47470ec8a0b8389bb77b1adf46c0399c796540581249312823fd38fbb18fd90  vendor/tps/edomea-tps-theme-0.6.4.tgz" | sha256sum -c -
+        run: echo "d140e6688a4aea3757e491422401078cd78767be8802aaebe3a8c80b1db9815c  vendor/tps/edomea-tps-theme-0.6.5.tgz" | sha256sum -c -
       - run: npm ci --no-audit --no-fund
       - name: Test PHP
         run: sh scripts/test-php.sh
@@ -114,6 +116,14 @@ jobs:
           PUBLIC_INSTAGRAM_URL: ${{ vars.PUBLIC_INSTAGRAM_URL }}
           PUBLIC_FACEBOOK_URL: ${{ vars.PUBLIC_FACEBOOK_URL }}
           PUBLIC_TIKTOK_URL: ${{ vars.PUBLIC_TIKTOK_URL }}
+      - name: Articoli scritti dal Core — pagine identiche ad Astro
+        # Il Core pubblica da solo articoli, indice, home e sitemap solo se li rende identici ad Astro; altrimenti si
+        # pubblica senza modelli e gli articoli tornano a passare da GitHub (contenuti-pubblica.yml), più lenti ma corretti.
+        run: |
+          set -uo pipefail
+          if [ "${{ needs.contenuti.outputs.source }}" = "database" ] && php scripts/content-pages-check.php dist /tmp/content/content-export.json | tee -a "$GITHUB_STEP_SUMMARY"; then exit 0; fi
+          echo "::warning::Pagine del Core non pronte: gli articoli nuovi aspettano la pubblicazione via GitHub."
+          rm -rf dist/_tps
       - name: Pacchetto (sito + TPS Core + plugin)
         run: sh scripts/release-package.sh "$DOCROOT_DIR" "$PRIVATE_ENV" "$GITHUB_SHA"
       - name: Pubblica sul branch deploy-www
@@ -206,4 +216,5 @@ jobs:
           echo "/backend/: HTTP $(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/backend/" || echo errore)"
           c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/backend/tools/content-run.php" || echo 000); echo "/backend/tools/ (deve essere 403): HTTP $c"; [ "$c" = 403 ] || ok=0
           c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/backend/plugins/tps-security/src/TpsSecurity.php" || echo 000); echo "/backend/plugins/ (deve essere 403): HTTP $c"; [ "$c" = 403 ] || ok=0
+          c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/backend/content-models/index.json" || echo 000); echo "/backend/content-models/ (403, o 404 senza modelli): HTTP $c"; [ "$c" = 403 ] || [ "$c" = 404 ] || ok=0
           [ $ok = 1 ]

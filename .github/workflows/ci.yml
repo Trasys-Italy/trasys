@@ -16,8 +16,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, mbstring
       - name: Release del tema TPS integra
-        run: echo "f47470ec8a0b8389bb77b1adf46c0399c796540581249312823fd38fbb18fd90  vendor/tps/edomea-tps-theme-0.6.4.tgz" | sha256sum -c -
+        run: echo "d140e6688a4aea3757e491422401078cd78767be8802aaebe3a8c80b1db9815c  vendor/tps/edomea-tps-theme-0.6.5.tgz" | sha256sum -c -
       - run: npm ci --no-audit --no-fund
       - name: Build produzione e staging
         run: |
@@ -28,6 +32,12 @@ jobs:
           ! grep -rnIi 'upakk' dist
           PUBLIC_DEPLOY_ENV=staging PUBLIC_SITE_URL=https://staging.trasys.it npx astro build
           grep -q 'noindex,nofollow' dist/index.html
+      - name: Articoli scritti dal Core identici ad Astro
+        run: |
+          set -eu
+          node scripts/content-export-md.mjs --out /tmp/content-export.json
+          TPS_MODELS=1 TPS_CONTENT_SOURCE=export TPS_CONTENT_EXPORT=/tmp/content-export.json PUBLIC_DEPLOY_ENV=production PUBLIC_SITE_URL=https://www.trasys.it npx astro build
+          php scripts/content-pages-check.php dist /tmp/content-export.json --severo
       - name: Nessun segreto nel repository
         run: |
           ! git ls-files | grep -E '(^|/)(config\.php|app\.key|\.env)$|\.token$'

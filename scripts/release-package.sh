@@ -10,8 +10,10 @@ rm -rf release
 test ! -e dist/backend
 test "$(find dist -name '*.php' | LC_ALL=C sort | tr '\n' ' ')" = "dist/api/ga4.php dist/api/newsletter.php dist/preview/index.php "
 mkdir -p release/public
-cp -a dist/. release/public/
 cp -a backend release/public/backend
+# Modelli delle pagine che scrive il Core (articoli online subito, docs/POST-E-NEWSLETTER.md): nel backend protetto, mai nella parte pubblica.
+sh scripts/content-models.sh dist release/public/backend
+cp -a dist/. release/public/
 find release/public/backend -name '*.md' -delete
 sh scripts/build-totp-qr.sh release/public/backend/totp-qr-v1.js
 sh scripts/build-editor.sh release/public/backend/editor/vendor
@@ -50,6 +52,7 @@ deployment:
     - /usr/bin/rsync -a public/backend/.htaccess \$DEPLOYPATH/backend/.htaccess
     - /usr/bin/rsync -a public/backend/plugins/.htaccess \$DEPLOYPATH/backend/plugins/.htaccess
     - $PHP \$DEPLOYPATH/backend/tools/canonical-host.php \$DEPLOYPATH
+    - $PHP \$DEPLOYPATH/backend/tools/content-run.php pages >> \$HOME/${PRIVATE_ENV}/pages.log 2>&1 || true
     - $PHP \$DEPLOYPATH/backend/tools/content-run.php search >> \$HOME/${PRIVATE_ENV}/search.log 2>&1 || true
 YML
 grep -q 'public/backend/.htaccess' release/.cpanel.yml

@@ -26,5 +26,17 @@ export default defineTheme<Lang>({
       [{ href: 'tel:+393510009000', label: '+39 351 000 9000' }, { href: 'https://wa.me/393510009000', label: 'WhatsApp' }, { href: page(lang, 'servizi-offerti'), label: 'Servizi offerti' }, { href: page(lang, 'aree-servite'), label: 'Aree servite' }, { href: href(lang, 'privacy'), label: t.privacy }, { href: href(lang, 'credits'), label: t.credits }]
     ];
   },
-  cookieScript: '/tps-avviso.js'
+  cookieScript: '/tps-avviso.js',
+  // Articoli: la home mostra gli ultimi 3; copertine (home e indice /blog/) degli articoli senza un'immagine nel testo.
+  blog: {
+    homePosts: 3,
+    covers: {
+      'automazione-ai-processi-controllo-umano': { src: '/corporate/apertura-ai-automazione.webp', alt: 'Automazione con intelligenza artificiale sotto controllo umano' },
+      'digitalizzare-processi-pmi-da-dove-iniziare': { src: '/corporate/articolo-digitalizzare-pmi.svg', alt: 'Illustrazione: digitalizzazione dei processi di una PMI' },
+      'sito-istituzionale-aziendale-come-progettarlo': { src: '/corporate/articolo-sito-istituzionale.svg', alt: 'Illustrazione: progettazione di un sito istituzionale aziendale' },
+      'memoria-piena-smartphone-come-liberare-spazio': { src: '/corporate/articolo-memoria-smartphone.svg', alt: 'Illustrazione: memoria dello smartphone quasi piena' },
+      'pc-windows-lento-cosa-controllare': { src: '/corporate/articolo-pc-lento.svg', alt: 'Illustrazione: computer lento da controllare' },
+      'wifi-connesso-senza-internet': { src: '/corporate/articolo-wifi.svg', alt: 'Illustrazione: connessione Wi-Fi senza internet' }
+    }
+  }
 });
