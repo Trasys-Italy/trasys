@@ -3,5 +3,6 @@
   "languages": { "source": "it", "targets": [] },
   "labels": { "blog": "Guide", "pages": "Pagine" },
   "translated_slugs": [],
-  "build_redirects": []
+  "build_redirects": [],
+  "core_pages": { "production": ["blog"] }
 }

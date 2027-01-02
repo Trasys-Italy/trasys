@@ -4,6 +4,8 @@ name: Contenuti - pubblicazione dal pannello
 # scrivono una richiesta di pubblicazione in ~/trasys-private/production/content/publish-request.json.
 # Ogni 10 minuti questo workflow la legge via cPanel: se c'è la cancella e avvia "Pubblica sito (cPanel)",
 # che costruisce www.trasys.it dai contenuti del database del Core (con backup prima dell'aggiornamento).
+# Dal 02/01/2027 gli articoli li scrive subito il Core (docs/POST-E-NEWSLETTER.md): di qui passano le Pagine e i casi che il Core
+# lascia ad Astro. GitHub avvia i workflow programmati anche con ore di ritardo: per fare prima, "Run workflow" a mano.
 # Nessun token sul server e nessun indirizzo pubblico nuovo.
 on:
   schedule:

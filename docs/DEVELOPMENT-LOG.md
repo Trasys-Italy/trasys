@@ -312,3 +312,9 @@
 - Base `main` @ `80c8030`, ramo `claude/project-thread-xj3vbk`. Riprende la parte locale della PR #48, annullata su `main`.
 - `/aree-servite/` era già collegata dal footer di ogni pagina e dal testo di Servizi, Servizi offerti, Contatti e delle tre pagine servizio. Aggiunto il link nel testo di homepage, Chi siamo e landing 200 €.
 - Prove: build di produzione in locale.
+
+## 02/01/2027 — Articoli online subito, senza aspettare GitHub
+- Base `main` @ `f9c5d37`, ramo `claude/project-thread-8h8ru4`. Segnalazione upakk #204: i due articoli approvati alle 07:42 erano ancora 404; messi online avviando a mano `contenuti-pubblica.yml`.
+- Dal master: `backend/content/`, `scripts/content-pages-check.php`, tema 0.6.5. Locale: viste Home e Blog in modo modello, copertine in `src/tps.config.ts`, `core_pages`, passi di `deploy.yml` e `ci.yml`.
+- Unico cambio visibile: le card degli articoli recenti in home hanno la copertina, come nell'indice.
+- Prove in locale: 16 articoli, indice, home e sitemap identici ad Astro; bozza di prova inviata con l'API e auto-approvata, online in meno di un secondo e identica alla build; bozza con un blocco di codice lasciata a GitHub senza collegamenti rotti. Non provato sul server.

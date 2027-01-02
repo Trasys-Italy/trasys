@@ -3,33 +3,18 @@
 // con copertina, stessa illustrazione della homepage. Il tema TPS rende solo
 // titolo/descrizione: divergenza documentata (C15) per il master.
 import Base from '@edomea/tps-theme/layouts/Base.astro';
-import { postsFor } from '@edomea/tps-theme/lib/content';
+import { postsFor, coverOf } from '@edomea/tps-theme/lib/content';
+import { modelPosts, open, close, fragOpen, fragClose } from '@edomea/tps-theme/lib/model';
 import { type Lang, dict, href, alternates, dateIn } from '../i18n/config';
 import NewsletterBox from '../components/NewsletterBox.astro';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+/** model/path: solo per i modelli del TPS Core (docs/tps-core-trasys.md). */
+interface Props { lang: Lang; model?: { empty: boolean }; path?: string }
+const { lang, model, path } = Astro.props;
 const t = dict(lang).blog;
-const posts = await postsFor(lang);
-// Copertina: prima immagine del corpo della guida (fotografica per le nuove),
-// cosi ogni card la mostra senza elenchi cablati da aggiornare a mano.
-function coverOf(p: (typeof posts)[number]) {
-  const body = (p.entry as any).body ?? '';
-  const m = body.match(/!\[([^\]]*)\]\(([^)\s]+)\)/);
-  if (m) return { src: m[2], alt: m[1] || p.title };
-  const photo = (p.blocks ?? []).find((b: any) => b?.type === 'photo' && (b.src || b.url));
-  if (photo) return { src: photo.src ?? photo.url, alt: photo.alt ?? p.title };
-  return covers[p.id];
-}
-const covers: Record<string, { src: string; alt: string }> = {
-  'automazione-ai-processi-controllo-umano': { src: '/corporate/apertura-ai-automazione.webp', alt: 'Automazione con intelligenza artificiale sotto controllo umano' },
-  'digitalizzare-processi-pmi-da-dove-iniziare': { src: '/corporate/articolo-digitalizzare-pmi.svg', alt: 'Illustrazione: digitalizzazione dei processi di una PMI' },
-  'sito-istituzionale-aziendale-come-progettarlo': { src: '/corporate/articolo-sito-istituzionale.svg', alt: 'Illustrazione: progettazione di un sito istituzionale aziendale' },
-  'memoria-piena-smartphone-come-liberare-spazio': { src: '/corporate/articolo-memoria-smartphone.svg', alt: 'Illustrazione: memoria dello smartphone quasi piena' },
-  'pc-windows-lento-cosa-controllare': { src: '/corporate/articolo-pc-lento.svg', alt: 'Illustrazione: computer lento da controllare' },
-  'wifi-connesso-senza-internet': { src: '/corporate/articolo-wifi.svg', alt: 'Illustrazione: connessione Wi-Fi senza internet' },
-};
+// in modo modello (pubblicazione): un articolo d'esempio per frammento, che il TPS Core ripete nella zona "posts"
+const posts = model ? (model.empty ? [] : modelPosts('blog')) : await postsFor(lang);
 ---
-<Base lang={lang} title={t.title} description={t.description} alternates={alternates('blog')}>
+<Base lang={lang} title={t.title} description={t.description} alternates={alternates('blog')} path={path}>
   <section class="section wrap guide-page">
     <div class="guide-hero">
       <div>
@@ -41,8 +26,8 @@ const covers: Record<string, { src: string; alt: string }> = {
     </div>
     {posts.length === 0 ? <p>{t.empty}</p> : (
       <ul class="posts">
-        {posts.map((p) => (
-          <li>
+        {model && <Fragment set:html={open('posts')} />}{posts.map((p) => (
+          <>{p.frag && <Fragment set:html={fragOpen(p.frag)} />}<li>
             {coverOf(p) && (
               <a class="post-media" href={href(lang, 'post', p.id)} aria-label={p.title}>
                 <img src={coverOf(p)!.src} alt={coverOf(p)!.alt} width="800" height="450" loading="lazy" decoding="async" />
@@ -54,8 +39,8 @@ const covers: Record<string, { src: string; alt: string }> = {
               <p class="meta"><time datetime={p.published.toISOString()}>{dateIn(lang, p.published)}</time>
                 {p.draft && <span class="up-badge up-badge-warn">{t.draft}</span>}</p>
             </div>
-          </li>
-        ))}
+          </li>{p.frag && <Fragment set:html={fragClose} />}</>
+        ))}{model && <Fragment set:html={close('posts')} />}
       </ul>
     )}
     <div class="guide-newsletter"><NewsletterBox lang={lang} source="magazine" /></div>

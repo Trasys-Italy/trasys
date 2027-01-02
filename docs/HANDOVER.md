@@ -1,5 +1,7 @@
 # HANDOVER — sito Trasys
 
+> **Articoli online subito, senza aspettare GitHub (02/01/2027, ramo `claude/project-thread-8h8ru4`, NON pubblicato)**: segnalazione upakk #204. All'approvazione il Core scrive articolo, indice `/blog/`, home e sitemap (`core_pages` in `backend/content-schemas/types.json`); file dei contenuti e tema 0.6.5 dal master. In home le card degli articoli recenti mostrano la stessa copertina dell'indice. Prossimo passo: ok del titolare, unire prima la PR del master, poi questa (pubblica su www.trasys.it); nel riepilogo della pubblicazione controllare «Pagine del Core … identiche ad Astro» e verificare che il prossimo articolo di Muse risponda 200 appena approvato.
+
 > **Riquadro newsletter a fine articolo (01/01/2027, ramo `claude/project-thread-xnxq0q`, PR #50, pubblicazione approvata dal titolare il 01/01/2027)**: dal master, tema 0.6.4 e SEO Manager 0.8.1; informativa aggiornata. Prossimo passo: ok del titolare, unire le PR del master (#198, #201), poi questa (pubblica su www.trasys.it); verificare online un articolo e un'iscrizione vera.
 
 > **Link a `/aree-servite/` (01/01/2027, ramo `claude/project-thread-xj3vbk`, pubblicazione approvata dal titolare il 01/01/2027)**: link nel testo di homepage, Chi siamo e landing 200 € (segnalazione upakk #197). Sostituisce la PR #48, finita su `main` per errore e annullata con `80c8030`; il SEO Manager è nella PR #50. Prossimo passo: ok del titolare e unione (pubblica); poi in Search Console inviare di nuovo la sitemap e chiedere l'indicizzazione di `/aree-servite/`.
@@ -40,7 +42,7 @@
 
 ## Stato (17/12/2026)
 - `Trasys-Italy/trasys` (pubblico, trasferito da `edomea/trasys` il 19/12/2026), ramo `main`. Ogni push su `main` pubblica su **www.trasys.it** (workflow `deploy.yml`, ZIP + API cPanel, cartella `~/trasys.it`). Niente staging (decisione del titolare).
-- Tema `@edomea/tps-theme` 0.6.4 da `vendor/tps/` (release del master `edomea/upakk`).
+- Tema `@edomea/tps-theme` 0.6.5 da `vendor/tps/` (release del master `edomea/upakk`).
 - Marchio, palette e caratteri Trasys applicati (`brand/`, `src/styles/`). Sito solo in italiano.
 - Pagine: Home, Chi siamo, Servizi, Progetti, Contatti, Guide, Privacy. Regole delle guide: `docs/guide-editoriali.md`.
 - Collegamento cPanel verificato (`cpanel-test.yml`, sola lettura). L'account cPanel ospita anche altri siti (upakk, ipernatura, studio.trasys.it): non toccarli.
